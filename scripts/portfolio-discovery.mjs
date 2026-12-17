@@ -5,7 +5,7 @@ const who = 'Muhammad Hamza Khan';
 const role = 'Full-Stack AI Engineer';
 const linkedIn = 'https://www.linkedin.com/in/muhammadhamzakhan/';
 const github = 'https://github.com/Muhammad-Hamza-Khan-03';
-const person = {'@type':'Person','@id':home+'#person',name:who,url:home,jobTitle:role,image:'https://avatars.githubusercontent.com/u/163638005',worksFor:{'@type':'Organization',name:'Metaviz AI'},alumniOf:{'@type':'CollegeOrUniversity',name:'FAST-NUCES'},sameAs:[github,linkedIn]};
+const person = {'@type':'Person','@id':home+'#person',name:who,url:home,jobTitle:role,image:home+'assets/hamza-khan-headshot.webp',worksFor:{'@type':'Organization',name:'Metaviz AI'},alumniOf:{'@type':'CollegeOrUniversity',name:'FAST-NUCES'},sameAs:[github,linkedIn]};
 const faqs = [
  ['What can you build?','I build SaaS apps, backend APIs, and AI integrations, including custom agents, chatbots, voice agents, and workflow automation.'],
  ['Can you work with the tools we already use?','Yes. Share the tools and systems involved. I’ll check what can be connected before suggesting a rebuild.'],
