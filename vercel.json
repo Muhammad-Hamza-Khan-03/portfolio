@@ -1,8 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node scripts/configure-origin.mjs",
+  "buildCommand": "node scripts/portfolio-discovery.mjs && node scripts/configure-origin.mjs",
   "installCommand": "",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/projects/komi-store/",
+      "destination": "/#projects",
+      "permanent": true
+    }
+  ]
 }
