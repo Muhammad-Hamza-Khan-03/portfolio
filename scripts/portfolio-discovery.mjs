@@ -3,11 +3,13 @@ const origin = 'https://muhammadhamzakhan.vercel.app';
 const home = origin + '/';
 const who = 'Muhammad Hamza Khan';
 const role = 'Full-Stack AI Engineer';
+const pageTitle = who + ' | ' + role + ' for SaaS';
+const pageDescription = 'Muhammad Hamza Khan builds SaaS apps, Python and FastAPI backends, and AI integrations for teams that need to connect tools or automate workflows.';
 const linkedIn = 'https://www.linkedin.com/in/muhammadhamzakhan/';
 const github = 'https://github.com/Muhammad-Hamza-Khan-03';
-const person = {'@type':'Person','@id':home+'#person',name:who,url:home,jobTitle:role,image:home+'assets/hamza-khan-headshot.webp',worksFor:{'@type':'Organization',name:'Metaviz AI'},alumniOf:{'@type':'CollegeOrUniversity',name:'FAST-NUCES'},sameAs:[github,linkedIn]};
+const person = {'@type':'Person','@id':home+'#person',name:who,url:home,jobTitle:role,image:home+'assets/hamza-khan-headshot.webp',worksFor:{'@type':'Organization',name:'Metaviz AI'},alumniOf:{'@type':'CollegeOrUniversity',name:'FAST-NUCES'},sameAs:[github,linkedIn],knowsAbout:['SaaS development','Python','FastAPI','Backend API development','AI integrations','Custom AI agents','Tool calling','Model Context Protocol (MCP)','Retrieval-augmented generation (RAG)','Workflow automation','n8n','Next.js']};
 const faqs = [
- ['What can you build?','I build SaaS apps, backend APIs, and AI integrations, including custom agents, chatbots, voice agents, and workflow automation.'],
+ ['What can you build?','I build SaaS apps and Python APIs, connect existing tools, and add AI where it helps. That can mean a custom agent, a chatbot, a voice agent, or an automated handoff.'],
  ['Can you work with the tools we already use?','Yes. Share the tools and systems involved. I’ll check what can be connected before suggesting a rebuild.'],
  ['How long will it take?','That depends on the scope and access to your systems. I’ll give you a timeline after we agree on what the first version needs to do.'],
  ['What will it cost?','Share your budget and what success looks like. I’ll confirm a price for the agreed scope before work starts.'],
@@ -25,15 +27,19 @@ fs.writeFileSync(css,originalCss.replace(font[0],'')+
 const analytics='<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>';
 const fonts='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="'+escape(font[1])+'">';
 const common = s=>s.replace(/<link rel="stylesheet" href="\/?styles\.css">/,fonts+'<link rel="stylesheet" href="/styles.css">').replace('</head>',analytics+'</head>').replace(/(<footer[\s\S]*?<p>).*?(<\/p>)/,'$1'+role+' · Lahore, Pakistan$2');
-let idx=fs.readFileSync('dist/index.html','utf8');
+let idx=fs.readFileSync('dist/index.html','utf8')
+ .replace('Backend &amp; APIs','Backend API development')
+ .replace('FastAPI · Node.js · APIs','Python · FastAPI · Node.js')
+ .replace('RAG · Tool calling · AI integrations','RAG · Tool calling · MCP');
 const services=[...idx.matchAll(/<article><h3>(.*?)<\/h3><p>(.*?)<\/p><p class="offer-stack">/g)].map(([,name,description],i)=>({'@type':'Service','@id':home+'#service-'+(i+1),name:name.replaceAll('&amp;','&'),description,provider:{'@id':person['@id']},url:home+'#service-'+(i+1)}));
 if (services.length!==5) throw Error('Expected five service cards');
 let si=0;
 idx=idx.replace(/<article>(?=<h3>[^<]+<\/h3><p>[^<]+<\/p><p class="offer-stack">)/g,()=>'<article id="service-'+(++si)+'">');
-idx=common(idx).replaceAll(who+' | SaaS, Backend &amp; AI Engineering',who+' | '+role)
+idx=common(idx).replaceAll(who+' | SaaS, Backend &amp; AI Engineering',escape(pageTitle))
+.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")/g,(_,prefix,suffix)=>prefix+escape(pageDescription)+suffix)
 .replace('<span class="hero-name">Full-Stack AI Engineer</span> ','')
 .replace(/<h1 class="solution-headline">.*?<\/h1>/,'<h1 class="solution-headline">Full-Stack <span>AI Engineer</span></h1>')
-.replace('Build a product, connect your tools, or add AI to a workflow your team already uses.','I build SaaS apps and backend APIs, and add AI to workflows teams already use.')
+.replace('Build a product, connect your tools, or add AI to a workflow your team already uses.','I build SaaS apps and Python backends with FastAPI. I also integrate AI into the tools and workflows teams already use.')
 .replace('Lead Developer / Full-Stack AI Engineer',role)
 .replace(/<script type="application\/ld\+json">.*?<\/script>/,schema({'@graph':[person,...services,{'@type':'FAQPage','@id':home+'#faq',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]}))
 .replace('<section id="contact"', '<section class="section wrap" id="faq"><div class="section-heading"><h2>Client questions</h2></div><div class="faq-list">'+faqs.map(([q,a])=>'<details><summary>'+escape(q)+'</summary><p>'+escape(a)+'</p></details>').join('')+'</div></section><section id="contact"')
