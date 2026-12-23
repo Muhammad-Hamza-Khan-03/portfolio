@@ -166,7 +166,6 @@ const header = '<a class="skip" href="#main">Skip to content</a><header class="n
 const footer = '<footer class="wrap"><a class="brand" href="/#top">MUHAMMAD HAMZA KHAN<span class="accent">.</span></a><p>Full-Stack AI Engineer · Lahore, Pakistan</p><a href="#top">Back to top ↑</a></footer>';
 const avatar = '/assets/hamza-khan-headshot.webp';
 const authorRole = 'Full-Stack AI Engineer, Lahore';
-const authorBio = 'Notes from building Python backends, AI integrations and workflow automation.';
 const aboutText = who + ' is a Full-Stack AI Engineer in Lahore, Pakistan, building Python backends, AI integrations and workflow automation.';
 const linkedIn = 'https://www.linkedin.com/in/muhammadhamzakhan/';
 const github = 'https://github.com/Muhammad-Hamza-Khan-03';
@@ -219,12 +218,11 @@ const draftBadge = p => p.draft ? '<span class="post-draft">Draft</span>' : '';
 const topic = p => p.tags[0] ? esc(p.tags[0]) : 'Article';
 
 // one post row, used on the listing page (image left, text right, like a classic blog list)
-const row = p => '<article class="post-row">'
-  + (p.coverImage ? '<div class="post-row-media"><img src="' + esc(p.coverImage) + '" alt="" loading="lazy" decoding="async"></div>' : '<div class="post-row-media is-empty" aria-hidden="true"><span>' + topic(p) + '</span></div>')
+const row = p => '<article class="post-row' + (p.coverImage ? '' : ' no-media') + '">'
+  + (p.coverImage ? '<div class="post-row-media"><img src="' + esc(p.coverImage) + '" alt="" loading="lazy" decoding="async"></div>' : '')
   + '<div class="post-row-body"><h2><a class="post-card-link" href="/blog/' + p.slug + '/">' + esc(p.title) + '</a></h2>'
   + '<p class="post-line">' + metaLine(p) + '</p>'
-  + '<p>' + esc(p.description) + '</p>'
-  + '<span class="post-more" aria-hidden="true">Read more <i>→</i></span></div></article>';
+  + '<p>' + esc(p.description) + '</p></div></article>';
 
 // "Posted by Name | date | topic | N min read"
 const metaLine = (p, withAuthor = false) => (withAuthor ? '<span>Posted by <a href="/#about">' + esc(p.author || who) + '</a></span>' : '')
@@ -232,13 +230,10 @@ const metaLine = (p, withAuthor = false) => (withAuthor ? '<span>Posted by <a hr
 
 // sidebar, shared by the listing page and every post
 const followBox = '<section class="side-box side-author"><img src="' + avatar + '" alt="" width="56" height="56" loading="lazy"><div><p class="side-name">' + esc(who) + '</p><p class="side-role">' + authorRole + '</p></div>'
-  + '<p class="side-bio">' + esc(authorBio) + '</p>'
   + '<div class="side-follow"><a href="' + linkedIn + '" rel="noopener">LinkedIn</a><a href="' + github + '" rel="noopener">GitHub</a><a href="/blog/feed.xml">RSS</a></div></section>';
 const recentBox = (list, title) => list.length ? '<section class="side-box"><h2 class="side-title">' + title + '</h2><ul class="side-posts">'
   + list.map(o => '<li><a href="/blog/' + o.slug + '/">' + (o.coverImage ? '<img src="' + esc(o.coverImage) + '" alt="" width="72" height="54" loading="lazy">' : '<span class="side-thumb" aria-hidden="true"></span>') + '<span><strong>' + esc(o.title) + '</strong><small>' + niceDate(o.date) + '</small></span></a></li>').join('')
   + '</ul></section>' : '';
-const topicsBox = tags => tags.length ? '<section class="side-box"><h2 class="side-title">Topics</h2><ul class="side-topics">' + tags.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></section>' : '';
-const allTags = [...new Set(posts.flatMap(p => p.tags))];
 
 posts.forEach((p, k) => {
   const image = absolute(p.coverImage || p.ogImage) || home + 'assets/portfolio-share.png';
@@ -251,21 +246,20 @@ posts.forEach((p, k) => {
   const related = others.filter(o => o.tags.some(t => p.tags.includes(t))).concat(others.filter(o => !o.tags.some(t => p.tags.includes(t))));
   const hasToc = p.toc.length >= 3;
   const tocList = '<ol>' + p.toc.map(t => '<li><a href="#' + t.id + '">' + t.html.replace(/<a [^>]*>|<\/a>/g, '') + '</a></li>').join('') + '</ol>';
+  const side = recentBox(related.slice(0, 4), 'More posts') + (hasToc ? '<nav class="side-box side-toc" aria-label="On this page"><h2 class="side-title">On this page</h2>' + tocList + '</nav>' : '');
   const page = head({ title: p.title + ' | Hamza Khan', description: p.description, url: p.url, image, imageAlt, type: 'article', robots: p.draft ? 'noindex,nofollow' : 'index,follow',
     extra: '<meta property="article:published_time" content="' + p.date + '"><meta property="article:modified_time" content="' + p.updated + '">' + p.tags.map(t => '<meta property="article:tag" content="' + esc(t) + '">').join('') + schema(graph) })
     + '<body class="blog-page"><div class="read-progress" aria-hidden="true"><span></span></div>' + header
-    + '<main id="main" class="wrap blog-shell">'
+    + '<main id="main" class="wrap blog-shell' + (side ? '' : ' no-side') + '">'
     + '<article class="post">'
     + '<header class="post-head"><h1>' + esc(p.title) + '</h1><p class="post-line">' + metaLine(p, true) + (p.updated !== p.date ? '<span>Updated <time datetime="' + p.updated + '">' + niceDate(p.updated) + '</time></span>' : '') + '</p></header>'
     + (p.coverImage ? '<figure class="post-cover"><img src="' + esc(p.coverImage) + '" alt="' + esc(imageAlt) + '" decoding="async" fetchpriority="high"></figure>' : '')
     + (hasToc ? '<details class="toc-inline"><summary>On this page</summary>' + tocList + '</details>' : '')
     + '<div class="post-body">' + p.html + '</div>'
-    + (p.tags.length ? '<ul class="post-tags" aria-label="Topics">' + p.tags.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '')
     + '<section class="about-author" aria-label="About the author"><img src="' + avatar + '" alt="" width="72" height="72" loading="lazy"><div><h2>About ' + esc(p.author || who) + '</h2><p>' + esc(aboutText) + ' See more work on the <a href="/">portfolio</a>, or connect on <a href="' + linkedIn + '" rel="noopener">LinkedIn</a> and <a href="' + github + '" rel="noopener">GitHub</a>.</p></div></section>'
-    + '<div class="post-next"><a href="/blog/">← All posts</a><a href="/#contact">Get in touch <span aria-hidden="true">↗</span></a></div>'
+    + '<div class="post-next"><a href="/blog/">← All posts</a></div>'
     + '</article>'
-    + '<aside class="blog-side" aria-label="Sidebar">' + followBox + recentBox(related.slice(0, 4), 'More posts')
-    + (hasToc ? '<nav class="side-box side-toc" aria-label="On this page"><h2 class="side-title">On this page</h2>' + tocList + '</nav>' : '') + '</aside>'
+    + (side ? '<aside class="blog-side" aria-label="Sidebar">' + side + '</aside>' : '')
     + '</main>' + footer + '<script src="/blog/blog.js" defer></script></body></html>';
   fs.mkdirSync(path.join(outDir, p.slug), { recursive: true });
   fs.writeFileSync(path.join(outDir, p.slug, 'index.html'), page);
@@ -282,7 +276,7 @@ const listing = head({ title: 'Blog | ' + who, description: listDesc, url: blogU
   + '<body class="blog-page">' + header + '<main id="main" class="wrap blog-shell">'
   + '<div class="blog-list"><header class="post-head"><h1>Blog</h1><p class="blog-lede">' + esc(lede) + '</p></header>'
   + posts.map(row).join('') + '</div>'
-  + '<aside class="blog-side" aria-label="Sidebar">' + followBox + topicsBox(allTags) + '</aside>'
+  + '<aside class="blog-side" aria-label="Sidebar">' + followBox + '</aside>'
   + '</main>' + footer + '</body></html>';
 fs.writeFileSync(path.join(outDir, 'index.html'), listing);
 

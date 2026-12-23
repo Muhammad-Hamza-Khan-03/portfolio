@@ -153,3 +153,9 @@
 .blog-side{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.post-row-media img,.post-more i{transition:none}.post-row:hover img{transform:none}}
+
+/* a post without a cover image takes the full row */
+.post-row.no-media{grid-template-columns:minmax(0,1fr)}
+.post-next a{color:var(--muted)}
+.post-next a:hover{color:var(--accent)}
+.blog-shell.no-side{grid-template-columns:minmax(0,1fr)}

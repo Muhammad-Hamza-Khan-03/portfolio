@@ -41,7 +41,7 @@ Every post follows the same order, modelled on a classic blog article layout. Th
 8. **Closing section.** A last `##` section that sums up the main point in a few lines and points to one next step or asks the reader one question.
 9. **Questions (optional).** Three to five real questions, each as `<details><summary>Question?</summary><p>Answer.</p></details>`.
 
-The build then adds the tags, an "About the author" box, links back to all posts, and the sidebar (author card with LinkedIn, GitHub and RSS, more posts, and an "On this page" list for posts with three or more sections).
+The build then adds an "About the author" box and a link back to all posts. The sidebar shows other posts and an "On this page" list for posts with three or more sections. Each fact appears once: the author lives in the meta line and the About box, the topic in the meta line, and the author card with LinkedIn, GitHub and RSS only on the blog list.
 
 Writing voice: natural and conversational, easy words a beginner understands, numbers and facts where they help, no dashes, no shortened words, no buzz words, and nothing that reads as selling or showing off.
 
