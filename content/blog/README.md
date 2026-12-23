@@ -29,7 +29,7 @@ Required keys: `title`, `description`, `date`. Optional: `lastUpdated`, `author`
 
 ## House format for posts
 
-Every post follows the same order, modelled on a classic blog article layout. The page puts the article on the left and a sidebar on the right.
+Every post follows the same order, modelled on a classic blog article layout. The article sits in one 680px reading column, with a narrow sidebar of plain lists on the right on wide screens.
 
 1. **Title.** Clear, and in the words people type into Google. Aim for 60 characters or fewer.
 2. **Meta line.** Added by the build: author, date, first tag as the topic, reading time.
@@ -41,7 +41,7 @@ Every post follows the same order, modelled on a classic blog article layout. Th
 8. **Closing section.** A last `##` section that sums up the main point in a few lines and points to one next step or asks the reader one question.
 9. **Questions (optional).** Three to five real questions, each as `<details><summary>Question?</summary><p>Answer.</p></details>`.
 
-The build then adds an "About the author" box and a link back to all posts. The sidebar shows other posts and an "On this page" list for posts with three or more sections. Each fact appears once: the author lives in the meta line and the About box, the topic in the meta line, and the author card with LinkedIn, GitHub and RSS only on the blog list.
+The build then adds one short "Written by" line with a small photo and a link back to all posts. The sidebar shows an "On this page" list for posts with three or more sections and a list of other posts; on phones the contents list folds above the article instead. Each fact appears once: the topic and date sit in the meta line, and the LinkedIn, GitHub and RSS links sit under the heading of the blog list.
 
 Writing voice: natural and conversational, easy words a beginner understands, numbers and facts where they help, no dashes, no shortened words, no buzz words, and nothing that reads as selling or showing off.
 
