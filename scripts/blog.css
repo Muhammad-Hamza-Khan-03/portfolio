@@ -159,3 +159,4 @@
 .post-next a{color:var(--muted)}
 .post-next a:hover{color:var(--accent)}
 .blog-shell.no-side{grid-template-columns:minmax(0,1fr)}
+.side-posts a.no-thumb{grid-template-columns:1fr}

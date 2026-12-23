@@ -232,7 +232,7 @@ const metaLine = (p, withAuthor = false) => (withAuthor ? '<span>Posted by <a hr
 const followBox = '<section class="side-box side-author"><img src="' + avatar + '" alt="" width="56" height="56" loading="lazy"><div><p class="side-name">' + esc(who) + '</p><p class="side-role">' + authorRole + '</p></div>'
   + '<div class="side-follow"><a href="' + linkedIn + '" rel="noopener">LinkedIn</a><a href="' + github + '" rel="noopener">GitHub</a><a href="/blog/feed.xml">RSS</a></div></section>';
 const recentBox = (list, title) => list.length ? '<section class="side-box"><h2 class="side-title">' + title + '</h2><ul class="side-posts">'
-  + list.map(o => '<li><a href="/blog/' + o.slug + '/">' + (o.coverImage ? '<img src="' + esc(o.coverImage) + '" alt="" width="72" height="54" loading="lazy">' : '<span class="side-thumb" aria-hidden="true"></span>') + '<span><strong>' + esc(o.title) + '</strong><small>' + niceDate(o.date) + '</small></span></a></li>').join('')
+  + list.map(o => '<li><a href="/blog/' + o.slug + '/"' + (o.coverImage ? '' : ' class="no-thumb"') + '>' + (o.coverImage ? '<img src="' + esc(o.coverImage) + '" alt="" width="72" height="54" loading="lazy">' : '') + '<span><strong>' + esc(o.title) + '</strong><small>' + niceDate(o.date) + '</small></span></a></li>').join('')
   + '</ul></section>' : '';
 
 posts.forEach((p, k) => {
