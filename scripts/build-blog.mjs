@@ -76,7 +76,7 @@ function blocks(lines, ctx) {
       const fence = m[2]; const lang = m[3]; const code = []; i++;
       while (i < lines.length && !lines[i].trim().startsWith(fence)) code.push(lines[i++]);
       i++;
-      out.push('<pre><code' + (lang ? ' class="language-' + esc(lang) + '"' : '') + '>' + esc(code.join('\n')) + '</code></pre>');
+      out.push('<div class="code-block"><div class="code-head"><span>' + esc(lang || 'code') + '</span><button type="button" class="code-copy" hidden>Copy</button></div><pre><code' + (lang ? ' class="language-' + esc(lang) + '"' : '') + '>' + esc(code.join('\n')) + '</code></pre></div>');
       continue;
     }
     if ((m = line.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) {
@@ -86,7 +86,7 @@ function blocks(lines, ctx) {
       while (ctx.ids.has(id)) id = slugify(m[2]) + '-' + n++;
       ctx.ids.add(id);
       if (level === 2) ctx.toc.push({ id, html });
-      out.push('<h' + level + ' id="' + id + '">' + html + '</h' + level + '>');
+      out.push('<h' + level + ' id="' + id + '">' + html + (level <= 3 ? '<a class="heading-anchor" href="#' + id + '" aria-label="Link to this section">#</a>' : '') + '</h' + level + '>');
       i++; continue;
     }
     if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { out.push('<hr>'); i++; continue; }
@@ -162,8 +162,13 @@ function renderMarkdown(md, title) {
 const built = fs.existsSync('dist/index.html') ? fs.readFileSync('dist/index.html', 'utf8') : '';
 const fonts = built.match(/<link rel="preconnect"[\s\S]*?(?=<link rel="stylesheet" href="\/styles\.css">)/)?.[0] || '';
 const analytics = built.match(/<script>window\.va=[\s\S]*?<\/script><script defer src="\/_vercel\/insights\/script\.js"><\/script>/)?.[0] || '';
-const header = '<a class="skip" href="#main">Skip to content</a><header class="nav wrap"><a class="brand" href="/#top" aria-label="Muhammad Hamza Khan, home"><span class="brandmark">h<span>.</span></span><span>MUHAMMAD HAMZA KHAN</span></a><nav aria-label="Main navigation"><a href="/#projects">Work</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/blog/">Blog</a><a class="nav-contact" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a></nav></header>';
+const header = '<a class="skip" href="#main">Skip to content</a><header class="nav wrap"><a class="brand" href="/#top" aria-label="Muhammad Hamza Khan, home"><span class="brandmark">h<span>.</span></span><span>MUHAMMAD HAMZA KHAN</span></a><nav aria-label="Main navigation"><a href="/#projects">Work</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/blog/" aria-current="page">Blog</a><a class="nav-contact" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a></nav></header>';
 const footer = '<footer class="wrap"><a class="brand" href="/#top">MUHAMMAD HAMZA KHAN<span class="accent">.</span></a><p>Full-Stack AI Engineer · Lahore, Pakistan</p><a href="#top">Back to top ↑</a></footer>';
+const avatar = '/assets/hamza-khan-headshot.webp';
+const authorRole = 'Full-Stack AI Engineer, Lahore';
+const authorBio = 'I build Python backends, AI integrations and workflow automation, and I write down what I learn along the way.';
+const linkedIn = 'https://www.linkedin.com/in/muhammadhamzakhan/';
+const github = 'https://github.com/Muhammad-Hamza-Khan-03';
 
 function head({ title, description, url, image, imageAlt, type, robots, extra = '' }) {
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101312">'
@@ -175,7 +180,8 @@ function head({ title, description, url, image, imageAlt, type, robots, extra = 
     + extra + analytics + '</head>';
 }
 
-const css = '\n/* blog */.post-main{padding-top:40px;padding-bottom:30px}.post-intro{padding:40px 0 28px;max-width:820px}.post-intro .eyebrow,.blog-intro .eyebrow{color:var(--accent)}.post-intro h1,.blog-intro h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.04em;overflow-wrap:anywhere}.post-summary{font-size:19px;color:#bcc6b5;margin:20px 0 14px;line-height:1.7;max-width:760px}.post-byline{font-size:14px;color:var(--muted);margin:0}.post-cover{margin:10px 0 30px;max-width:980px}.post-cover img{width:100%;height:auto;border:1px solid #3a4534;border-radius:10px;display:block}.post-toc{max-width:760px;border:1px solid var(--line);border-radius:9px;padding:16px 22px;margin:0 0 34px}.post-toc p{margin:0 0 6px;font-size:12px;letter-spacing:.13em;font-weight:600;color:var(--accent)}.post-toc ol{margin:0;padding-left:20px;color:#b7c1b0}.post-toc a:hover{color:var(--accent)}.post-body{max-width:760px;font-size:17px;line-height:1.8;color:#c9d1c3;overflow-wrap:anywhere}.post-body h2{font-size:clamp(26px,3vw,34px);margin:2.2em 0 .6em;color:var(--text)}.post-body h3{font-size:22px;margin:1.8em 0 .5em;color:var(--text)}.post-body h4{font-size:18px;margin:1.5em 0 .4em;color:var(--text)}.post-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.post-body strong{color:var(--text)}.post-body ul,.post-body ol{padding-left:1.4em}.post-body li{margin:.35em 0}.post-body blockquote{margin:1.6em 0;padding:4px 22px;border-left:3px solid var(--accent);color:#d6ddd0;background:var(--surface);border-radius:0 8px 8px 0}.post-body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:.1em .35em}.post-body pre{background:#0b0d0c;border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;line-height:1.55}.post-body pre code{background:none;border:0;padding:0;font-size:14px}.post-body figure{margin:1.8em 0}.post-body img,.post-body svg,.post-body video,.post-body iframe{max-width:100%;height:auto;border-radius:8px}.post-body figcaption{font-size:14px;color:var(--muted);margin-top:8px}.post-body hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}.table-wrap{overflow-x:auto;margin:1.6em 0}.post-body table{border-collapse:collapse;width:100%;font-size:15px}.post-body th,.post-body td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.post-body th{color:var(--text);font-weight:600}.post-body details{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:.7em 0}.post-body summary{cursor:pointer;font-weight:600;color:var(--text)}.post-tags{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0;padding:0;list-style:none}.post-tags li{font-size:12px;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}.post-draft{display:inline-block;background:#4a3b12;color:#ffe08a;font-size:12px;font-weight:600;letter-spacing:.08em;border-radius:4px;padding:3px 9px;margin-left:10px}.blog-intro{padding:48px 0 20px;max-width:820px}.blog-intro p:not(.eyebrow){color:#bcc6b5;font-size:18px;line-height:1.7}.post-list{display:grid;gap:18px;padding:20px 0 50px;max-width:900px}.post-card{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:26px 28px}.post-card:hover{border-color:#526a3b}.post-card h2{font-size:clamp(22px,2.6vw,28px);margin:6px 0 10px}.post-card p{margin:0;color:#b7c1b0}.post-card .post-byline{margin-top:12px}@media(max-width:650px){.post-summary{font-size:17px}.post-body{font-size:16px}.post-card{padding:22px}}\n';
+const css = '\n' + fs.readFileSync(new URL('./blog.css', import.meta.url), 'utf8');
+const js = fs.readFileSync(new URL('./blog.js', import.meta.url), 'utf8');
 
 // ---------- read posts ----------
 const files = fs.existsSync(srcDir) ? fs.readdirSync(srcDir).filter(f => f.endsWith('.md') && !f.startsWith('_') && f.toLowerCase() !== 'readme.md') : [];
@@ -203,10 +209,21 @@ if (!posts.length) {
 
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, 'blog.js'), js);
 const absolute = src => !src ? '' : /^https?:\/\//.test(src) ? src : home + src.replace(/^\//, '');
 const blogUrl = home + 'blog/';
 const breadcrumb = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, item], k) => ({ '@type': 'ListItem', position: k + 1, name, item })) });
-const byline = p => 'By ' + esc(p.author || who) + ' · <time datetime="' + p.date + '">' + niceDate(p.date) + '</time>' + (p.updated !== p.date ? ' · Updated <time datetime="' + p.updated + '">' + niceDate(p.updated) + '</time>' : '') + ' · ' + p.minutes + ' min read';
+const dateLine = p => '<time datetime="' + p.date + '">' + niceDate(p.date) + '</time>';
+const draftBadge = p => p.draft ? '<span class="post-draft">Draft</span>' : '';
+const topic = p => p.tags[0] ? esc(p.tags[0]) : 'Article';
+
+// one post card, used on the listing page and under each post
+const card = (p, level = 'h2') => '<article class="post-card">'
+  + (p.coverImage ? '<div class="post-card-media"><img src="' + esc(p.coverImage) + '" alt="" loading="lazy" decoding="async"></div>' : '')
+  + '<div class="post-card-body"><div class="post-card-top"><span class="badge">' + topic(p) + '</span>' + draftBadge(p) + '<span class="post-card-date">' + dateLine(p) + '</span></div>'
+  + '<' + level + '><a class="post-card-link" href="/blog/' + p.slug + '/">' + esc(p.title) + '</a></' + level + '>'
+  + '<p>' + esc(p.description) + '</p>'
+  + '<div class="post-card-foot"><span>' + p.minutes + ' min read</span><span class="post-card-cta" aria-hidden="true">Read post <i>↗</i></span></div></div></article>';
 
 posts.forEach((p, k) => {
   const image = absolute(p.coverImage || p.ogImage) || home + 'assets/portfolio-share.png';
@@ -215,31 +232,59 @@ posts.forEach((p, k) => {
     { '@type': 'BlogPosting', '@id': p.url + '#article', mainEntityOfPage: p.url, headline: p.title, description: p.description, image, datePublished: p.date, dateModified: p.updated, wordCount: p.words, inLanguage: p.lang || 'en', keywords: p.tags.join(', ') || undefined, author: { '@type': 'Person', '@id': personId, name: p.author || who, url: home }, publisher: { '@id': personId }, isPartOf: { '@id': blogUrl + '#blog' } },
     breadcrumb([['Portfolio', home], ['Blog', blogUrl], [p.title, p.url]])
   ] };
-  const newer = posts[k - 1], older = posts[k + 1];
+  const others = posts.filter(o => o !== p);
+  const related = others.filter(o => o.tags.some(t => p.tags.includes(t))).concat(others.filter(o => !o.tags.some(t => p.tags.includes(t)))).slice(0, 2);
+  const hasToc = p.toc.length >= 3;
+  const tocItems = p.toc.map(t => '<li><a href="#' + t.id + '">' + t.html.replace(/<a [^>]*>|<\/a>/g, '') + '</a></li>').join('');
   const page = head({ title: p.title + ' | Hamza Khan', description: p.description, url: p.url, image, imageAlt, type: 'article', robots: p.draft ? 'noindex,nofollow' : 'index,follow',
     extra: '<meta property="article:published_time" content="' + p.date + '"><meta property="article:modified_time" content="' + p.updated + '">' + p.tags.map(t => '<meta property="article:tag" content="' + esc(t) + '">').join('') + schema(graph) })
-    + '<body>' + header + '<main id="main" class="wrap post-main"><a class="back-link" href="/blog/">← All posts</a>'
-    + '<article><header class="post-intro"><p class="eyebrow">BLOG' + (p.tags[0] ? ' / ' + esc(p.tags[0].toUpperCase()) : '') + (p.draft ? '<span class="post-draft">DRAFT, PREVIEW ONLY</span>' : '') + '</p><h1>' + esc(p.title) + '</h1><p class="post-summary">' + esc(p.description) + '</p><p class="post-byline">' + byline(p) + '</p></header>'
+    + '<body class="blog-page"><div class="read-progress" aria-hidden="true"><span></span></div>' + header
+    + '<main id="main" class="wrap post-main"><article class="post">'
+    + '<header class="post-hero"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portfolio</a></li><li><a href="/blog/">Blog</a></li></ol></nav>'
+    + '<p class="eyebrow"><span class="line"></span>' + topic(p).toUpperCase() + draftBadge(p) + '</p>'
+    + '<h1>' + esc(p.title) + '</h1><p class="post-summary">' + esc(p.description) + '</p>'
+    + '<div class="post-meta"><img class="post-avatar" src="' + avatar + '" alt="" width="46" height="46"><div class="post-author"><strong>' + esc(p.author || who) + '</strong><span>' + authorRole + '</span></div>'
+    + '<ul class="post-facts"><li>' + dateLine(p) + '</li>' + (p.updated !== p.date ? '<li>Updated <time datetime="' + p.updated + '">' + niceDate(p.updated) + '</time></li>' : '') + '<li>' + p.minutes + ' min read</li></ul></div></header>'
     + (p.coverImage ? '<figure class="post-cover"><img src="' + esc(p.coverImage) + '" alt="' + esc(imageAlt) + '" decoding="async" fetchpriority="high"></figure>' : '')
-    + (p.toc.length >= 3 ? '<nav class="post-toc" aria-label="On this page"><p>ON THIS PAGE</p><ol>' + p.toc.map(t => '<li><a href="#' + t.id + '">' + t.html.replace(/<a [^>]*>|<\/a>/g, '') + '</a></li>').join('') + '</ol></nav>' : '')
-    + '<div class="post-body">' + p.html + '</div>'
+    + '<div class="post-layout' + (hasToc ? '' : ' no-toc') + '">'
+    + (hasToc ? '<aside class="post-aside"><details class="post-toc" open><summary>On this page</summary><ol>' + tocItems + '</ol></details></aside>' : '')
+    + '<div class="post-content"><div class="post-body">' + p.html + '</div>'
+    + '<footer class="post-end">'
     + (p.tags.length ? '<ul class="post-tags" aria-label="Topics">' + p.tags.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '')
-    + '</article><nav class="case-next" aria-label="Post navigation">' + (older ? '<a href="/blog/' + older.slug + '/">← ' + esc(older.title) + '</a>' : '<a href="/blog/">← All posts</a>') + (newer ? '<a href="/blog/' + newer.slug + '/">' + esc(newer.title) + ' →</a>' : '<a href="/#contact">Get in touch →</a>') + '</nav></main>'
-    + footer + '</body></html>';
+    + '<div class="author-card"><img src="' + avatar + '" alt="" width="64" height="64" loading="lazy"><div><p class="author-label">Written by</p><p class="author-name">' + esc(p.author || who) + '</p><p class="author-bio">' + esc(authorBio) + '</p>'
+    + '<p class="author-links"><a href="/">Portfolio</a><a href="' + linkedIn + '" rel="noopener">LinkedIn ↗</a><a href="' + github + '" rel="noopener">GitHub ↗</a></p></div></div>'
+    + '</footer></div></div></article>'
+    + (related.length ? '<section class="more-posts" aria-labelledby="more-heading"><div class="more-posts-head"><h2 id="more-heading">Keep reading</h2><a href="/blog/">All posts <span aria-hidden="true">→</span></a></div><div class="post-grid">' + related.map(o => card(o, 'h3')).join('') + '</div></section>'
+      : '<div class="post-next"><a href="/blog/">← All posts</a><a href="/#contact">Get in touch <span aria-hidden="true">↗</span></a></div>')
+    + '</main>' + footer + '<script src="/blog/blog.js" defer></script></body></html>';
   fs.mkdirSync(path.join(outDir, p.slug), { recursive: true });
   fs.writeFileSync(path.join(outDir, p.slug, 'index.html'), page);
 });
 
 // listing page
-const listDesc = 'Notes and guides by ' + who + ', a Full-Stack AI Engineer in Lahore, on Python backends, LLM apps, RAG, AI agents, evaluation and automation.';
+const listDesc = 'Practical notes by ' + who + ', a Full-Stack AI Engineer in Lahore, on Python backends, LLM apps, RAG, AI agents, evaluation and automation.';
+const lede = 'Plain guides on Python backends, LLM apps, RAG, AI agents and automation, written from real project work.';
+const allTags = [...new Set(posts.flatMap(p => p.tags))];
+const [lead, ...rest] = posts;
+const feature = '<article class="post-feature' + (lead.coverImage ? ' has-media' : '') + '">'
+  + '<div class="post-feature-body"><div class="post-card-top"><span class="feature-label">Latest</span><span class="badge">' + topic(lead) + '</span>' + draftBadge(lead) + '</div>'
+  + '<h2><a class="post-card-link" href="/blog/' + lead.slug + '/">' + esc(lead.title) + '</a></h2><p>' + esc(lead.description) + '</p>'
+  + '<div class="post-card-foot"><span>' + dateLine(lead) + ' · ' + lead.minutes + ' min read</span><span class="post-card-cta" aria-hidden="true">Read post <i>↗</i></span></div></div>'
+  + (lead.coverImage ? '<div class="post-feature-media"><img src="' + esc(lead.coverImage) + '" alt="" decoding="async"></div>' : '')
+  + '</article>';
 const listing = head({ title: 'Blog | ' + who, description: listDesc, url: blogUrl, image: home + 'assets/portfolio-share.png', imageAlt: who + ' blog', type: 'website', robots: posts.every(p => p.draft) ? 'noindex,nofollow' : 'index,follow',
   extra: schema({ '@graph': [
     { '@type': 'Blog', '@id': blogUrl + '#blog', url: blogUrl, name: who + ' blog', description: listDesc, author: { '@id': personId }, publisher: { '@id': personId }, blogPost: posts.filter(p => !p.draft).map(p => ({ '@type': 'BlogPosting', '@id': p.url + '#article', headline: p.title, url: p.url, datePublished: p.date, dateModified: p.updated })) },
     breadcrumb([['Portfolio', home], ['Blog', blogUrl]])
   ] }) })
-  + '<body>' + header + '<main id="main" class="wrap post-main"><a class="back-link" href="/">← Portfolio</a><section class="blog-intro"><p class="eyebrow">BLOG</p><h1>Notes on building with AI</h1><p>' + esc(listDesc) + '</p></section>'
-  + '<div class="post-list">' + posts.map(p => '<a class="post-card" href="/blog/' + p.slug + '/"><p class="eyebrow">' + (p.tags[0] ? esc(p.tags[0].toUpperCase()) : 'POST') + (p.draft ? '<span class="post-draft">DRAFT</span>' : '') + '</p><h2>' + esc(p.title) + '</h2><p>' + esc(p.description) + '</p><p class="post-byline">' + byline(p) + '</p></a>').join('') + '</div></main>'
-  + footer + '</body></html>';
+  + '<body class="blog-page">' + header + '<main id="main" class="wrap blog-main">'
+  + '<section class="blog-hero"><p class="eyebrow"><span class="line"></span>BLOG</p><div class="blog-hero-row"><h1>Notes on building with <span>AI</span></h1>'
+  + '<div class="blog-hero-side"><p>' + esc(lede) + '</p><a class="rss-link" href="/blog/feed.xml">RSS feed <span aria-hidden="true">↗</span></a></div></div>'
+  + (allTags.length > 1 ? '<ul class="topic-list" aria-label="Topics">' + allTags.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '')
+  + '</section>'
+  + feature
+  + (rest.length ? '<div class="group-title blog-group"><h2 class="blog-group-title">More posts</h2><span>' + rest.length + (rest.length === 1 ? ' POST' : ' POSTS') + '</span></div><div class="post-grid">' + rest.map(p => card(p)).join('') + '</div>' : '')
+  + '</main>' + footer + '</body></html>';
 fs.writeFileSync(path.join(outDir, 'index.html'), listing);
 
 // public posts only from here on
@@ -273,6 +318,6 @@ const navLink = '<a href="/blog/">Blog</a>';
   }
 })('dist');
 const styles = fs.readFileSync('dist/styles.css', 'utf8');
-if (!styles.includes('/* blog */')) fs.writeFileSync('dist/styles.css', styles + css);
+if (!styles.includes('/* blog: ')) fs.writeFileSync('dist/styles.css', styles + css);
 
 console.log('Blog: built ' + posts.length + ' post(s), ' + live.length + ' public' + (posts.length > live.length ? ', ' + (posts.length - live.length) + ' draft(s) for preview' : '') + '.');

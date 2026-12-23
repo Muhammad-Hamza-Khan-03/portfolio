@@ -4,6 +4,8 @@ description: "A test page that shows how headings, lists, tables, code and image
 date: "2026-12-23"
 author: "Muhammad Hamza Khan"
 tags: ["test", "formatting"]
+coverImage: "/assets/nexusdrive-concept-1200.webp"
+coverImageAlt: "NexusDrive concept preview used as a sample cover image"
 draft: true
 ---
 
@@ -18,6 +20,10 @@ A normal paragraph with *italic* words, **bold** words, `inline code` and a [lin
 > A quote block looks like this. It works well for a key takeaway.
 
 ## Lists
+
+### A short sub heading
+
+Lists keep steps and points easy to scan.
 
 - First point
 - Second point with **bold** text
