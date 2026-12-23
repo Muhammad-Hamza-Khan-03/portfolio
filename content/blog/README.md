@@ -29,7 +29,7 @@ Required keys: `title`, `description`, `date`. Optional: `lastUpdated`, `author`
 
 ## House format for posts
 
-Every post follows the same order, modelled on a classic blog article layout. The article sits in one 680px reading column, with a narrow sidebar of plain lists on the right on wide screens.
+Every post follows the same order, modelled on a classic blog article layout. The article sits in one 780px reading column, lined up with the site's logo, with a narrow sidebar of plain lists lined up with the menu on the right on wide screens.
 
 1. **Title.** Clear, and in the words people type into Google. Aim for 60 characters or fewer.
 2. **Meta line.** Added by the build: author, date, first tag as the topic, reading time.
