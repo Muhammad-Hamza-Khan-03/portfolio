@@ -217,23 +217,23 @@ const dateLine = p => '<time datetime="' + p.date + '">' + niceDate(p.date) + '<
 const draftBadge = p => p.draft ? '<span class="post-draft">Draft</span>' : '';
 const topic = p => p.tags[0] ? esc(p.tags[0]) : 'Article';
 
-// one post row, used on the listing page (image left, text right, like a classic blog list)
-const row = p => '<article class="post-row' + (p.coverImage ? '' : ' no-media') + '">'
-  + (p.coverImage ? '<div class="post-row-media"><img src="' + esc(p.coverImage) + '" alt="" loading="lazy" decoding="async"></div>' : '')
-  + '<div class="post-row-body"><h2><a class="post-card-link" href="/blog/' + p.slug + '/">' + esc(p.title) + '</a></h2>'
-  + '<p class="post-line">' + metaLine(p) + '</p>'
-  + '<p>' + esc(p.description) + '</p></div></article>';
+// Layout notes, from studying well-made blogs (Overreacted, Josh Comeau, Vercel, Linear):
+// one text column of about 660px (65 to 75 characters a line), 18px body text,
+// meta as one quiet line under the title, hairlines instead of boxes, and a plain
+// contents list beside the article. Each fact appears once on a page.
 
-// "Posted by Name | date | topic | N min read"
-const metaLine = (p, withAuthor = false) => (withAuthor ? '<span>Posted by <a href="/#about">' + esc(p.author || who) + '</a></span>' : '')
+// "By Name · date · topic · N min read"
+const metaLine = (p, withAuthor = false) => (withAuthor ? '<span>By ' + esc(p.author || who) + '</span>' : '')
   + '<span>' + dateLine(p) + '</span><span>' + topic(p) + '</span><span>' + p.minutes + ' min read</span>' + draftBadge(p);
 
-// sidebar, shared by the listing page and every post
-const followBox = '<section class="side-box side-author"><img src="' + avatar + '" alt="" width="56" height="56" loading="lazy"><div><p class="side-name">' + esc(who) + '</p><p class="side-role">' + authorRole + '</p></div>'
-  + '<div class="side-follow"><a href="' + linkedIn + '" rel="noopener">LinkedIn</a><a href="' + github + '" rel="noopener">GitHub</a><a href="/blog/feed.xml">RSS</a></div></section>';
-const recentBox = (list, title) => list.length ? '<section class="side-box"><h2 class="side-title">' + title + '</h2><ul class="side-posts">'
-  + list.map(o => '<li><a href="/blog/' + o.slug + '/"' + (o.coverImage ? '' : ' class="no-thumb"') + '>' + (o.coverImage ? '<img src="' + esc(o.coverImage) + '" alt="" width="72" height="54" loading="lazy">' : '') + '<span><strong>' + esc(o.title) + '</strong><small>' + niceDate(o.date) + '</small></span></a></li>').join('')
-  + '</ul></section>' : '';
+// one row on the blog list: date, then title and summary, then the image if there is one
+const row = p => '<article class="post-row' + (p.coverImage ? ' has-media' : '') + '">'
+  + '<p class="post-row-date">' + dateLine(p) + '</p>'
+  + '<div class="post-row-text"><h2><a class="post-row-link" href="/blog/' + p.slug + '/">' + esc(p.title) + '</a></h2>'
+  + '<p class="post-row-desc">' + esc(p.description) + '</p>'
+  + '<p class="post-row-meta"><span>' + topic(p) + '</span><span>' + p.minutes + ' min read</span>' + draftBadge(p) + '</p></div>'
+  + (p.coverImage ? '<div class="post-row-media"><img src="' + esc(p.coverImage) + '" alt="" loading="lazy" decoding="async"></div>' : '')
+  + '</article>';
 
 posts.forEach((p, k) => {
   const image = absolute(p.coverImage || p.ogImage) || home + 'assets/portfolio-share.png';
@@ -243,21 +243,22 @@ posts.forEach((p, k) => {
     breadcrumb([['Portfolio', home], ['Blog', blogUrl], [p.title, p.url]])
   ] };
   const others = posts.filter(o => o !== p);
-  const related = others.filter(o => o.tags.some(t => p.tags.includes(t))).concat(others.filter(o => !o.tags.some(t => p.tags.includes(t))));
+  const related = others.filter(o => o.tags.some(t => p.tags.includes(t))).concat(others.filter(o => !o.tags.some(t => p.tags.includes(t)))).slice(0, 3);
   const hasToc = p.toc.length >= 3;
   const tocList = '<ol>' + p.toc.map(t => '<li><a href="#' + t.id + '">' + t.html.replace(/<a [^>]*>|<\/a>/g, '') + '</a></li>').join('') + '</ol>';
-  const side = recentBox(related.slice(0, 4), 'More posts') + (hasToc ? '<nav class="side-box side-toc" aria-label="On this page"><h2 class="side-title">On this page</h2>' + tocList + '</nav>' : '');
+  const side = (hasToc ? '<nav class="side-section side-toc" aria-label="On this page"><h2 class="side-label">On this page</h2>' + tocList + '</nav>' : '')
+    + (related.length ? '<section class="side-section"><h2 class="side-label">More posts</h2><ul class="side-posts">' + related.map(o => '<li><a href="/blog/' + o.slug + '/">' + esc(o.title) + '</a><small>' + niceDate(o.date) + '</small></li>').join('') + '</ul></section>' : '');
   const page = head({ title: p.title + ' | Hamza Khan', description: p.description, url: p.url, image, imageAlt, type: 'article', robots: p.draft ? 'noindex,nofollow' : 'index,follow',
     extra: '<meta property="article:published_time" content="' + p.date + '"><meta property="article:modified_time" content="' + p.updated + '">' + p.tags.map(t => '<meta property="article:tag" content="' + esc(t) + '">').join('') + schema(graph) })
-    + '<body class="blog-page"><div class="read-progress" aria-hidden="true"><span></span></div>' + header
+    + '<body class="blog-page">' + header
     + '<main id="main" class="wrap blog-shell' + (side ? '' : ' no-side') + '">'
     + '<article class="post">'
-    + '<header class="post-head"><h1>' + esc(p.title) + '</h1><p class="post-line">' + metaLine(p, true) + (p.updated !== p.date ? '<span>Updated <time datetime="' + p.updated + '">' + niceDate(p.updated) + '</time></span>' : '') + '</p></header>'
+    + '<header class="post-head"><p class="post-crumb"><a href="/blog/">Blog</a></p><h1>' + esc(p.title) + '</h1><p class="post-line">' + metaLine(p, true) + (p.updated !== p.date ? '<span>Updated <time datetime="' + p.updated + '">' + niceDate(p.updated) + '</time></span>' : '') + '</p></header>'
     + (p.coverImage ? '<figure class="post-cover"><img src="' + esc(p.coverImage) + '" alt="' + esc(imageAlt) + '" decoding="async" fetchpriority="high"></figure>' : '')
     + (hasToc ? '<details class="toc-inline"><summary>On this page</summary>' + tocList + '</details>' : '')
     + '<div class="post-body">' + p.html + '</div>'
-    + '<section class="about-author" aria-label="About the author"><img src="' + avatar + '" alt="" width="72" height="72" loading="lazy"><div><h2>About ' + esc(p.author || who) + '</h2><p>' + esc(aboutText) + ' See more work on the <a href="/">portfolio</a>, or connect on <a href="' + linkedIn + '" rel="noopener">LinkedIn</a> and <a href="' + github + '" rel="noopener">GitHub</a>.</p></div></section>'
-    + '<div class="post-next"><a href="/blog/">← All posts</a></div>'
+    + '<footer class="post-foot"><img src="' + avatar + '" alt="" width="48" height="48" loading="lazy"><p><strong>Written by ' + esc(p.author || who) + '.</strong> ' + esc(aboutText) + ' More on the <a href="/">portfolio</a>, <a href="' + linkedIn + '" rel="noopener">LinkedIn</a> and <a href="' + github + '" rel="noopener">GitHub</a>.</p></footer>'
+    + '<p class="post-back"><a href="/blog/">← All posts</a></p>'
     + '</article>'
     + (side ? '<aside class="blog-side" aria-label="Sidebar">' + side + '</aside>' : '')
     + '</main>' + footer + '<script src="/blog/blog.js" defer></script></body></html>';
@@ -273,10 +274,10 @@ const listing = head({ title: 'Blog | ' + who, description: listDesc, url: blogU
     { '@type': 'Blog', '@id': blogUrl + '#blog', url: blogUrl, name: who + ' blog', description: listDesc, author: { '@id': personId }, publisher: { '@id': personId }, blogPost: posts.filter(p => !p.draft).map(p => ({ '@type': 'BlogPosting', '@id': p.url + '#article', headline: p.title, url: p.url, datePublished: p.date, dateModified: p.updated })) },
     breadcrumb([['Portfolio', home], ['Blog', blogUrl]])
   ] }) })
-  + '<body class="blog-page">' + header + '<main id="main" class="wrap blog-shell">'
-  + '<div class="blog-list"><header class="post-head"><h1>Blog</h1><p class="blog-lede">' + esc(lede) + '</p></header>'
-  + posts.map(row).join('') + '</div>'
-  + '<aside class="blog-side" aria-label="Sidebar">' + followBox + '</aside>'
+  + '<body class="blog-page">' + header + '<main id="main" class="wrap blog-index">'
+  + '<header class="blog-head"><h1>Blog</h1><p class="blog-lede">' + esc(lede) + '</p>'
+  + '<p class="blog-follow"><a href="' + linkedIn + '" rel="noopener">LinkedIn</a><a href="' + github + '" rel="noopener">GitHub</a><a href="/blog/feed.xml">RSS</a></p></header>'
+  + '<div class="post-list">' + posts.map(row).join('') + '</div>'
   + '</main>' + footer + '</body></html>';
 fs.writeFileSync(path.join(outDir, 'index.html'), listing);
 

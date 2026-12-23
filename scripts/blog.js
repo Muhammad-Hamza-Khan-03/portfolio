@@ -1,7 +1,5 @@
 // Small enhancements for blog post pages. The page works fully without this file.
 (function () {
-  var bar = document.querySelector('.read-progress span');
-  var body = document.querySelector('.post-body');
   var toc = document.querySelector('.side-toc');
   var links = toc ? Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]')) : [];
   var heads = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
@@ -13,12 +11,6 @@
   var ticking = false;
   function update() {
     ticking = false;
-    if (bar && body) {
-      var r = body.getBoundingClientRect();
-      var total = r.height - window.innerHeight * 0.6;
-      var done = Math.min(1, Math.max(0, (-r.top + window.innerHeight * 0.25) / (total > 0 ? total : 1)));
-      bar.style.transform = 'scaleX(' + done + ')';
-    }
     if (links.length) {
       var current = 0;
       for (var i = 0; i < heads.length; i++) if (heads[i] && heads[i].getBoundingClientRect().top < 140) current = i;
