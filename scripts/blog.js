@@ -2,21 +2,13 @@
 (function () {
   var bar = document.querySelector('.read-progress span');
   var body = document.querySelector('.post-body');
-  var toc = document.querySelector('.post-toc');
+  var toc = document.querySelector('.side-toc');
   var links = toc ? Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]')) : [];
   var heads = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
-  var wide = window.matchMedia('(min-width: 1101px)');
 
-  // table of contents: always open on wide screens, folded on small screens
-  if (toc) {
-    var setOpen = function () { toc.open = wide.matches; };
-    setOpen();
-    if (wide.addEventListener) wide.addEventListener('change', setOpen);
-    toc.addEventListener('click', function (e) {
-      if (e.target.tagName === 'SUMMARY' && wide.matches) e.preventDefault();
-      if (e.target.tagName === 'A' && !wide.matches) toc.open = false;
-    });
-  }
+  // the small-screen contents box folds itself after a jump
+  var inline = document.querySelector('.toc-inline');
+  if (inline) inline.addEventListener('click', function (e) { if (e.target.tagName === 'A') inline.open = false; });
 
   var ticking = false;
   function update() {

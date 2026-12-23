@@ -166,7 +166,8 @@ const header = '<a class="skip" href="#main">Skip to content</a><header class="n
 const footer = '<footer class="wrap"><a class="brand" href="/#top">MUHAMMAD HAMZA KHAN<span class="accent">.</span></a><p>Full-Stack AI Engineer · Lahore, Pakistan</p><a href="#top">Back to top ↑</a></footer>';
 const avatar = '/assets/hamza-khan-headshot.webp';
 const authorRole = 'Full-Stack AI Engineer, Lahore';
-const authorBio = 'I build Python backends, AI integrations and workflow automation, and I write down what I learn along the way.';
+const authorBio = 'Notes from building Python backends, AI integrations and workflow automation.';
+const aboutText = who + ' is a Full-Stack AI Engineer in Lahore, Pakistan, building Python backends, AI integrations and workflow automation.';
 const linkedIn = 'https://www.linkedin.com/in/muhammadhamzakhan/';
 const github = 'https://github.com/Muhammad-Hamza-Khan-03';
 
@@ -217,13 +218,27 @@ const dateLine = p => '<time datetime="' + p.date + '">' + niceDate(p.date) + '<
 const draftBadge = p => p.draft ? '<span class="post-draft">Draft</span>' : '';
 const topic = p => p.tags[0] ? esc(p.tags[0]) : 'Article';
 
-// one post card, used on the listing page and under each post
-const card = (p, level = 'h2') => '<article class="post-card">'
-  + (p.coverImage ? '<div class="post-card-media"><img src="' + esc(p.coverImage) + '" alt="" loading="lazy" decoding="async"></div>' : '')
-  + '<div class="post-card-body"><div class="post-card-top"><span class="badge">' + topic(p) + '</span>' + draftBadge(p) + '<span class="post-card-date">' + dateLine(p) + '</span></div>'
-  + '<' + level + '><a class="post-card-link" href="/blog/' + p.slug + '/">' + esc(p.title) + '</a></' + level + '>'
+// one post row, used on the listing page (image left, text right, like a classic blog list)
+const row = p => '<article class="post-row">'
+  + (p.coverImage ? '<div class="post-row-media"><img src="' + esc(p.coverImage) + '" alt="" loading="lazy" decoding="async"></div>' : '<div class="post-row-media is-empty" aria-hidden="true"><span>' + topic(p) + '</span></div>')
+  + '<div class="post-row-body"><h2><a class="post-card-link" href="/blog/' + p.slug + '/">' + esc(p.title) + '</a></h2>'
+  + '<p class="post-line">' + metaLine(p) + '</p>'
   + '<p>' + esc(p.description) + '</p>'
-  + '<div class="post-card-foot"><span>' + p.minutes + ' min read</span><span class="post-card-cta" aria-hidden="true">Read post <i>↗</i></span></div></div></article>';
+  + '<span class="post-more" aria-hidden="true">Read more <i>→</i></span></div></article>';
+
+// "Posted by Name | date | topic | N min read"
+const metaLine = (p, withAuthor = false) => (withAuthor ? '<span>Posted by <a href="/#about">' + esc(p.author || who) + '</a></span>' : '')
+  + '<span>' + dateLine(p) + '</span><span>' + topic(p) + '</span><span>' + p.minutes + ' min read</span>' + draftBadge(p);
+
+// sidebar, shared by the listing page and every post
+const followBox = '<section class="side-box side-author"><img src="' + avatar + '" alt="" width="56" height="56" loading="lazy"><div><p class="side-name">' + esc(who) + '</p><p class="side-role">' + authorRole + '</p></div>'
+  + '<p class="side-bio">' + esc(authorBio) + '</p>'
+  + '<div class="side-follow"><a href="' + linkedIn + '" rel="noopener">LinkedIn</a><a href="' + github + '" rel="noopener">GitHub</a><a href="/blog/feed.xml">RSS</a></div></section>';
+const recentBox = (list, title) => list.length ? '<section class="side-box"><h2 class="side-title">' + title + '</h2><ul class="side-posts">'
+  + list.map(o => '<li><a href="/blog/' + o.slug + '/">' + (o.coverImage ? '<img src="' + esc(o.coverImage) + '" alt="" width="72" height="54" loading="lazy">' : '<span class="side-thumb" aria-hidden="true"></span>') + '<span><strong>' + esc(o.title) + '</strong><small>' + niceDate(o.date) + '</small></span></a></li>').join('')
+  + '</ul></section>' : '';
+const topicsBox = tags => tags.length ? '<section class="side-box"><h2 class="side-title">Topics</h2><ul class="side-topics">' + tags.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></section>' : '';
+const allTags = [...new Set(posts.flatMap(p => p.tags))];
 
 posts.forEach((p, k) => {
   const image = absolute(p.coverImage || p.ogImage) || home + 'assets/portfolio-share.png';
@@ -233,29 +248,24 @@ posts.forEach((p, k) => {
     breadcrumb([['Portfolio', home], ['Blog', blogUrl], [p.title, p.url]])
   ] };
   const others = posts.filter(o => o !== p);
-  const related = others.filter(o => o.tags.some(t => p.tags.includes(t))).concat(others.filter(o => !o.tags.some(t => p.tags.includes(t)))).slice(0, 2);
+  const related = others.filter(o => o.tags.some(t => p.tags.includes(t))).concat(others.filter(o => !o.tags.some(t => p.tags.includes(t))));
   const hasToc = p.toc.length >= 3;
-  const tocItems = p.toc.map(t => '<li><a href="#' + t.id + '">' + t.html.replace(/<a [^>]*>|<\/a>/g, '') + '</a></li>').join('');
+  const tocList = '<ol>' + p.toc.map(t => '<li><a href="#' + t.id + '">' + t.html.replace(/<a [^>]*>|<\/a>/g, '') + '</a></li>').join('') + '</ol>';
   const page = head({ title: p.title + ' | Hamza Khan', description: p.description, url: p.url, image, imageAlt, type: 'article', robots: p.draft ? 'noindex,nofollow' : 'index,follow',
     extra: '<meta property="article:published_time" content="' + p.date + '"><meta property="article:modified_time" content="' + p.updated + '">' + p.tags.map(t => '<meta property="article:tag" content="' + esc(t) + '">').join('') + schema(graph) })
     + '<body class="blog-page"><div class="read-progress" aria-hidden="true"><span></span></div>' + header
-    + '<main id="main" class="wrap post-main"><article class="post">'
-    + '<header class="post-hero"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portfolio</a></li><li><a href="/blog/">Blog</a></li></ol></nav>'
-    + '<p class="eyebrow"><span class="line"></span>' + topic(p).toUpperCase() + draftBadge(p) + '</p>'
-    + '<h1>' + esc(p.title) + '</h1><p class="post-summary">' + esc(p.description) + '</p>'
-    + '<div class="post-meta"><img class="post-avatar" src="' + avatar + '" alt="" width="46" height="46"><div class="post-author"><strong>' + esc(p.author || who) + '</strong><span>' + authorRole + '</span></div>'
-    + '<ul class="post-facts"><li>' + dateLine(p) + '</li>' + (p.updated !== p.date ? '<li>Updated <time datetime="' + p.updated + '">' + niceDate(p.updated) + '</time></li>' : '') + '<li>' + p.minutes + ' min read</li></ul></div></header>'
+    + '<main id="main" class="wrap blog-shell">'
+    + '<article class="post">'
+    + '<header class="post-head"><h1>' + esc(p.title) + '</h1><p class="post-line">' + metaLine(p, true) + (p.updated !== p.date ? '<span>Updated <time datetime="' + p.updated + '">' + niceDate(p.updated) + '</time></span>' : '') + '</p></header>'
     + (p.coverImage ? '<figure class="post-cover"><img src="' + esc(p.coverImage) + '" alt="' + esc(imageAlt) + '" decoding="async" fetchpriority="high"></figure>' : '')
-    + '<div class="post-layout' + (hasToc ? '' : ' no-toc') + '">'
-    + (hasToc ? '<aside class="post-aside"><details class="post-toc" open><summary>On this page</summary><ol>' + tocItems + '</ol></details></aside>' : '')
-    + '<div class="post-content"><div class="post-body">' + p.html + '</div>'
-    + '<div class="post-end">'
+    + (hasToc ? '<details class="toc-inline"><summary>On this page</summary>' + tocList + '</details>' : '')
+    + '<div class="post-body">' + p.html + '</div>'
     + (p.tags.length ? '<ul class="post-tags" aria-label="Topics">' + p.tags.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '')
-    + '<div class="author-card"><img src="' + avatar + '" alt="" width="64" height="64" loading="lazy"><div><p class="author-label">Written by</p><p class="author-name">' + esc(p.author || who) + '</p><p class="author-bio">' + esc(authorBio) + '</p>'
-    + '<p class="author-links"><a href="/">Portfolio</a><a href="' + linkedIn + '" rel="noopener">LinkedIn ↗</a><a href="' + github + '" rel="noopener">GitHub ↗</a></p></div></div>'
-    + '</div></div></div></article>'
-    + (related.length ? '<section class="more-posts" aria-labelledby="more-heading"><div class="more-posts-head"><h2 id="more-heading">Keep reading</h2><a href="/blog/">All posts <span aria-hidden="true">→</span></a></div><div class="post-grid">' + related.map(o => card(o, 'h3')).join('') + '</div></section>'
-      : '<div class="post-next"><a href="/blog/">← All posts</a><a href="/#contact">Get in touch <span aria-hidden="true">↗</span></a></div>')
+    + '<section class="about-author" aria-label="About the author"><img src="' + avatar + '" alt="" width="72" height="72" loading="lazy"><div><h2>About ' + esc(p.author || who) + '</h2><p>' + esc(aboutText) + ' See more work on the <a href="/">portfolio</a>, or connect on <a href="' + linkedIn + '" rel="noopener">LinkedIn</a> and <a href="' + github + '" rel="noopener">GitHub</a>.</p></div></section>'
+    + '<div class="post-next"><a href="/blog/">← All posts</a><a href="/#contact">Get in touch <span aria-hidden="true">↗</span></a></div>'
+    + '</article>'
+    + '<aside class="blog-side" aria-label="Sidebar">' + followBox + recentBox(related.slice(0, 4), 'More posts')
+    + (hasToc ? '<nav class="side-box side-toc" aria-label="On this page"><h2 class="side-title">On this page</h2>' + tocList + '</nav>' : '') + '</aside>'
     + '</main>' + footer + '<script src="/blog/blog.js" defer></script></body></html>';
   fs.mkdirSync(path.join(outDir, p.slug), { recursive: true });
   fs.writeFileSync(path.join(outDir, p.slug, 'index.html'), page);
@@ -264,26 +274,15 @@ posts.forEach((p, k) => {
 // listing page
 const listDesc = 'Practical notes by ' + who + ', a Full-Stack AI Engineer in Lahore, on Python backends, LLM apps, RAG, AI agents, evaluation and automation.';
 const lede = 'Plain guides on Python backends, LLM apps, RAG, AI agents and automation, written from real project work.';
-const allTags = [...new Set(posts.flatMap(p => p.tags))];
-const [lead, ...rest] = posts;
-const feature = '<article class="post-feature' + (lead.coverImage ? ' has-media' : '') + '">'
-  + '<div class="post-feature-body"><div class="post-card-top"><span class="feature-label">Latest</span><span class="badge">' + topic(lead) + '</span>' + draftBadge(lead) + '</div>'
-  + '<h2><a class="post-card-link" href="/blog/' + lead.slug + '/">' + esc(lead.title) + '</a></h2><p>' + esc(lead.description) + '</p>'
-  + '<div class="post-card-foot"><span>' + dateLine(lead) + ' · ' + lead.minutes + ' min read</span><span class="post-card-cta" aria-hidden="true">Read post <i>↗</i></span></div></div>'
-  + (lead.coverImage ? '<div class="post-feature-media"><img src="' + esc(lead.coverImage) + '" alt="" decoding="async"></div>' : '')
-  + '</article>';
 const listing = head({ title: 'Blog | ' + who, description: listDesc, url: blogUrl, image: home + 'assets/portfolio-share.png', imageAlt: who + ' blog', type: 'website', robots: posts.every(p => p.draft) ? 'noindex,nofollow' : 'index,follow',
   extra: schema({ '@graph': [
     { '@type': 'Blog', '@id': blogUrl + '#blog', url: blogUrl, name: who + ' blog', description: listDesc, author: { '@id': personId }, publisher: { '@id': personId }, blogPost: posts.filter(p => !p.draft).map(p => ({ '@type': 'BlogPosting', '@id': p.url + '#article', headline: p.title, url: p.url, datePublished: p.date, dateModified: p.updated })) },
     breadcrumb([['Portfolio', home], ['Blog', blogUrl]])
   ] }) })
-  + '<body class="blog-page">' + header + '<main id="main" class="wrap blog-main">'
-  + '<section class="blog-hero"><p class="eyebrow"><span class="line"></span>BLOG</p><div class="blog-hero-row"><h1>Notes on building with <span>AI</span></h1>'
-  + '<div class="blog-hero-side"><p>' + esc(lede) + '</p><a class="rss-link" href="/blog/feed.xml">RSS feed <span aria-hidden="true">↗</span></a></div></div>'
-  + (allTags.length > 1 ? '<ul class="topic-list" aria-label="Topics">' + allTags.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '')
-  + '</section>'
-  + feature
-  + (rest.length ? '<div class="group-title blog-group"><h2 class="blog-group-title">More posts</h2><span>' + rest.length + (rest.length === 1 ? ' POST' : ' POSTS') + '</span></div><div class="post-grid">' + rest.map(p => card(p)).join('') + '</div>' : '')
+  + '<body class="blog-page">' + header + '<main id="main" class="wrap blog-shell">'
+  + '<div class="blog-list"><header class="post-head"><h1>Blog</h1><p class="blog-lede">' + esc(lede) + '</p></header>'
+  + posts.map(row).join('') + '</div>'
+  + '<aside class="blog-side" aria-label="Sidebar">' + followBox + topicsBox(allTags) + '</aside>'
   + '</main>' + footer + '</body></html>';
 fs.writeFileSync(path.join(outDir, 'index.html'), listing);
 

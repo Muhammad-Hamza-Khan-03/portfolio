@@ -27,6 +27,24 @@ draft: true
 
 Required keys: `title`, `description`, `date`. Optional: `lastUpdated`, `author`, `tags`, `slug`, `coverImage`, `coverImageAlt` (or `og_image_alt`), `lang`, `draft`.
 
+## House format for posts
+
+Every post follows the same order, modelled on a classic blog article layout. The page puts the article on the left and a sidebar on the right.
+
+1. **Title.** Clear, and in the words people type into Google. Aim for 60 characters or fewer.
+2. **Meta line.** Added by the build: author, date, first tag as the topic, reading time.
+3. **Cover image.** Straight under the meta line. 1200 x 630 pixels works best. Set `coverImage` and `coverImageAlt`.
+4. **Opening.** Two to four short paragraphs of one or two sentences each. Name the reader's problem and say what the post will give them. No heading before the opening.
+5. **Body.** Three to six `##` sections with plain, descriptive headings. Use `###` under a section only when it needs smaller parts. Keep paragraphs short.
+6. **Lists.** Numbered lists for steps. Bullet lists for tips, each starting with a bold lead phrase and a colon, for example `- **Pick one reader:** Write for a single person you can picture.`
+7. **Links.** Link to a related post or case study inside the sentence where it helps the reader.
+8. **Closing section.** A last `##` section that sums up the main point in a few lines and points to one next step or asks the reader one question.
+9. **Questions (optional).** Three to five real questions, each as `<details><summary>Question?</summary><p>Answer.</p></details>`.
+
+The build then adds the tags, an "About the author" box, links back to all posts, and the sidebar (author card with LinkedIn, GitHub and RSS, more posts, and an "On this page" list for posts with three or more sections).
+
+Writing voice: natural and conversational, easy words a beginner understands, numbers and facts where they help, no dashes, no shortened words, no buzz words, and nothing that reads as selling or showing off.
+
 ## What the build adds
 
 - A post page with canonical URL, Open Graph and Twitter tags, `BlogPosting` and `BreadcrumbList` JSON-LD, reading time and an "On this page" list when a post has three or more H2 sections.
