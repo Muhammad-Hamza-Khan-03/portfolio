@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node scripts/portfolio-discovery.mjs && node scripts/configure-origin.mjs",
+  "buildCommand": "node scripts/portfolio-discovery.mjs && node scripts/build-blog.mjs && node scripts/configure-origin.mjs",
   "installCommand": "",
   "outputDirectory": "dist",
   "trailingSlash": true,
