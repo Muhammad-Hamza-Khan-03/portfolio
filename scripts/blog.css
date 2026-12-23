@@ -11,7 +11,7 @@
 /* title, then one meta line, then the image */
 .post-head h1{font-size:clamp(34px,4.2vw,52px);letter-spacing:-.04em;line-height:1.1;overflow-wrap:anywhere}
 .post-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:18px 0 0;font-size:14px;color:var(--muted)}
-.post-line>span+span::before{content:"|";margin:0 12px;color:#4a5345}
+.post-line>span+span:not(.post-draft)::before{content:"|";margin:0 12px;color:#4a5345}
 .post-line a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .post-line .post-draft{margin-left:12px}
 .post-cover{margin:28px 0 34px;border:1px solid #3a4534;border-radius:8px;overflow:hidden;background:#151914}
@@ -142,7 +142,7 @@
 }
 @media(max-width:650px){
 .post-line{font-size:13px}
-.post-line>span+span::before{margin:0 8px}
+.post-line>span+span:not(.post-draft)::before{margin:0 8px}
 .post-row{grid-template-columns:1fr;gap:16px}
 .post-row-media{aspect-ratio:16/9}
 .post-body{font-size:17px;line-height:1.75}
