@@ -249,11 +249,11 @@ posts.forEach((p, k) => {
     + '<div class="post-layout' + (hasToc ? '' : ' no-toc') + '">'
     + (hasToc ? '<aside class="post-aside"><details class="post-toc" open><summary>On this page</summary><ol>' + tocItems + '</ol></details></aside>' : '')
     + '<div class="post-content"><div class="post-body">' + p.html + '</div>'
-    + '<footer class="post-end">'
+    + '<div class="post-end">'
     + (p.tags.length ? '<ul class="post-tags" aria-label="Topics">' + p.tags.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '')
     + '<div class="author-card"><img src="' + avatar + '" alt="" width="64" height="64" loading="lazy"><div><p class="author-label">Written by</p><p class="author-name">' + esc(p.author || who) + '</p><p class="author-bio">' + esc(authorBio) + '</p>'
     + '<p class="author-links"><a href="/">Portfolio</a><a href="' + linkedIn + '" rel="noopener">LinkedIn ↗</a><a href="' + github + '" rel="noopener">GitHub ↗</a></p></div></div>'
-    + '</footer></div></div></article>'
+    + '</div></div></div></article>'
     + (related.length ? '<section class="more-posts" aria-labelledby="more-heading"><div class="more-posts-head"><h2 id="more-heading">Keep reading</h2><a href="/blog/">All posts <span aria-hidden="true">→</span></a></div><div class="post-grid">' + related.map(o => card(o, 'h3')).join('') + '</div></section>'
       : '<div class="post-next"><a href="/blog/">← All posts</a><a href="/#contact">Get in touch <span aria-hidden="true">↗</span></a></div>')
     + '</main>' + footer + '<script src="/blog/blog.js" defer></script></body></html>';
