@@ -4,9 +4,9 @@
 <iframe src="/" width="360"></iframe><iframe src="/" width="390"></iframe><iframe src="/" width="412"></iframe>
 <script>
 function check(){var lines=[];Array.prototype.forEach.call(document.querySelectorAll('iframe'),function(f){
- try{var d=f.contentDocument,w=f.contentWindow;var st=d.createElement('style');st.textContent='html,body{overflow:visible!important}';d.head.appendChild(st);
+ try{var d=f.contentDocument,w=f.contentWindow;var st=d.createElement('style');st.textContent='html{scrollbar-width:none}html::-webkit-scrollbar{display:none}html,body{overflow:visible!important}';d.head.appendChild(st);
  var vw=d.documentElement.clientWidth,sw=d.documentElement.scrollWidth;var worst=[];
- d.querySelectorAll('body *').forEach(function(el){var r=el.getBoundingClientRect();if(r.right>vw+1&&r.width>0){worst.push((el.className&&el.className.baseVal===undefined?el.className:el.tagName)+'→'+Math.round(r.right));}});
+ d.querySelectorAll("body *").forEach(function(el){var r=el.getBoundingClientRect();if(r.right>vw+1&&r.width>0){worst.push((el.className&&el.className.baseVal===undefined?el.className:el.tagName)+'→'+Math.round(r.right));}});
  lines.push(f.width+'px: viewport '+vw+', page width '+sw+(sw>vw?'  OVERFLOW':'  ok')+(worst.length?'  wide: '+worst.slice(0,6).join(', '):''));st.remove();}catch(e){lines.push(f.width+': '+e)}});
  document.getElementById('out').innerHTML=lines.join('<br>');}
 window.addEventListener('load',function(){setTimeout(check,3500)});
