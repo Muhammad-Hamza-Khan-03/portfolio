@@ -272,9 +272,33 @@ footer{position:relative}footer::before{content:"";position:absolute;top:0;left:
 .has-cal #book-intro{margin:6px 0 0;max-width:56ch}
 .cal-inline{position:relative;margin:14px -8px 0;min-height:520px}
 .cal-inline iframe{display:block;width:100%!important;border:0}
-.cal-loading{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:24px;text-align:center;font-size:14px;color:var(--muted)}
-.cal-loading a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
-.cal-inline.ready .cal-loading{display:none}
 .has-cal .book-hire{margin-top:16px}
 .book-sep{margin:0 10px;color:var(--line)}
 @media(max-width:650px){.book-dialog.has-cal{width:100%;max-width:100%;max-height:94vh}.has-cal .book-panel{padding:22px 14px 16px}.has-cal .book-panel h2{font-size:24px;padding-right:44px}.cal-inline{min-height:460px;margin-top:14px}.book-sep{display:block;height:6px;font-size:0}}
+/* Calendar loader: a calm skeleton of the month with three pulsing dots. */
+.cal-inline>:not(.cal-skel):not(.cal-status){opacity:0;transition:opacity .35s ease}
+.cal-inline.ready>:not(.cal-skel):not(.cal-status){opacity:1}
+.cal-skel{position:absolute;inset:0 8px;padding:22px 18px;pointer-events:none;transition:opacity .3s ease}
+.cal-skel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.cal-skel-head b{width:140px;height:16px;border-radius:6px;background:#232a22}
+.cal-skel-head span{width:54px;height:16px;border-radius:6px;background:#1d231c}
+.cal-skel-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:460px}
+.cal-skel-grid i{aspect-ratio:1/1;border-radius:8px;background:#1b211b}
+.cal-skel-grid i:nth-child(n+18){background:#232b21}
+.cal-status{position:absolute;left:0;right:0;top:330px;display:flex;flex-direction:column;align-items:center;gap:10px;margin:0;padding:0 20px;text-align:center;font-size:14px;color:var(--muted);transition:opacity .3s ease}
+.cal-slow{display:none;max-width:34ch}
+.cal-slow a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.cal-inline.slow .cal-slow,.cal-inline.failed .cal-slow{display:block}
+.cal-inline.failed .cal-msg{display:none}
+.cal-dots{display:inline-flex;gap:6px}
+.cal-dots i{width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.35}
+.cal-inline.ready .cal-skel,.cal-inline.ready .cal-status{opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:no-preference){
+ .cal-skel-grid i{animation:calPulse 1.6s ease-in-out infinite;animation-delay:calc(var(--d,0) * 1s)}
+ .cal-skel-grid i:nth-child(7n+1){--d:0}.cal-skel-grid i:nth-child(7n+2){--d:.08}.cal-skel-grid i:nth-child(7n+3){--d:.16}.cal-skel-grid i:nth-child(7n+4){--d:.24}.cal-skel-grid i:nth-child(7n+5){--d:.32}.cal-skel-grid i:nth-child(7n+6){--d:.4}.cal-skel-grid i:nth-child(7n){--d:.48}
+ .cal-dots i{animation:calDot 1.2s ease-in-out infinite}.cal-dots i:nth-child(2){animation-delay:.15s}.cal-dots i:nth-child(3){animation-delay:.3s}
+}
+@keyframes calPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes calDot{0%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+@media(min-width:651px){.cal-skel-grid{margin:0 auto}.cal-skel-head{max-width:460px;margin-left:auto;margin-right:auto}}
+@media(max-width:650px){.cal-skel{padding:18px 10px}.cal-skel-grid{gap:6px}.cal-status{top:auto;bottom:120px}}

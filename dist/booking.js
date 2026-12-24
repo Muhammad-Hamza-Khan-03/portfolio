@@ -43,7 +43,7 @@
     calStarted = true;
     loadCal();
     var Cal = window.Cal;
-    Cal('init', NS, { origin: 'https://cal.com' });
+    if (!Cal.ns || !Cal.ns[NS]) Cal('init', NS, { origin: 'https://cal.com' });
     var cal = Cal.ns[NS];
     cal('inline', {
       elementOrSelector: '#cal-inline',
@@ -56,11 +56,34 @@
       layout: 'month_view',
       cssVarsPerTheme: { dark: { 'cal-brand': '#c4f16b', 'cal-brand-emphasis': '#d4f78f', 'cal-brand-text': '#15200a' } }
     });
-    cal('on', { action: 'linkReady', callback: function () { slot.classList.add('ready'); } });
+    var ready = function () { slot.classList.add('ready'); slot.classList.remove('slow'); };
+    cal('on', { action: 'linkReady', callback: ready });
+    cal('on', { action: '__iframeReady', callback: function () { setTimeout(ready, 900); } });
+    cal('on', { action: 'linkFailed', callback: function () { slot.classList.add('failed'); } });
+    // Slow connections: say so after a while, and offer the direct page.
+    setTimeout(function () { if (!slot.classList.contains('ready')) slot.classList.add('slow'); }, 9000);
+    // Never leave the calendar hidden if Cal.com's ready signal is missed.
+    setTimeout(ready, 20000);
     var booked = function () { store('localStorage', SENT, '1'); };
     cal('on', { action: 'bookingSuccessful', callback: booked });
     cal('on', { action: 'bookingSuccessfulV2', callback: booked });
   }
+
+  // Warm up Cal.com's files while the visitor reads, so the calendar shows
+  // quickly when the popup opens. Skipped for people saving data.
+  var warmed = false;
+  function warm() {
+    var c = navigator.connection;
+    if (warmed || calStarted || (c && (c.saveData || /2g/.test(c.effectiveType || '')))) return;
+    warmed = true;
+    loadCal();
+    window.Cal('init', NS, { origin: 'https://cal.com' });
+    window.Cal.ns[NS]('preload', { calLink: CAL_LINK });
+  }
+  window.addEventListener('load', function () {
+    (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(warm, { timeout: 2500 });
+  });
+  document.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('[data-book]')) warm(); }, { passive: true });
 
   function open() {
     if (dialog.open) return;
