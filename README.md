@@ -66,6 +66,20 @@ Open `http://localhost:8000`. To see the built version, run the two scripts firs
 
 Pushes to `main` deploy automatically once the GitHub integration is connected.
 
+## Free call booking
+
+The home page has a "Book a free call" dialog (`dist/booking.js`, markup at the end of `dist/index.html`). It opens from every "Book a free call" button and once per visit a few seconds after the page loads.
+
+Requests go to the Vercel Function `api/book.js`, which emails them through [Resend](https://resend.com). Set these in Vercel, then redeploy:
+
+| Variable | Value |
+|---|---|
+| `RESEND_API_KEY` | An API key from Resend |
+| `BOOKING_TO_EMAIL` | The inbox that should receive requests |
+| `BOOKING_FROM_EMAIL` | Optional. A sender on a domain verified in Resend. Without it, Resend's test sender is used, which only delivers to the Resend account's own email |
+
+Until both required variables are set, the function answers 503 and the dialog opens the visitor's mail app with the request filled in, so nothing is lost.
+
 ## Notes for search visibility
 
 Structured data helps only after pages are indexed. After deploying, submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools (Bing's index also feeds several AI assistants), and link the site from your GitHub profile and repositories.
