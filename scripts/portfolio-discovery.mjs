@@ -38,7 +38,7 @@ fs.writeFileSync('dist/index.html',idx);
 const projects=fs.readdirSync('dist/projects').filter(p=>p!=='komi-store').sort();
 fs.rmSync('dist/projects/komi-store',{recursive:true,force:true});
 const slugs={insightai:'A collaborative open-source Python library with CLI and notebook workflows.', 'youtube-discord':'Built a prototype that turns transcripts into drafts for Discord.',nexusdrive:'Connected ingestion, model tracking, prediction serving, and a React interface in one prototype.','elegance-shawls':'The storefront prepares a WhatsApp enquiry with the selected products. Payment is not handled on-site.','medical-qa':'Created a shared evaluation setup for comparing transformer runs.','churn-prediction':'Compared churn models and used SHAP and LIME to explain predictions.','learn-bridge':'Connected tutor discovery, booking, and messaging in a collaborative prototype.','spotify-sentimeter':'Built a prototype that analyzes lyrics with VADER and an experimental classifier.','airbnb-sentiment':'Compared review sentiment and ratings with listing revenue signals.','dashboard-dynamic':'Built a dashboard experiment with uploads, charts and AI-assisted analysis.',quill:'Separated the shopping interface from the admin panel in a storefront experiment.'};
-const updated='2026-12-17';
+const updated='2026-12-24';
 const nexusRepos=[
  ['NexusDrive','https://github.com/Muhammad-Hamza-Khan-03/NexusDrive','Python','FastAPI service with two LightGBM models (delivery ETA regression and delay-risk classification), Redis caching and MLflow tracking.'],
  ['NexusDrive-Web-frontend','https://github.com/Muhammad-Hamza-Khan-03/NexusDrive-Web-frontend','TypeScript','React, TypeScript and Vite dashboard that requests ETA and delay-risk predictions from the NexusDrive API.'],
@@ -71,10 +71,10 @@ for (const slug of projects) {
   ...nexusRepos.map(([n,u,lang,d])=>({'@type':'SoftwareSourceCode','@id':u,name:n,description:d,codeRepository:u,programmingLanguage:lang,author:{'@id':person['@id']},isPartOf:{'@id':canonical+'#article'}})),
   {'@type':'FAQPage','@id':canonical+'#faq',mainEntity:nexusFaqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
  ]}:{'@type':'Article','@id':canonical+'#article',mainEntityOfPage:canonical,headline:title,image,dateModified:updated,author:{'@type':'Person','@id':person['@id'],name:who,url:home}})+'</head>')
- .replace('</h1>','</h1><p class="case-byline">By '+who+' · Updated <time datetime="'+updated+'">17 Dec 2026</time></p>'+(result?'<p><strong>Result:</strong> '+escape(result)+'</p>':''));
+ .replace('</h1>','</h1><p class="case-byline">By '+who+' · Updated <time datetime="'+updated+'">24 Dec 2026</time></p>');
  if(slug==='nexusdrive'){
   if(!page.includes('<div class="case-repos">')) throw Error('Missing NexusDrive repo links');
-  page=page.replace('<div class="case-repos">','<section class="case-faq" id="faq"><p class="eyebrow">06 / FAQ</p><h2>NexusDrive questions</h2><div class="faq-list">'+nexusFaqs.map(([q,a])=>'<details open><summary>'+escape(q)+'</summary><p>'+escape(a)+'</p></details>').join('')+'</div></section><div class="case-repos">');
+  page=page.replace('<div class="case-repos">','<section class="case-faq" id="faq"><h2>NexusDrive questions (FAQ)</h2><div class="faq-list">'+nexusFaqs.map(([q,a])=>'<details><summary>'+escape(q)+'</summary><p>'+escape(a)+'</p></details>').join('')+'</div></section><div class="case-repos">');
  }
  fs.writeFileSync(p,page);
 }
