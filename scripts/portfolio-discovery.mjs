@@ -7,16 +7,12 @@ const linkedIn = 'https://www.linkedin.com/in/muhammadhamzakhan/';
 const github = 'https://github.com/Muhammad-Hamza-Khan-03';
 const person = {'@type':'Person','@id':home+'#person',name:who,url:home,jobTitle:role,image:home+'assets/hamza-khan-headshot.webp',worksFor:{'@type':'Organization',name:'Metaviz AI'},alumniOf:{'@type':'CollegeOrUniversity',name:'FAST-NUCES'},sameAs:[github,linkedIn],knowsAbout:['Full-stack development','Python','FastAPI','Backend engineering','Generative AI','AI integrations','Custom AI agents','Tool calling','Retrieval-augmented generation (RAG)','Workflow automation','n8n','Next.js','Machine learning','Data science']};
 const faqs = [
- ["What can you build?","I build SaaS dashboards, Python backends and full-stack applications. I can add agentic AI to existing software for a specific task, such as knowledge base search, customer support automation or passing an enquiry into the next system. For the handoff, I document how the API and workflow fit the product."],
- ['Can you work with the tools we already use?','Yes. I can scope a CRM integration that captures leads from a form or chatbot, checks for duplicate contacts before creating a record, and routes the enquiry to the right person. I’ll check the available APIs and webhooks before suggesting a rebuild.'],
- ['How do you keep AI workflows reliable?','I use structured outputs when another tool needs predictable fields, and test whether the values and tool actions are correct, not just whether the response is valid JSON. In booking and CRM workflows, idempotent webhooks help prevent retries from creating duplicate records.'],
- ['How long will it take?','That depends on the scope and access to your systems. I’ll give you a timeline after we agree on what the first version needs to do.'],
- ['What will it cost?','Share your budget and what success looks like. I’ll confirm a price for the agreed scope before work starts.'],
- ["Can you integrate AI with an app we already use?","Yes. The starting point is one use case, a source of truth and clear rules for when to hand a decision to a person."],
- ["What happens if the same event arrives twice?","I define which source event represents a unique action, then check that a replay updates the same record rather than creating another."],
- ["How do you test document Q&A?","I check answerable and unanswerable questions against the source and test what happens when the search returns the wrong document."],
- ["Can you work with a remote team?","I’m based in Lahore (UTC+5). Let’s agree on meeting and handoff overlap before work starts."],
- ['What will my team get at handoff?','I’ll explain how the API or n8n workflow runs, how to check failures, and where human approval is required. For AI workflows, I can include example inputs and expected results so the team can check behavior after changes.']
+ ['What can you build?','Web apps, Python backends, AI chatbots, RAG apps, AI agents and workflow automation.'],
+ ['Can you work with the tools we already use?','Yes. I connect your CRM, forms or booking system through their APIs before suggesting a rebuild.'],
+ ['How long will it take?','It depends on the scope. I give you a timeline once we agree on the first version.'],
+ ['What will it cost?','Share your budget and goal. I confirm a price for the agreed scope before work starts.'],
+ ['Can you work with a remote team?','Yes. I am in Lahore (UTC+5), and we agree on meeting times before work starts.'],
+ ['What do we get at handoff?','Working code, a short guide on how it runs and how to check problems, and notes on where a person should approve.']
 ];
 const escape = s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const schema = o=>'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org',...o}).replaceAll('<','\\u003c')+'</script>';
@@ -35,8 +31,8 @@ const services=[...idx.matchAll(/<article id="(service-[0-9]+)"><h3>([^<]*)<\/h3
 if (services.length!==6 || new Set(services.map(s=>s['@id'])).size!==6) throw Error('Expected six unique service cards');
 idx=common(idx)
  .replace(/<script type="application\/ld\+json">.*?<\/script>/,schema({'@graph':[{'@type':'ProfilePage','@id':home+'#profile',url:home,mainEntity:{'@id':person['@id']}},person,...services]}))
- .replace('<section id="contact"', "<section class=\"section wrap\" id=\"engineering-notes\"><div class=\"section-heading\"><h2>How I test tool-using AI</h2></div><p>A valid answer does not prove the agent called the right tool. The <a href=\"https://gist.github.com/Muhammad-Hamza-Khan-03/d285542c363eca6dc1ac461a4caaa99b\">runnable JavaScript fixture</a> matches results by call ID when results arrive out of order. No API key or model call is needed.</p><p>In a separate <a href=\"https://www.linkedin.com/feed/update/urn:li:share:7539202135566123010/\">OpenTelemetry walkthrough</a>, I explain how a trace can separate Claude model time from MCP tool time. These are engineering notes about LLMOps and observability, not a claim of operating a production observability platform.</p></section><section id=\"contact\"")
-.replace('<section id="contact"', '<section class="section wrap" id="faq"><div class="section-heading"><h2>Client questions</h2></div><div class="faq-list">'+faqs.map(([q,a])=>'<details><summary>'+escape(q)+'</summary><p>'+escape(a)+'</p></details>').join('')+'</div></section><section id="contact"')
+ .replace('<section id="contact"', "<section class=\"section wrap\" id=\"engineering-notes\"><div class=\"section-heading\"><h2>How I test AI agents</h2></div><p>I check that an agent called the right tool, not only that its answer looks right. See my <a href=\"https://gist.github.com/Muhammad-Hamza-Khan-03/d285542c363eca6dc1ac461a4caaa99b\">agent test example</a> and <a href=\"https://www.linkedin.com/feed/update/urn:li:share:7539202135566123010/\">tracing walkthrough</a>.</p></section><section id=\"contact\"")
+.replace('<section id="contact"', '<section class="section wrap" id="faq"><div class="section-heading"><h2>Client questions (FAQ)</h2></div><div class="faq-list">'+faqs.map(([q,a])=>'<details><summary>'+escape(q)+'</summary><p>'+escape(a)+'</p></details>').join('')+'</div></section><section id="contact"')
 ;
 fs.writeFileSync('dist/index.html',idx);
 const projects=fs.readdirSync('dist/projects').filter(p=>p!=='komi-store').sort();
