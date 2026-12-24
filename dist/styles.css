@@ -277,7 +277,7 @@ footer{position:relative}footer::before{content:"";position:absolute;top:0;left:
 @media(max-width:650px){.book-dialog.has-cal{width:100%;max-width:100%;max-height:94vh}.has-cal .book-panel{padding:22px 14px 16px}.has-cal .book-panel h2{font-size:24px;padding-right:44px}.cal-inline{min-height:460px;margin-top:14px}.book-sep{display:block;height:6px;font-size:0}}
 /* Calendar loader: a calm skeleton of the month with three pulsing dots. */
 .cal-inline>:not(.cal-skel):not(.cal-status){opacity:0;transition:opacity .35s ease}
-.cal-inline.ready>:not(.cal-skel):not(.cal-status){opacity:1}
+.cal-inline.shown>:not(.cal-skel):not(.cal-status){opacity:1}
 .cal-skel{position:absolute;inset:0 8px;padding:22px 18px;pointer-events:none;transition:opacity .3s ease}
 .cal-skel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
 .cal-skel-head b{width:140px;height:16px;border-radius:6px;background:#232a22}

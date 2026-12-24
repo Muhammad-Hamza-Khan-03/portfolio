@@ -56,9 +56,12 @@
       layout: 'month_view',
       cssVarsPerTheme: { dark: { 'cal-brand': '#c4f16b', 'cal-brand-emphasis': '#d4f78f', 'cal-brand-text': '#15200a' } }
     });
-    var ready = function () { slot.classList.add('ready'); slot.classList.remove('slow'); };
+    // The skeleton stays underneath until Cal.com has drawn the calendar,
+    // so the frame never shows as an empty box while it paints.
+    var shown = function () { slot.classList.add('shown'); };
+    var ready = function () { shown(); slot.classList.add('ready'); slot.classList.remove('slow'); };
     cal('on', { action: 'linkReady', callback: ready });
-    cal('on', { action: '__iframeReady', callback: function () { setTimeout(ready, 900); } });
+    cal('on', { action: '__iframeReady', callback: function () { shown(); setTimeout(ready, 3500); } });
     cal('on', { action: 'linkFailed', callback: function () { slot.classList.add('failed'); } });
     // Slow connections: say so after a while, and offer the direct page.
     setTimeout(function () { if (!slot.classList.contains('ready')) slot.classList.add('slow'); }, 9000);
