@@ -113,3 +113,76 @@ html.motion .case-flow.in li,html.motion .case-flow.in li+li::after{opacity:1;tr
 .book-dialog::backdrop{animation:fadein .22s ease}
 }
 @media print{html.motion .reveal,html.motion .case-flow li{opacity:1!important;transform:none!important}}
+
+/* Premium layer, following the ui-ux-pro-max portfolio direction: minimal Swiss
+   layout, quiet motion, soft aurora light in the site's own lime and teal.
+   Every background here is CSS or inline SVG, so nothing extra downloads. */
+:root{--ease-out:cubic-bezier(.2,.7,.2,1);--dur-fast:180ms;--dur-med:450ms;--glow-lime:rgba(196,241,107,.16);--glow-teal:rgba(64,170,150,.13);--band:#131715}
+html{scroll-padding-top:96px}
+body{overflow-x:hidden;overflow-x:clip;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Sticky glass header with a thin reading progress line. */
+.nav{position:sticky;top:0;z-index:30;height:76px;border-bottom-color:transparent}
+.nav::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:rgba(16,19,18,.78);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(48,55,47,.8)}
+.nav::after{content:"";position:absolute;left:calc(50% - 50vw);bottom:-1px;height:2px;width:100vw;background:linear-gradient(90deg,var(--accent),#7fd6b8);transform-origin:0 50%;transform:scaleX(0);opacity:0}
+@supports (animation-timeline: scroll()){@media (prefers-reduced-motion:no-preference){.nav::after{opacity:1;animation:progress linear both;animation-timeline:scroll(root)}}}
+@keyframes progress{to{transform:scaleX(1)}}
+
+/* Hero: aurora glow and a fading grid behind the headline. */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;top:-120px;bottom:-40px;left:calc(50% - 50vw);right:calc(50% - 50vw);pointer-events:none;
+ background:linear-gradient(rgba(240,241,234,.045) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(240,241,234,.045) 1px,transparent 1px) 0 0/56px 56px;
+ -webkit-mask-image:radial-gradient(ellipse 70% 60% at 35% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 35% 30%,#000 20%,transparent 75%)}
+.hero::after{content:"";position:absolute;z-index:-1;top:-160px;left:calc(50% - 50vw);width:100vw;height:820px;pointer-events:none;
+ background:radial-gradient(38% 46% at 22% 30%,var(--glow-lime),transparent 70%),radial-gradient(34% 40% at 78% 18%,var(--glow-teal),transparent 70%),radial-gradient(30% 30% at 60% 70%,rgba(196,241,107,.07),transparent 70%);filter:blur(8px)}
+.solution-headline>span{background:linear-gradient(100deg,#c4f16b 0%,#e4ffb0 45%,#9be39a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-headshot{box-shadow:0 0 0 4px rgba(196,241,107,.12),0 10px 30px rgba(0,0,0,.4)}
+.hero-facts{border-top-color:rgba(196,241,107,.22)}
+@media (prefers-reduced-motion:no-preference){.hero::after{animation:aurora 14s ease-in-out infinite alternate}}
+@keyframes aurora{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(2%,3%,0) scale(1.06)}}
+
+/* Services: a soft full width band with a dot grid. */
+#solutions{position:relative;isolation:isolate;padding-bottom:72px}
+#solutions::before{content:"";position:absolute;z-index:-1;top:40px;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);pointer-events:none;
+ background:radial-gradient(rgba(240,241,234,.07) 1px,transparent 1.2px) 0 0/22px 22px,linear-gradient(180deg,transparent,var(--band) 18%,var(--band) 82%,transparent);
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
+.offer-list article{position:relative;transition:background-color var(--dur-fast) ease}
+.offer-list article::after{content:"";position:absolute;inset:0 -18px;z-index:-1;border-radius:10px;background:linear-gradient(90deg,rgba(196,241,107,.06),transparent 70%);opacity:0;transition:opacity .25s ease}
+.offer-list article:hover::after{opacity:1}
+.consult-strip{margin-top:8px;padding:26px 28px;border:1px solid rgba(196,241,107,.22);border-radius:12px;background:linear-gradient(120deg,rgba(196,241,107,.08),rgba(19,23,21,.6) 55%)}
+
+/* Projects: a quiet glow up top and lifted demo videos. */
+#projects{position:relative;isolation:isolate}
+#projects::before{content:"";position:absolute;z-index:-1;top:0;right:calc(50% - 50vw);width:60vw;height:600px;pointer-events:none;background:radial-gradient(50% 50% at 70% 30%,var(--glow-teal),transparent 70%)}
+.card-media{box-shadow:0 18px 50px rgba(0,0,0,.45);transition:box-shadow .3s ease,border-color .3s ease}
+.card-media:hover{border-color:rgba(196,241,107,.35);box-shadow:0 22px 60px rgba(0,0,0,.5),0 0 0 1px rgba(196,241,107,.12)}
+.professional-card{background:linear-gradient(180deg,rgba(196,241,107,.045),transparent 60%)}
+
+/* Experience: a simple timeline. */
+#experience .job{position:relative}
+#experience .job-date{position:relative;padding-left:22px}
+#experience .job-date::before{content:"";position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px rgba(196,241,107,.12)}
+#experience .job::after{content:"";position:absolute;left:5px;top:56px;bottom:-30px;width:1px;background:linear-gradient(var(--accent),rgba(196,241,107,0))}
+#experience .job:last-child::after{display:none}
+@media(max-width:650px){#experience .job::after{display:none}}
+
+/* About: a soft glow beside the text. */
+.about{position:relative;isolation:isolate}
+.about::before{content:"";position:absolute;z-index:-1;left:-10%;top:10%;width:50%;height:80%;pointer-events:none;background:radial-gradient(closest-side,rgba(196,241,107,.07),transparent)}
+
+/* Free consultation block: light ring pattern on the lime. */
+.contact{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 30px 80px rgba(196,241,107,.12)}
+.contact::before{content:"";position:absolute;z-index:-1;right:-140px;top:-160px;width:520px;height:520px;border-radius:50%;pointer-events:none;
+ background:repeating-radial-gradient(circle,rgba(22,32,13,.07) 0 1px,transparent 1px 26px)}
+.contact::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(60% 80% at 10% 0%,rgba(255,255,255,.28),transparent 60%)}
+.contact-button{box-shadow:0 10px 24px rgba(22,32,13,.25)}
+
+footer{position:relative}footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(196,241,107,.35),transparent)}
+
+/* Case studies: the same aurora light behind the intro. */
+.case-main{position:relative;isolation:isolate}
+.case-main::before{content:"";position:absolute;z-index:-1;top:-100px;left:calc(50% - 50vw);width:100vw;height:640px;pointer-events:none;background:radial-gradient(36% 50% at 20% 25%,var(--glow-lime),transparent 70%),radial-gradient(30% 40% at 80% 10%,var(--glow-teal),transparent 70%)}
+.case-flow{background:linear-gradient(160deg,rgba(196,241,107,.05),var(--surface) 45%);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.case-flow li{transition:border-color var(--dur-fast) ease,transform var(--dur-fast) ease,box-shadow var(--dur-fast) ease}
+@media (prefers-reduced-motion:no-preference){html.motion .case-flow.in li:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}}
