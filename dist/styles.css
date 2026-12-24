@@ -226,7 +226,7 @@ footer{position:relative}footer::before{content:"";position:absolute;top:0;left:
 .hero::before{translate:calc(var(--px,0) * 6px) calc(var(--py,0) * 5px)}
 .hero::after{translate:calc(var(--px,0) * 22px) calc(var(--py,0) * 16px)}
 .hero-headshot{transition:translate .3s ease;translate:calc(var(--px,0) * 3px) calc(var(--py,0) * 3px)}
-@media(max-width:900px){.hero-3d{display:none}}
+@media(max-width:900px){.hero-3d{top:-10px;right:-28%;width:min(88vw,420px);translate:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 70%)}.hero-3d.on,html:not(.motion) .hero-3d{opacity:.42}}
 .project-grid,.professional-grid,.gallery-grid,.has-media,.about>div:first-child,.case-main{perspective:1100px}
 .tilt{position:relative;will-change:rotate}
 .tilt-shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;z-index:2;

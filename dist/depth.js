@@ -19,7 +19,9 @@
   /* ---------- 1. Hero node network ---------- */
   function heroScene() {
     var hero = document.querySelector('.hero');
-    if (!hero || !mq('(min-width: 901px)')) return;
+    if (!hero) return;
+    // Phones and tablets get a lighter version: fewer points, about 30 frames a second.
+    var small = !mq('(min-width: 901px)');
     var canvas = document.createElement('canvas');
     canvas.className = 'hero-3d';
     canvas.setAttribute('aria-hidden', 'true');
@@ -28,7 +30,7 @@
     if (!ctx) return;
 
     // Points spread evenly on a sphere (Fibonacci sphere).
-    var N = 96, pts = [], i, j;
+    var N = small ? 56 : 96, pts = [], i, j;
     var golden = Math.PI * (3 - Math.sqrt(5));
     for (i = 0; i < N; i++) {
       var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = golden * i;
@@ -50,7 +52,7 @@
     }
     // A few signals travelling along the links.
     var pulses = [];
-    for (i = 0; i < 7; i++) pulses.push({ e: (Math.random() * edges.length) | 0, t: Math.random() });
+    for (i = 0; i < (small ? 4 : 7); i++) pulses.push({ e: (Math.random() * edges.length) | 0, t: Math.random() });
 
     var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     function size() {
@@ -111,9 +113,17 @@
       aimY = (ev.clientY - r.top) / r.height - 0.5;
     });
     hero.addEventListener('pointerleave', function () { aimX = 0; aimY = 0; });
+    if (small) {
+      // No mouse on phones: scrolling tips the network gently instead.
+      window.addEventListener('scroll', function () {
+        aimY = Math.max(-0.5, Math.min(0.5, window.scrollY / 900));
+      }, { passive: true });
+    }
 
     var running = false, last = 0, raf = 0;
+    var minStep = small ? 32 : 0;
     function frame(now) {
+      if (minStep && last && now - last < minStep) { raf = running ? requestAnimationFrame(frame) : 0; return; }
       var dt = Math.min(48, now - (last || now)); last = now;
       rotY += dt * 0.00012;
       curX += (aimX - curX) * 0.05; curY += (aimY - curY) * 0.05;
