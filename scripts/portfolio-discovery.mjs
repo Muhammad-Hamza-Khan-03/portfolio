@@ -31,7 +31,6 @@ const services=[...idx.matchAll(/<article id="(service-[0-9]+)"><h3>([^<]*)<\/h3
 if (services.length!==6 || new Set(services.map(s=>s['@id'])).size!==6) throw Error('Expected six unique service cards');
 idx=common(idx)
  .replace(/<script type="application\/ld\+json">.*?<\/script>/,schema({'@graph':[{'@type':'ProfilePage','@id':home+'#profile',url:home,mainEntity:{'@id':person['@id']}},person,...services]}))
- .replace('<section id="contact"', "<section class=\"section wrap\" id=\"engineering-notes\"><div class=\"section-heading\"><h2>How I test AI agents</h2></div><p>I check that an agent called the right tool, not only that its answer looks right. See my <a href=\"https://gist.github.com/Muhammad-Hamza-Khan-03/d285542c363eca6dc1ac461a4caaa99b\">agent test example</a> and <a href=\"https://www.linkedin.com/feed/update/urn:li:share:7539202135566123010/\">tracing walkthrough</a>.</p></section><section id=\"contact\"")
 .replace('<section id="contact"', '<section class="section wrap" id="faq"><div class="section-heading"><h2>Client questions (FAQ)</h2></div><div class="faq-list">'+faqs.map(([q,a])=>'<details><summary>'+escape(q)+'</summary><p>'+escape(a)+'</p></details>').join('')+'</div></section><section id="contact"')
 ;
 fs.writeFileSync('dist/index.html',idx);
