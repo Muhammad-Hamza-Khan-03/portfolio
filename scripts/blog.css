@@ -123,12 +123,14 @@
 .blog-follow a{color:var(--text);text-decoration:none;transition:color .15s}
 .blog-follow a+a::before{content:"·";margin:0 10px;color:#5f675d}
 .blog-follow a:hover{color:var(--accent)}
-.post-row{position:relative;display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 48px;padding:36px 20px;margin:0 -20px;border-bottom:1px solid var(--line);border-radius:6px;transition:background-color .2s}
-.post-row:hover{background:rgba(196,241,107,.04)}
+.post-row{position:relative;display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 48px;padding:36px 0;border-bottom:1px solid var(--line);isolation:isolate}
+.post-row::before{content:"";position:absolute;inset:0 -20px;z-index:-1;border-radius:6px;transition:background-color .2s}
+.post-row:hover::before{background:rgba(196,241,107,.045)}
 .post-row-topic{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
 .post-row-arrow{display:inline-block;color:var(--accent);opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
 .post-row:hover .post-row-arrow,.post-row-link:focus-visible .post-row-arrow{opacity:1;transform:none}
 .post-row-date-small{display:none}
+.post-row-meta>.post-row-date-small+span::before{content:none}
 .post-row.has-media{grid-template-columns:180px minmax(0,1fr) 300px}
 .post-row-date{margin:2px 0 0;font-size:14px;color:var(--muted)}
 .post-row h2{margin:0;font-size:26px;line-height:1.3;letter-spacing:-.02em}
@@ -153,6 +155,7 @@
   .post-row,.post-row.has-media{grid-template-columns:minmax(0,1fr);gap:0}
   .post-row-date{display:none}
   .post-row-date-small{display:inline}
+  .post-row-meta>.post-row-date-small+span::before{content:"·"}
   .post-row-text{order:1}
   .post-row-media{order:0;margin-bottom:16px}
 }
@@ -166,8 +169,8 @@
   .post-body h3{font-size:19px}
   .code-block pre{padding:14px 16px}
   .code-block code{font-size:13px}
-  .post-row{padding:26px 0;margin:0;border-radius:0}
-  .post-row:hover{background:none}
+  .post-row{padding:26px 0}
+  .post-row:hover::before{background:none}
   .post-row-arrow{opacity:1;transform:none}
   .post-row h2{font-size:21px}
 }
