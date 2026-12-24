@@ -32,10 +32,10 @@ main>section.section:nth-of-type(odd){background:#141916;box-shadow:0 0 0 100vma
 main>section.section .section-heading{margin-bottom:56px}
 .section-heading h2::before{content:"";display:block;width:32px;height:2px;margin-bottom:22px;background:var(--accent)}
 .section-heading .eyebrow+h2::before{display:none}
-.hero{padding-bottom:112px}
+.hero{padding-bottom:8px}
 .contact{margin-top:112px;margin-bottom:96px}
 .job{padding:40px 0}
 .skills article{padding-top:32px;padding-bottom:32px}
 .project-grid{gap:24px}
-@media(max-width:900px){main>section.section{padding-top:88px;padding-bottom:88px}main>section.section .section-heading{margin-bottom:40px}.hero{padding-bottom:88px}.contact{margin-top:88px;margin-bottom:72px}}
-@media(max-width:650px){main>section.section{padding-top:64px;padding-bottom:64px}main>section.section .section-heading{margin-bottom:32px}.section-heading h2::before{margin-bottom:16px}.hero{padding-bottom:64px}.contact{margin-top:64px;margin-bottom:56px}.job{padding:30px 0}body{line-height:1.68}}
+@media(max-width:900px){main>section.section{padding-top:88px;padding-bottom:88px}main>section.section .section-heading{margin-bottom:40px}.hero{padding-bottom:8px}.contact{margin-top:88px;margin-bottom:72px}}
+@media(max-width:650px){main>section.section{padding-top:64px;padding-bottom:64px}main>section.section .section-heading{margin-bottom:32px}.section-heading h2::before{margin-bottom:16px}.hero{padding-bottom:8px}.contact{margin-top:64px;margin-bottom:56px}.job{padding:30px 0}body{line-height:1.68}}
