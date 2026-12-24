@@ -236,3 +236,4 @@ footer{position:relative}footer::before{content:"";position:absolute;top:0;left:
 
 /* Keep everything in the hero inside the screen, so phones never zoom out to fit extra width. */
 @media(max-width:1200px){.hero{overflow-x:clip}}
+@media(max-width:480px){.hero-3d.on,html:not(.motion) .hero-3d{opacity:.32}}
