@@ -220,16 +220,19 @@ footer{position:relative}footer::before{content:"";position:absolute;top:0;left:
 @media(max-width:650px){.consult-photo{width:100%;opacity:.22;-webkit-mask-image:none;mask-image:none}.about-photo{max-width:none}}
 
 /* Minimal 3D: node network in the hero, depth layers, and tilt with a soft light (see depth.js). */
-.hero-3d{position:absolute;z-index:-1;top:-24px;right:-30px;width:min(38vw,450px);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 55%,transparent 72%);mask-image:radial-gradient(circle at 50% 50%,#000 55%,transparent 72%);aspect-ratio:1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;
+.hero-3d{position:absolute;z-index:-1;top:-24px;right:0;width:min(38vw,450px);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 55%,transparent 72%);mask-image:radial-gradient(circle at 50% 50%,#000 55%,transparent 72%);aspect-ratio:1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;
  translate:calc(var(--px,0) * -14px) calc(var(--py,0) * -10px)}
 .hero-3d.on,html:not(.motion) .hero-3d{opacity:1}
 .hero::before{translate:calc(var(--px,0) * 6px) calc(var(--py,0) * 5px)}
 .hero::after{translate:calc(var(--px,0) * 22px) calc(var(--py,0) * 16px)}
 .hero-headshot{transition:translate .3s ease;translate:calc(var(--px,0) * 3px) calc(var(--py,0) * 3px)}
-@media(max-width:900px){.hero-3d{top:-10px;right:-28%;width:min(88vw,420px);translate:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 70%)}.hero-3d.on,html:not(.motion) .hero-3d{opacity:.42}}
+@media(max-width:900px){.hero-3d{top:-6px;right:0;width:min(72vw,340px);translate:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 70%)}.hero-3d.on,html:not(.motion) .hero-3d{opacity:.42}}
 .project-grid,.professional-grid,.gallery-grid,.has-media,.about>div:first-child,.case-main{perspective:1100px}
 .tilt{position:relative;will-change:rotate}
 .tilt-shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;z-index:2;
  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(228,255,176,.10),transparent 45%)}
 .tilt.is-tilting .tilt-shine{opacity:1}
 .tilt.is-tilting{box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 0 1px rgba(196,241,107,.16)}
+
+/* Keep everything in the hero inside the screen, so phones never zoom out to fit extra width. */
+@media(max-width:1200px){.hero{overflow-x:clip}}
