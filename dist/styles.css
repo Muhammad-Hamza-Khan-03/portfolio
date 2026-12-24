@@ -237,3 +237,28 @@ footer{position:relative}footer::before{content:"";position:absolute;top:0;left:
 /* Keep everything in the hero inside the screen, so phones never zoom out to fit extra width. */
 @media(max-width:1200px){.hero{overflow-x:clip}}
 @media(max-width:480px){.hero-3d.on,html:not(.motion) .hero-3d{opacity:.32}}
+
+/* Service illustrations: drawn in SVG, one idea each, no real names or numbers. */
+.offer-list article{grid-template-columns:minmax(0,3.2fr) minmax(0,5fr) minmax(0,3fr)}
+.offer-art{grid-column:3!important;grid-row:1/span 6;align-self:start;margin:0;max-width:260px;justify-self:end;width:100%}
+.offer-art svg{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.35);transition:transform .35s var(--ease-out,ease),box-shadow .35s ease}
+.offer-list article:hover .offer-art svg{transform:translateY(-3px);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px rgba(196,241,107,.18)}
+@media(max-width:900px){.offer-list article{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.offer-list article>h3{grid-row:1}.offer-art{grid-column:1!important;grid-row:2/span 5;justify-self:start;max-width:220px;margin-top:16px}}
+@media(max-width:650px){.offer-list article{grid-template-columns:minmax(0,1fr)}.offer-list article>h3{order:0}.offer-art{order:1;grid-row:auto;margin:2px 0 14px;max-width:100%}.offer-list article>:not(h3):not(.offer-art){order:2}.offer-art svg{max-height:180px;width:100%}}
+@media (prefers-reduced-motion:no-preference){
+ html.motion .offer-list article.reveal .oa-pop{opacity:0;transform:translateY(6px);transform-box:fill-box;transform-origin:center}
+ html.motion .offer-list article.in .oa-pop{animation:oaPop .5s var(--ease-out,ease) forwards;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
+ html.motion .offer-list article.reveal .oa-draw:not([stroke-dasharray]){stroke-dasharray:1;stroke-dashoffset:1}
+ html.motion .offer-list article.in .oa-draw:not([stroke-dasharray]){animation:oaDraw .9s ease forwards .2s}
+ html.motion .offer-list article.in .oa-draw.oa-late{animation-delay:.8s}
+ html.motion .offer-list article.reveal .oa-draw[stroke-dasharray]{opacity:0}
+ html.motion .offer-list article.in .oa-draw[stroke-dasharray]{animation:oaFade .6s ease forwards .3s}
+ .oa-type{animation:oaType 1.2s ease-in-out infinite;animation-delay:calc(var(--i,0) * .18s)}
+}
+.oa-flow{opacity:0}
+@supports (offset-path:path('M0 0 L1 1')){@media (prefers-reduced-motion:no-preference){.oa-flow{offset-rotate:0deg;animation:oaFlow 3.2s ease-in-out infinite;animation-delay:calc(var(--i,0) * .5s)}}}
+@keyframes oaPop{to{opacity:1;transform:none}}
+@keyframes oaDraw{to{stroke-dashoffset:0}}
+@keyframes oaFade{to{opacity:1}}
+@keyframes oaFlow{0%{offset-distance:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes oaType{0%,60%,100%{opacity:.25}30%{opacity:1}}
