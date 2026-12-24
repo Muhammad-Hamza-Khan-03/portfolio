@@ -233,7 +233,7 @@ const eyebrow = inner => '<p class="blog-eyebrow"><span class="blog-line" aria-h
 const row = p => '<article class="post-row' + (p.coverImage ? ' has-media' : '') + '">'
   + '<p class="post-row-date">' + dateLine(p) + '</p>'
   + '<div class="post-row-text"><p class="post-row-topic">' + topic(p) + '</p>'
-  + '<h2><a class="post-row-link" href="/blog/' + p.slug + '/">' + esc(p.title) + '<span class="post-row-arrow" aria-hidden="true"> →</span></a></h2>'
+  + '<h2><a class="post-row-link" href="/blog/' + p.slug + '/">' + esc(p.title) + '<span class="post-row-arrow" aria-hidden="true">→</span></a></h2>'
   + '<p class="post-row-desc">' + esc(p.description) + '</p>'
   + '<p class="post-row-meta"><span class="post-row-date-small">' + dateLine(p) + '</span><span>' + p.minutes + ' min read</span>' + draftBadge(p) + '</p></div>'
   + (p.coverImage ? '<div class="post-row-media"><img src="' + esc(p.coverImage) + '" alt="" loading="lazy" decoding="async"></div>' : '')

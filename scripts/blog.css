@@ -127,7 +127,7 @@
 .post-row::before{content:"";position:absolute;inset:0 -20px;z-index:-1;border-radius:6px;transition:background-color .2s}
 .post-row:hover::before{background:rgba(196,241,107,.045)}
 .post-row-topic{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
-.post-row-arrow{display:inline-block;color:var(--accent);opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
+.post-row-arrow{display:inline-block;margin-left:.3em;color:var(--accent);opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
 .post-row:hover .post-row-arrow,.post-row-link:focus-visible .post-row-arrow{opacity:1;transform:none}
 .post-row-date-small{display:none}
 .post-row-meta>.post-row-date-small+span::before{content:none}

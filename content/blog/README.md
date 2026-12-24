@@ -41,7 +41,7 @@ Every post follows the same order, modelled on a classic blog article layout. Th
 8. **Closing section.** A last `##` section that sums up the main point in a few lines and points to one next step or asks the reader one question.
 9. **Questions (optional).** Three to five real questions, each as `<details><summary>Question?</summary><p>Answer.</p></details>`.
 
-The build then adds one short "Written by" line with a small photo and a link back to all posts. The sidebar shows an "On this page" list for posts with three or more sections and a list of other posts; on phones the contents list folds above the article instead. Each fact appears once: the topic and date sit in the meta line, and the LinkedIn, GitHub and RSS links sit under the heading of the blog list.
+Colours follow the portfolio: lime section labels, a short lime line over each main heading, lime links, list markers and table headings. The build then adds one short "Written by" line with a small photo and a link back to all posts. The sidebar shows an "On this page" list for posts with three or more sections and a list of other posts; on phones the contents list folds above the article instead. Each fact appears once: the topic and date sit in the meta line, and the LinkedIn, GitHub and RSS links sit under the heading of the blog list.
 
 Writing voice: natural and conversational, easy words a beginner understands, numbers and facts where they help, no dashes, no shortened words, no buzz words, and nothing that reads as selling or showing off.
 
