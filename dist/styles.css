@@ -226,7 +226,7 @@ footer{position:relative}footer::before{content:"";position:absolute;top:0;left:
 .hero::before{translate:calc(var(--px,0) * 6px) calc(var(--py,0) * 5px)}
 .hero::after{translate:calc(var(--px,0) * 22px) calc(var(--py,0) * 16px)}
 .hero-headshot{transition:translate .3s ease;translate:calc(var(--px,0) * 3px) calc(var(--py,0) * 3px)}
-@media(max-width:900px){.hero-3d{top:-6px;right:0;width:min(72vw,340px);translate:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 70%)}.hero-3d.on,html:not(.motion) .hero-3d{opacity:.42}}
+@media(max-width:900px){.hero-3d{top:-30px;right:-34%;width:min(86vw,380px);translate:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 70%)}.hero-3d.on,html:not(.motion) .hero-3d{opacity:.42}}
 .project-grid,.professional-grid,.gallery-grid,.has-media,.about>div:first-child,.case-main{perspective:1100px}
 .tilt{position:relative;will-change:rotate}
 .tilt-shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;z-index:2;
@@ -262,3 +262,7 @@ footer{position:relative}footer::before{content:"";position:absolute;top:0;left:
 @keyframes oaFade{to{opacity:1}}
 @keyframes oaFlow{0%{offset-distance:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
 @keyframes oaType{0%,60%,100%{opacity:.25}30%{opacity:1}}
+
+/* Phones: keep the network to the right edge and fade it out behind the words. */
+@media(max-width:900px){.hero-3d{-webkit-mask-image:linear-gradient(100deg,transparent 30%,rgba(0,0,0,.55) 62%,#000 82%);mask-image:linear-gradient(100deg,transparent 30%,rgba(0,0,0,.55) 62%,#000 82%)}.hero-3d.on,html:not(.motion) .hero-3d{opacity:.38}}
+.solution-headline{font-size:clamp(36px,6.4vw,84px)}
