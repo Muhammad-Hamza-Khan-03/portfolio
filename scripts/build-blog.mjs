@@ -223,15 +223,19 @@ const topic = p => p.tags[0] ? esc(p.tags[0]) : 'Article';
 // contents list beside the article. Each fact appears once on a page.
 
 // "By Name · date · topic · N min read"
-const metaLine = (p, withAuthor = false) => (withAuthor ? '<span>By ' + esc(p.author || who) + '</span>' : '')
-  + '<span>' + dateLine(p) + '</span><span>' + topic(p) + '</span><span>' + p.minutes + ' min read</span>' + draftBadge(p);
+const metaLine = (p, withAuthor = false) => (withAuthor ? '<span>By <a class="post-author" href="/#about">' + esc(p.author || who) + '</a></span>' : '')
+  + '<span>' + dateLine(p) + '</span><span>' + p.minutes + ' min read</span>' + draftBadge(p);
+
+// the site's own section label: a short lime line, then small capital letters
+const eyebrow = inner => '<p class="blog-eyebrow"><span class="blog-line" aria-hidden="true"></span>' + inner + '</p>';
 
 // one row on the blog list: date, then title and summary, then the image if there is one
 const row = p => '<article class="post-row' + (p.coverImage ? ' has-media' : '') + '">'
   + '<p class="post-row-date">' + dateLine(p) + '</p>'
-  + '<div class="post-row-text"><h2><a class="post-row-link" href="/blog/' + p.slug + '/">' + esc(p.title) + '</a></h2>'
+  + '<div class="post-row-text"><p class="post-row-topic">' + topic(p) + '</p>'
+  + '<h2><a class="post-row-link" href="/blog/' + p.slug + '/">' + esc(p.title) + '<span class="post-row-arrow" aria-hidden="true"> →</span></a></h2>'
   + '<p class="post-row-desc">' + esc(p.description) + '</p>'
-  + '<p class="post-row-meta"><span>' + topic(p) + '</span><span>' + p.minutes + ' min read</span>' + draftBadge(p) + '</p></div>'
+  + '<p class="post-row-meta"><span class="post-row-date-small">' + dateLine(p) + '</span><span>' + p.minutes + ' min read</span>' + draftBadge(p) + '</p></div>'
   + (p.coverImage ? '<div class="post-row-media"><img src="' + esc(p.coverImage) + '" alt="" loading="lazy" decoding="async"></div>' : '')
   + '</article>';
 
@@ -253,12 +257,12 @@ posts.forEach((p, k) => {
     + '<body class="blog-page">' + header
     + '<main id="main" class="wrap blog-shell' + (side ? '' : ' no-side') + '">'
     + '<article class="post">'
-    + '<header class="post-head"><p class="post-crumb"><a href="/blog/">Blog</a></p><h1>' + esc(p.title) + '</h1><p class="post-line">' + metaLine(p, true) + (p.updated !== p.date ? '<span>Updated <time datetime="' + p.updated + '">' + niceDate(p.updated) + '</time></span>' : '') + '</p></header>'
+    + '<header class="post-head">' + eyebrow('<a href="/blog/">Blog</a><span class="blog-eyebrow-sep" aria-hidden="true">/</span>' + topic(p)) + '<h1>' + esc(p.title) + '</h1><p class="post-line">' + metaLine(p, true) + (p.updated !== p.date ? '<span>Updated <time datetime="' + p.updated + '">' + niceDate(p.updated) + '</time></span>' : '') + '</p></header>'
     + (p.coverImage ? '<figure class="post-cover"><img src="' + esc(p.coverImage) + '" alt="' + esc(imageAlt) + '" decoding="async" fetchpriority="high"></figure>' : '')
     + (hasToc ? '<details class="toc-inline"><summary>On this page</summary>' + tocList + '</details>' : '')
     + '<div class="post-body">' + p.html + '</div>'
     + '<footer class="post-foot"><img src="' + avatar + '" alt="" width="48" height="48" loading="lazy"><p><strong>Written by ' + esc(p.author || who) + '.</strong> ' + esc(aboutText) + ' More on the <a href="/">portfolio</a>, <a href="' + linkedIn + '" rel="noopener">LinkedIn</a> and <a href="' + github + '" rel="noopener">GitHub</a>.</p></footer>'
-    + '<p class="post-back"><a href="/blog/">← All posts</a></p>'
+    + '<p class="post-back"><a class="post-back-link" href="/blog/"><span aria-hidden="true">←</span> All posts</a></p>'
     + '</article>'
     + (side ? '<aside class="blog-side" aria-label="Sidebar">' + side + '</aside>' : '')
     + '</main>' + footer + '<script src="/blog/blog.js" defer></script></body></html>';
@@ -275,8 +279,8 @@ const listing = head({ title: 'Blog | ' + who, description: listDesc, url: blogU
     breadcrumb([['Portfolio', home], ['Blog', blogUrl]])
   ] }) })
   + '<body class="blog-page">' + header + '<main id="main" class="wrap blog-index">'
-  + '<header class="blog-head"><h1>Blog</h1><p class="blog-lede">' + esc(lede) + '</p>'
-  + '<p class="blog-follow"><a href="' + linkedIn + '" rel="noopener">LinkedIn</a><a href="' + github + '" rel="noopener">GitHub</a><a href="/blog/feed.xml">RSS</a></p></header>'
+  + '<header class="blog-head">' + eyebrow(posts.length + (posts.length === 1 ? ' post' : ' posts')) + '<h1>Blog<span class="accent">.</span></h1><p class="blog-lede">' + esc(lede) + '</p>'
+  + '<p class="blog-follow"><a href="' + linkedIn + '" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a><a href="' + github + '" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a href="/blog/feed.xml">RSS feed</a></p></header>'
   + '<div class="post-list">' + posts.map(row).join('') + '</div>'
   + '</main>' + footer + '</body></html>';
 fs.writeFileSync(path.join(outDir, 'index.html'), listing);
