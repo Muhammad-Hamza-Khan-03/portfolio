@@ -81,3 +81,35 @@ html.book-open{overflow:hidden}
 @media(max-width:900px){.case-sections{grid-template-columns:1fr;gap:8px}.flow-row{flex-direction:column;align-items:stretch;gap:10px}.flow-label{flex:none}.case-flow ol{flex-direction:column;gap:26px}.case-flow li+li::after{content:"↓"/"";left:50%;top:-22px;transform:translateX(-50%)}}
 .case-video{max-width:880px}
 @media(max-width:650px){nav.case-next a{display:inline}}
+
+/* Motion: short, quiet and only for people who have not asked for less motion. */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: no-preference){
+html.motion .hero>*,html.motion .case-intro>*,html.motion .back-link{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+html.motion .hero>:nth-child(2),html.motion .case-intro>:nth-child(2){animation-delay:.08s}
+html.motion .hero>:nth-child(3),html.motion .case-intro>:nth-child(3){animation-delay:.16s}
+html.motion .hero>:nth-child(4),html.motion .case-intro>:nth-child(4){animation-delay:.24s}
+html.motion .case-intro>:nth-child(5){animation-delay:.3s}
+html.motion .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+html.motion .reveal.in{opacity:1;transform:none}
+html.motion .case-flow.reveal li{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease,border-color .2s ease;transition-delay:calc(var(--i,0) * 110ms + 180ms)}
+html.motion .case-flow.reveal li+li::after{opacity:0;transition:opacity .3s ease;transition-delay:calc(var(--i,0) * 110ms + 120ms)}
+html.motion .case-flow.in li,html.motion .case-flow.in li+li::after{opacity:1;transform:none}
+.button,.contact-button,.nav-contact,.book-later,.book-close{transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+.button:hover,.contact-button:hover{transform:translateY(-1px)}
+.button.primary:hover{box-shadow:0 8px 22px rgba(196,241,107,.16)}
+.button:active,.contact-button:active{transform:translateY(0)}
+.offer-list .project-link::after,.professional-card .project-link::after,.contact-button span{display:inline-block;transition:transform .2s ease}
+.offer-list .project-link:hover::after,.professional-card .project-link:hover::after,.contact-button:hover span{transform:translateX(4px)}
+.offer-list article h3,.project h3 a{transition:color .2s ease}
+.offer-list article:hover h3{color:var(--accent)}
+.header-links a,.nav nav a:not(.nav-contact),.hero-links a,.case-next a,.back-link{transition:color .18s ease}
+.nav nav a:not(.nav-contact){background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .22s ease,color .18s ease}
+.nav nav a:not(.nav-contact):hover{background-size:100% 1px}
+.card-video img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}.card-video:hover img{transform:scale(1.02)}
+.case-flow li:hover{border-color:#5c6a4d}
+#faq .faq-list summary::after{transition:transform .2s ease}#faq .faq-list summary:hover::after{transform:scale(1.2)}
+.book-dialog::backdrop{animation:fadein .22s ease}
+}
+@media print{html.motion .reveal,html.motion .case-flow li{opacity:1!important;transform:none!important}}
