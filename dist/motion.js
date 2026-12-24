@@ -9,7 +9,7 @@
   var sel = [
     '.section-heading', '.offer-list article', '.consult-strip', '.skills article', '.group-title',
     '.project', '.job', '.about > div', '.faq-list', '#engineering-notes p', '.contact',
-    '.case-video', '.case-flow', '.case-sections section', '.case-results', '.case-repos', '.case-faq'
+    '.case-video', '.case-flow', '.gallery-head', '.gallery-grid figure', '.card-thumb', '.case-sections section', '.case-results', '.case-repos', '.case-faq'
   ].join(',');
   var els = Array.prototype.slice.call(document.querySelectorAll(sel));
 
