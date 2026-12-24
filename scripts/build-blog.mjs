@@ -315,20 +315,6 @@ const navLink = '<a href="/blog/">Blog</a>';
     if (next !== text) fs.writeFileSync(file, next);
   }
 })('dist');
-// preview builds only: font comparison helper on every page
-if (!isProduction) {
-  fs.copyFileSync(new URL('./font-preview.js', import.meta.url), 'dist/font-preview.js');
-  const tag = '<script src="/font-preview.js"></script>';
-  (function addTag(dir) {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const file = path.join(dir, entry.name);
-      if (entry.isDirectory()) { addTag(file); continue; }
-      if (!entry.name.endsWith('.html')) continue;
-      const text = fs.readFileSync(file, 'utf8');
-      if (!text.includes(tag) && text.includes('</head>')) fs.writeFileSync(file, text.replace('</head>', tag + '</head>'));
-    }
-  })('dist');
-}
 const styles = fs.readFileSync('dist/styles.css', 'utf8');
 if (!styles.includes('/* blog: ')) fs.writeFileSync('dist/styles.css', styles + css);
 
