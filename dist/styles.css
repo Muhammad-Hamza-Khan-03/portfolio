@@ -349,9 +349,9 @@ main>.section-short .section-heading,main>#faq .section-heading{margin-bottom:22
    row like NexusDrive so it does not sit alone in half a row. */
 .project-grid{gap:36px 32px}
 @media(min-width:651px){
-  .project-grid>.featured.has-thumb:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:44px;align-items:start}
-  .project-grid>.featured.has-thumb:last-child:nth-child(odd)>.card-thumb{grid-column:1;grid-row:1/span 7;margin:0}
-  .project-grid>.featured.has-thumb:last-child:nth-child(odd)>:not(.card-thumb){grid-column:2}
+  .project-grid>.featured.has-thumb:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:44px;align-items:start}
+  .project-grid>.featured.has-thumb:last-child>.card-thumb{grid-column:1;grid-row:1/span 7;margin:0}
+  .project-grid>.featured.has-thumb:last-child>:not(.card-thumb){grid-column:2}
 }
 
 @media(max-width:900px){
