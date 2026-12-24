@@ -80,3 +80,4 @@ html.book-open{overflow:hidden}
 .case-cta{margin:0 0 40px;font-size:16px;color:var(--muted)}.case-cta a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.case-sections{grid-template-columns:1fr;gap:8px}.flow-row{flex-direction:column;align-items:stretch;gap:10px}.flow-label{flex:none}.case-flow ol{flex-direction:column;gap:26px}.case-flow li+li::after{content:"↓"/"";left:50%;top:-22px;transform:translateX(-50%)}}
 .case-video{max-width:880px}
+@media(max-width:650px){nav.case-next a{display:inline}}
