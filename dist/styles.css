@@ -265,4 +265,4 @@ footer{position:relative}footer::before{content:"";position:absolute;top:0;left:
 
 /* Phones: keep the network to the right edge and fade it out behind the words. */
 @media(max-width:900px){.hero-3d{-webkit-mask-image:linear-gradient(100deg,transparent 30%,rgba(0,0,0,.55) 62%,#000 82%);mask-image:linear-gradient(100deg,transparent 30%,rgba(0,0,0,.55) 62%,#000 82%)}.hero-3d.on,html:not(.motion) .hero-3d{opacity:.38}}
-.solution-headline{font-size:clamp(36px,6.4vw,84px)}
+.solution-headline{font-size:clamp(36px,5.6vw,74px);max-width:min(100%,780px)}
