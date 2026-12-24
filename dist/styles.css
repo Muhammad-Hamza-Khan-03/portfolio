@@ -244,7 +244,7 @@ footer{position:relative}footer::before{content:"";position:absolute;top:0;left:
 .offer-art svg{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.35);transition:transform .35s var(--ease-out,ease),box-shadow .35s ease}
 .offer-list article:hover .offer-art svg{transform:translateY(-3px);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px rgba(196,241,107,.18)}
 @media(max-width:900px){.offer-list article{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.offer-list article>h3{grid-row:1}.offer-art{grid-column:1!important;grid-row:2/span 5;justify-self:start;max-width:220px;margin-top:16px}}
-@media(max-width:650px){.offer-list article{grid-template-columns:minmax(0,1fr)}.offer-list article>h3{order:0}.offer-art{order:1;grid-row:auto;margin:2px 0 14px;max-width:100%}.offer-list article>:not(h3):not(.offer-art){order:2}.offer-art svg{max-height:180px;width:100%}}
+@media(max-width:650px){.offer-list article{grid-template-columns:minmax(0,1fr)}.offer-list article>h3{order:0}.offer-art{order:1;grid-row:auto;margin:2px 0 14px;max-width:300px;justify-self:start}.offer-list article>:not(h3):not(.offer-art){order:2}}
 @media (prefers-reduced-motion:no-preference){
  html.motion .offer-list article.reveal .oa-pop{opacity:0;transform:translateY(6px);transform-box:fill-box;transform-origin:center}
  html.motion .offer-list article.in .oa-pop{animation:oaPop .5s var(--ease-out,ease) forwards;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
