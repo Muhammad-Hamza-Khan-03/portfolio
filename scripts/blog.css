@@ -317,3 +317,4 @@
   .blog-cta{padding:28px 24px}
   .blog-cta-button{width:100%;justify-content:space-between}
 }
+.post-body details+p,.post-body details+h2{margin-top:1.6em}
