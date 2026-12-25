@@ -39,7 +39,8 @@
   close.className = 'menu-close';
   close.setAttribute('aria-label', 'Close menu');
   close.innerHTML = '<span aria-hidden="true">×</span>';
-  var main = document.createElement('nav');
+  var main = document.createElement('div');
+  main.setAttribute('role', 'navigation');
   main.className = 'menu-links';
   main.setAttribute('aria-label', 'Site sections');
   [['/#solutions', 'Services'], ['/#projects', 'Work'], ['/#experience', 'Experience'], ['/#about', 'How we work together'], ['/#faq', 'Questions'], ['/blog/', 'Blog']]
