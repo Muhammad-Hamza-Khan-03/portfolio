@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {services as servicePages, steps as serviceSteps} from './services-data.mjs';
 const origin = 'https://muhammadhamzakhan.vercel.app';
 const home = origin + '/';
 const who = 'Muhammad Hamza Khan';
@@ -27,7 +28,7 @@ const fonts='<link rel="preconnect" href="https://fonts.googleapis.com"><link re
 const common = s=>s.replace(/<link rel="stylesheet" href="\/?styles\.css">/,fonts+'<link rel="stylesheet" href="/styles.css">').replace('</head>',analytics+'</head>').replace(/(<footer[\s\S]*?<p>).*?(<\/p>)/,'$1'+escape(role)+' · Lahore, Pakistan$2');
 let idx=fs.readFileSync('dist/index.html','utf8');
 const decode = s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>');
-const services=[...idx.matchAll(/<article id="(service-[0-9]+)"><h3>([^<]*)<\/h3><p>([^<]*)<\/p>/g)].map(([,id,name,description])=>({'@type':'Service','@id':home+'#'+id,name:decode(name),description:decode(description),provider:{'@id':person['@id']},url:home+'#'+id}));
+const services=[...idx.matchAll(/<article id="(service-[0-9]+)"><h3>([^<]*)<\/h3><p>([^<]*)<\/p>/g)].map(([,id,name,description])=>({'@type':'Service','@id':home+'#'+id,name:decode(name),description:decode(description),provider:{'@id':person['@id']},url:home+'services/'+servicePages.find(x=>x.card===id).slug+'/'}));
 if (services.length!==6 || new Set(services.map(s=>s['@id'])).size!==6) throw Error('Expected six unique service cards');
 idx=common(idx)
  .replace(/<script type="application\/ld\+json">.*?<\/script>/,schema({'@graph':[{'@type':'ProfilePage','@id':home+'#profile',url:home,mainEntity:{'@id':person['@id']}},person,...services]}))
@@ -77,6 +78,39 @@ for (const slug of projects) {
  }
  fs.writeFileSync(p,page);
 }
-fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[home,...projects.map(s=>home+'projects/'+s+'/')].map(url=>'  <url><loc>'+url+'</loc><lastmod>'+updated+'</lastmod></url>').join('\n')+'\n</urlset>\n');
+
+// One page per service, so each service can be found in search on its own.
+const serviceArt=Object.fromEntries([...idx.matchAll(/<article id="(service-[0-9]+)">[\s\S]*?<figure class="offer-art" aria-hidden="true">([\s\S]*?)<\/figure>/g)].map(([,id,svg])=>[id,svg]));
+const caseHead=fs.readFileSync('dist/projects/real-estate-platform/index.html','utf8');
+const navHtml=caseHead.match(/<a class="skip"[\s\S]*?<\/header>/)[0];
+const footHtml=caseHead.match(/<footer[\s\S]*?<\/footer>/)[0];
+fs.rmSync('dist/services',{recursive:true,force:true});
+for (const [i,sv] of servicePages.entries()){
+ const url=home+'services/'+sv.slug+'/';
+ const art=serviceArt[sv.card]; if(!art) throw Error('Missing art for '+sv.card);
+ const others=servicePages.filter(x=>x!==sv);
+ const next=servicePages[(i+1)%servicePages.length];
+ const graph={'@graph':[
+  {'@type':'Service','@id':url+'#service',name:sv.h1,serviceType:sv.serviceType,description:sv.description,url,provider:{'@id':person['@id']},areaServed:'Worldwide',availableChannel:{'@type':'ServiceChannel',serviceUrl:url,availableLanguage:['English','Urdu']}},
+  {...person},
+  {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Portfolio',item:home},{'@type':'ListItem',position:2,name:'Services',item:home+'#solutions'},{'@type':'ListItem',position:3,name:sv.name,item:url}]},
+  {'@type':'FAQPage','@id':url+'#faq',mainEntity:sv.faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
+ ]};
+ const img=home+'assets/portfolio-share.png';
+ const head='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101312"><title>'+escape(sv.title)+'</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/styles.css"><meta name="robots" content="index,follow"><meta name="description" content="'+escape(sv.description)+'"><link rel="canonical" href="'+url+'"><meta property="og:title" content="'+escape(sv.title)+'"><meta property="og:description" content="'+escape(sv.description)+'"><meta property="og:url" content="'+url+'"><meta property="og:type" content="website"><meta property="og:site_name" content="'+who+'"><meta property="og:image" content="'+img+'"><meta property="og:image:alt" content="'+escape(sv.h1)+' by '+who+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+escape(sv.title)+'"><meta name="twitter:description" content="'+escape(sv.description)+'"><meta name="twitter:image" content="'+img+'">'+schema(graph)+'<script>if(window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches)document.documentElement.classList.add("motion")</script></head><body>';
+ const body=navHtml+'<main id="main" class="wrap case-main service-page"><a class="back-link" href="/#solutions">← All services</a>'
+  +'<section class="case-intro service-intro"><div><p class="eyebrow">SERVICE</p><h1>'+escape(sv.h1)+'</h1><p class="case-summary">'+escape(sv.summary)+'</p><div class="actions"><a class="button primary" href="/#book">Book a free call</a><a class="button outline" href="#work">See my work</a></div></div><figure class="service-art" aria-hidden="true">'+art+'</figure></section>'
+  +'<div class="case-sections service-sections"><section><h2>What I can build</h2><ul class="service-list">'+sv.builds.map(b=>'<li>'+escape(b)+'</li>').join('')+'</ul></section>'
+  +'<section id="work"><h2>Work I have done</h2><ul class="service-work">'+sv.work.map(([n,u,d])=>'<li><a href="'+u+'">'+escape(n)+'</a><span>'+escape(d)+'</span></li>').join('')+'</ul></section>'
+  +'<section><h2>How we work together</h2><ol class="service-steps">'+serviceSteps.map(([t,d])=>'<li><strong>'+escape(t)+'</strong><span>'+escape(d)+'</span></li>').join('')+'</ol></section>'
+  +'<section><h2>Tools I use</h2><div class="tags">'+sv.tools.map(t=>'<span>'+escape(t)+'</span>').join('')+'</div></section></div>'
+  +'<section class="case-faq" id="faq"><h2>Questions about '+escape(sv.name.charAt(0).toLowerCase()+sv.name.slice(1)).replace('aI','AI')+'</h2><div class="faq-list">'+sv.faqs.map(([q,a])=>'<details><summary>'+escape(q)+'</summary><p>'+escape(a)+'</p></details>').join('')+'</div></section>'
+  +'<nav class="service-others" aria-label="Other services"><h2>Other services</h2><ul>'+others.map(o=>'<li><a href="/services/'+o.slug+'/">'+escape(o.name)+'</a></li>').join('')+'</ul></nav>'
+  +'<nav class="case-next" aria-label="Service navigation"><a href="/#solutions">All services</a><a href="/services/'+next.slug+'/">Next: '+escape(next.name)+' →</a></nav>'
+  +'<p class="case-cta">Not sure this is what you need? <a href="/#book">Book a free call</a> and I will tell you what would help.</p></main>'+footHtml+'<script src="/motion.js" defer></script></body></html>';
+ fs.mkdirSync('dist/services/'+sv.slug,{recursive:true});
+ fs.writeFileSync('dist/services/'+sv.slug+'/index.html',common(head+body));
+}
+fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[home,...servicePages.map(x=>home+'services/'+x.slug+'/'),...projects.map(s=>home+'projects/'+s+'/')].map(url=>'  <url><loc>'+url+'</loc><lastmod>'+updated+'</lastmod></url>').join('\n')+'\n</urlset>\n');
 fs.writeFileSync('dist/llms.txt','# '+who+'\n\n> Full-Stack AI & Automation Engineer at Metaviz AI, based in Lahore, Pakistan.\n\n## Services\n\n'+services.map(x=>'- ['+x.name+']('+x.url+'): '+x.description).join('\n')+'\n\n## Selected work\n\n- [Real Estate Platform]('+home+'projects/real-estate-platform/): AI usage metering and billing reconciliation.\n- [Craftsman Services Platform]('+home+'projects/craftsman-services-platform/): Keeping job requests through signup.\n- [B2B Travel Marketplace]('+home+'projects/b2b-travel-marketplace/): Making available inventory searchable.\n- [NexusDrive]('+home+'projects/nexusdrive/): '+nexusSummary+' Code: '+nexusRepos.map(([n,u])=>'['+n+']('+u+')').join(', ')+'.\n\n## Profiles\n\n- [Portfolio]('+home+')\n- [GitHub]('+github+')\n- [LinkedIn]('+linkedIn+')\n');
 fs.writeFileSync('dist/404.html',common('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | '+who+'</title><link rel="stylesheet" href="/styles.css"></head><body><main class="section wrap"><p class="eyebrow">404</p><h1>Page not found</h1><p>This link may have moved.</p><div class="actions"><a class="button primary" href="/">Back to portfolio</a><a class="button outline" href="/#projects">See selected work</a></div></main></body></html>'));

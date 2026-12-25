@@ -1,0 +1,161 @@
+// One page per service, built by portfolio-discovery.mjs into dist/services/<slug>/.
+// `card` is the id of the matching card in the home page services section.
+// Keep the words plain, factual and free of dashes. Only claim work that is on the site.
+export const steps = [
+ ['Free call', 'You tell me what is slow or manual in your work, and I tell you honestly whether this would help.'],
+ ['First version', 'We agree on the scope and the price, then I build one working path first.'],
+ ['Test and handoff', 'I test it and hand over the code, a short guide on how it runs, and notes on where a person should approve.']
+];
+
+export const services = [
+ {
+  slug: 'full-stack-web-development', card: 'service-1',
+  name: 'Full-stack web apps and SaaS',
+  h1: 'Full-stack web app and SaaS development',
+  title: 'Full-Stack Web App and SaaS Development | Hamza Khan',
+  description: 'I build full-stack web apps and SaaS dashboards with React, Next.js, Python, FastAPI and Node.js, including sign in, subscriptions and billing. Remote, from Lahore.',
+  serviceType: 'Full-stack web development',
+  summary: 'I build web apps and SaaS dashboards from the database to the screen, with sign in, subscriptions and billing that stay correct.',
+  builds: [
+   'SaaS dashboards with user accounts and roles',
+   'Subscriptions and usage based billing that match what users see',
+   'Admin panels and internal tools for your team',
+   'Online stores, like the Elegance Shawls shop'
+  ],
+  work: [
+   ['Real Estate Platform', '/projects/real-estate-platform/', 'Made AI chat usage match billing records on a property platform.'],
+   ['Elegance Shawls', '/projects/elegance-shawls/', 'An online shawl store where orders go to WhatsApp.']
+  ],
+  tools: ['React', 'Next.js', 'TypeScript', 'Python', 'FastAPI', 'Node.js', 'PostgreSQL', 'Docker'],
+  faqs: [
+   ['Which tech stack do you use for web apps?', 'I mostly use React or Next.js for the screens and Python with FastAPI or Node.js for the backend, with PostgreSQL for data. If you already have a stack, I work in it.'],
+   ['Can you add AI features to my web app?', 'Yes. I can add a chatbot or a search that answers from your own data, and connect it to your accounts and billing.'],
+   ['How much does a web app cost?', 'Share your budget and goal. I confirm a price for the agreed scope before work starts.']
+  ]
+ },
+ {
+  slug: 'backend-api-integration', card: 'service-2',
+  name: 'Backend and API integrations',
+  h1: 'Backend development and API integration',
+  title: 'Backend Development and API Integration | Hamza Khan',
+  description: 'I build Python and Node.js backends and REST APIs, and connect your app to payment, CRM and booking tools with webhooks. FastAPI, PostgreSQL. Remote, from Lahore.',
+  serviceType: 'Backend development and API integration',
+  summary: 'I build Python and Node.js backends and connect your app to the payment, CRM and booking tools you already use.',
+  builds: [
+   'REST APIs with FastAPI or Node.js',
+   'Connections to payment, CRM, form and booking tools',
+   'Webhooks that keep two systems in sync',
+   'Fixes for search and data flows that stopped working'
+  ],
+  work: [
+   ['Craftsman Services Platform', '/projects/craftsman-services-platform/', 'Kept guest job requests when visitors sign up.'],
+   ['B2B Travel Marketplace', '/projects/b2b-travel-marketplace/', 'Fixed search so free vehicles, guides and stays show up again.']
+  ],
+  tools: ['Python', 'FastAPI', 'Node.js', 'SQLAlchemy', 'PostgreSQL', 'Redis', 'Docker'],
+  faqs: [
+   ['Can you work with the system we already have?', 'Yes. I connect your CRM, forms or booking system through their APIs before suggesting a rebuild.'],
+   ['Do you use Python or Node.js?', 'Both. I use the one your team already works with. For new backends I usually choose Python with FastAPI.'],
+   ['What do we get at handoff?', 'Working code, a short guide on how it runs and how to check problems, and notes on where a person should approve.']
+  ]
+ },
+ {
+  slug: 'ai-agents-and-rag', card: 'service-3',
+  name: 'AI agents and RAG',
+  h1: 'AI agent and RAG development',
+  title: 'AI Agent and RAG Development | Hamza Khan',
+  description: 'I build AI agents and RAG apps that answer from your own documents and do simple tasks in your tools, and pass anything unclear to a person. OpenAI, Claude and Gemini.',
+  serviceType: 'AI agent and RAG development',
+  summary: 'I add AI that answers from your own documents or does simple tasks in your tools, and passes anything unclear to a person.',
+  builds: [
+   'Search and answers over your own documents (RAG)',
+   'Agents that use your tools, like looking up an order or creating a ticket',
+   'Multi agent apps that turn a question into data analysis and charts',
+   'Tests that check the agent called the right tool'
+  ],
+  work: [
+   ['InsightAI', '/projects/insightai/', 'Ask a data question in plain English and AI agents work out the answer.'],
+   ['YouTube to Discord', '/projects/youtube-discord/', 'A LangGraph prototype that turns YouTube videos into short write ups.'],
+   ['Hazen.ai', '/#experience', 'Worked on a multi agent app that turns traffic questions into charts.']
+  ],
+  tools: ['OpenAI API', 'Claude API', 'Gemini API', 'RAG', 'Tool calling', 'LangGraph', 'Python'],
+  faqs: [
+   ['What is RAG?', 'RAG stands for retrieval augmented generation. The AI first finds the right parts of your documents, then answers from them, so its answers stay close to your own information.'],
+   ['How do you test an AI agent?', 'I check that the agent called the right tool with the right details, not only that its answer looks right.'],
+   ['What happens when the AI is not sure?', 'It passes the question to a person on your team instead of guessing.']
+  ]
+ },
+ {
+  slug: 'workflow-automation', card: 'service-4',
+  name: 'Workflow automation',
+  h1: 'Workflow automation with n8n',
+  title: 'Workflow Automation with n8n and AI | Hamza Khan',
+  description: 'I automate repeated work like enquiries, lead routing and keeping records in sync, using n8n, webhooks and the OpenAI API. Remote automation engineer in Lahore.',
+  serviceType: 'Workflow automation',
+  summary: 'I automate repeated work like enquiries, lead routing and keeping records in sync, using n8n and webhooks.',
+  builds: [
+   'Enquiries from a form or chat sent to the right person or sheet',
+   'Lead routing between your forms and your CRM',
+   'Records kept in sync between two tools',
+   'AI steps inside a workflow, like sorting or summarising a message'
+  ],
+  work: [
+   ['Haramain Travels', '/#experience', 'Built an Umrah travel chatbot that customers used, finding matching packages with n8n, PostgreSQL and the OpenAI API.']
+  ],
+  tools: ['n8n', 'Webhooks', 'OpenAI API', 'PostgreSQL', 'Python'],
+  faqs: [
+   ['What is n8n?', 'n8n is a workflow tool that connects your apps and runs steps for you, similar to Zapier, and it can run on your own server.'],
+   ['Which task should we automate first?', 'The step your team repeats most and that fails most often today. Fixing that one first shows quickly whether automation pays off.'],
+   ['Will a person still check things?', 'Yes. I mark the steps where a person should approve before anything is sent.']
+  ]
+ },
+ {
+  slug: 'ai-chatbot-development', card: 'service-5',
+  name: 'AI chatbots',
+  h1: 'AI chatbot development for websites',
+  title: 'AI Chatbot Development for Websites | Hamza Khan',
+  description: 'I build website chatbots that answer from your own information and hand hard questions to your team. OpenAI API, RAG, n8n. English, Roman Urdu and Urdu. Remote, from Lahore.',
+  serviceType: 'AI chatbot development',
+  summary: 'I build website chatbots that answer from your own information and hand hard questions to your team.',
+  builds: [
+   'A chatbot that answers from your own pages, prices and FAQs',
+   'Product or package suggestions from your catalogue',
+   'A handoff to your team when a question is hard',
+   'Chat in English, Roman Urdu or Urdu'
+  ],
+  work: [
+   ['Haramain Travels', '/#experience', 'An Umrah travel chatbot that customers used to find matching packages.'],
+   ['Elegance Shawls', '/projects/elegance-shawls/', 'A shopping assistant that suggests shawls and takes questions in English, Roman Urdu or Urdu.']
+  ],
+  tools: ['OpenAI API', 'RAG', 'n8n', 'PostgreSQL', 'Next.js'],
+  faqs: [
+   ['Will the chatbot make things up?', 'I set it to answer only from your own information and to pass questions it cannot answer to your team.'],
+   ['Do I need a new website for a chatbot?', 'No. A chatbot is usually added to your current site with a small script.'],
+   ['Can it answer in Urdu?', 'Yes. The Elegance Shawls assistant takes questions in English, Roman Urdu or Urdu.']
+  ]
+ },
+ {
+  slug: 'machine-learning-and-data', card: 'service-6',
+  name: 'Machine learning and data',
+  h1: 'Machine learning and data science',
+  title: 'Machine Learning and Data Science Services | Hamza Khan',
+  description: 'I turn business data into predictions, like which customers may leave or how long a delivery will take. Python, scikit-learn, Airflow, MLflow, FastAPI. Remote, from Lahore.',
+  serviceType: 'Machine learning and data science',
+  summary: 'I turn your data into predictions, like which customers may leave or how long a delivery will take.',
+  builds: [
+   'Churn prediction that shows which customers may leave and why',
+   'Delivery time and delay risk prediction',
+   'Data pipelines that collect and clean data on a schedule',
+   'A prediction API and dashboard your team can use'
+  ],
+  work: [
+   ['NexusDrive', '/projects/nexusdrive/', 'Predicts delivery time and delay risk, with a data pipeline, ML API and dashboard.'],
+   ['E-commerce Churn Prediction', '/projects/churn-prediction/', 'Predicts which customers may leave and explains why.']
+  ],
+  tools: ['Python', 'scikit-learn', 'XGBoost', 'LightGBM', 'Airflow', 'MLflow', 'FastAPI'],
+  faqs: [
+   ['How much data do I need?', 'It depends on the question. On a free call I look at what you have and tell you whether a model would help.'],
+   ['Can I see why the model made a prediction?', 'Yes. I can show which factors mattered most, as in the churn project, which uses SHAP.'],
+   ['Can the model run inside our app?', 'Yes. I serve it through an API, so your app or dashboard can ask it for a prediction.']
+  ]
+ }
+];

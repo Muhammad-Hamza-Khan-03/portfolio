@@ -394,3 +394,35 @@ main>#solutions{padding-bottom:52px}
 }
 /* Keep tags under the text instead of pushed to the bottom of a tall row. */
 .project-grid .tags{margin-top:0}
+
+/* Service pages and the links to them from the home page. */
+.offer-list .service-more{display:inline-flex;justify-self:start;gap:8px;margin:0 0 10px;font-size:14px;font-weight:500;color:var(--text);text-decoration:underline;text-decoration-color:rgba(196,241,107,.5);text-underline-offset:4px}
+.offer-list .service-more:hover{color:var(--accent)}
+.service-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:center;max-width:none}
+.service-intro .actions{margin-top:26px;flex-wrap:wrap}
+.service-art{margin:0;justify-self:end;width:100%;max-width:340px}
+.service-art svg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.service-sections{padding-top:24px}
+.service-list,.service-work,.service-steps{margin:14px 0 0;padding:0;list-style:none}
+.service-list li{position:relative;padding:9px 0 9px 26px;border-bottom:1px solid var(--line);color:#c3c9c0;font-size:16px;line-height:1.6}
+.service-list li::before{content:"✓";position:absolute;left:0;top:9px;color:var(--accent);font-weight:700}
+.service-work li{padding:12px 0;border-bottom:1px solid var(--line)}
+.service-work a{display:block;font-weight:600;font-size:17px;color:var(--text);text-decoration:underline;text-decoration-color:rgba(196,241,107,.5);text-underline-offset:4px}
+.service-work a:hover{color:var(--accent)}
+.service-work span{display:block;margin-top:4px;color:var(--muted);font-size:15px;line-height:1.6}
+.service-steps{counter-reset:step}
+.service-steps li{counter-increment:step;position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--line)}
+.service-steps li::before{content:counter(step);position:absolute;left:0;top:13px;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#15200a;font-size:13px;font-weight:700}
+.service-steps strong{display:block;font-size:16px}
+.service-steps span{display:block;margin-top:2px;color:var(--muted);font-size:15px;line-height:1.6}
+.service-sections .tags{margin-top:16px}
+.service-page .case-faq{margin:8px 0 40px}
+.service-page .case-faq h2,.service-others h2{font-size:26px;margin-bottom:16px}
+.service-others{margin:0 0 32px}
+.service-others ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.service-others a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.service-others a:hover{border-color:var(--accent)}
+@media(max-width:760px){
+  .service-intro{grid-template-columns:1fr;gap:28px}
+  .service-art{justify-self:start;max-width:300px;order:-1}
+}
