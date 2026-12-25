@@ -3,9 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { services } from './services-data.mjs';
 
+// Keep services of one group together, groups in the order they first appear.
+const groupOrder = list => { const order = [...new Set(list.map(s => s.group))]; return [...list].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)); };
 const file = 'dist/menu.js';
 const js = fs.readFileSync(file, 'utf8');
-fs.writeFileSync(file, js.replace('/*SERVICES*/[]', JSON.stringify(services.map(s => [s.slug, s.name, s.group]))));
+fs.writeFileSync(file, js.replace('/*SERVICES*/[]', JSON.stringify(groupOrder(services).map(s => [s.slug, s.name, s.group]))));
 
 const tag = '<script src="/menu.js" defer></script>';
 let count = 0;
