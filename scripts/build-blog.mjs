@@ -163,7 +163,7 @@ const built = fs.existsSync('dist/index.html') ? fs.readFileSync('dist/index.htm
 const fonts = built.match(/<link rel="preconnect"[\s\S]*?(?=<link rel="stylesheet" href="\/styles\.css">)/)?.[0] || '';
 const analytics = built.match(/<script>window\.va=[\s\S]*?<\/script><script defer src="\/_vercel\/insights\/script\.js"><\/script>/)?.[0] || '';
 const header = '<a class="skip" href="#main">Skip to content</a><header class="nav wrap"><a class="brand" href="/#top" aria-label="Muhammad Hamza Khan, home"><span class="brandmark">h<span>.</span></span><span>MUHAMMAD HAMZA KHAN</span></a><nav aria-label="Main navigation"><a href="/#solutions">Services</a><a href="/#projects">Work</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/blog/" aria-current="page">Blog</a><a class="nav-contact" href="https://cal.com/hamza-khan-nubzsy/consultation" target="_blank" rel="noopener" data-book>Book a free call</a></nav></header>';
-const footer = '<footer class="wrap"><a class="brand" href="/#top">MUHAMMAD HAMZA KHAN<span class="accent">.</span></a><p>AI engineering · Data science · Lahore, Pakistan</p><a href="#top">Back to top ↑</a></footer><script src="/booking.js" defer></script>';
+const footer = '<footer class="wrap"><a class="brand" href="/#top">MUHAMMAD HAMZA KHAN<span class="accent">.</span></a><p>Full-Stack AI &amp; Automation Engineer · Lahore, Pakistan</p><a href="#top">Back to top ↑</a></footer><script src="/booking.js" defer></script>';
 const avatar = '/assets/hamza-khan-headshot.webp';
 const authorRole = 'Full-Stack AI Engineer, Lahore';
 const aboutText = who + ' is a Full-Stack AI Engineer in Lahore, Pakistan, building Python backends, AI integrations and workflow automation.';
