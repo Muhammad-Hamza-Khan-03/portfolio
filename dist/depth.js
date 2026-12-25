@@ -91,7 +91,7 @@
       var order = proj.map(function (p, n) { return n; }).sort(function (a, b) { return proj[b][2] - proj[a][2]; });
       for (var o = 0; o < order.length; o++) {
         var P = proj[order[o]], near = 1 - (P[2] + 1) / 2;
-        ctx.fillStyle = 'rgba(196,241,107,' + (0.18 + near * 0.7).toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(184,217,138,' + (0.18 + near * 0.7).toFixed(3) + ')';
         ctx.beginPath(); ctx.arc(P[0], P[1], 1.1 + near * 2.2 * P[3], 0, 6.283); ctx.fill();
       }
       for (var q = 0; q < pulses.length; q++) {
