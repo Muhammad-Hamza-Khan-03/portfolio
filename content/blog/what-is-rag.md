@@ -95,7 +95,7 @@ Fine tuning means training a model further on your own examples so its behavior 
 
 For most question and answer tools, RAG is the place to start. That matches what companies report: the [Menlo Ventures 2024 report](https://menlovc.com/perspective/2024-the-state-of-generative-ai-in-the-enterprise/) found RAG at 51% adoption, up from 31% the year before, while only 9% of production models were fine tuned. You can also use both, with RAG for the facts and fine tuning for the tone.
 
-<figure><img src="/assets/blog/what-is-rag/rag-adoption-chart.webp" alt="Bar chart: the share of enterprises using RAG grew from 31% in 2023 to 51% in 2024, according to Menlo Ventures." width="1560" height="560" loading="lazy" decoding="async"><figcaption>Source: Menlo Ventures, The State of Generative AI in the Enterprise, November 2024.</figcaption></figure>
+<figure><img src="/assets/blog/what-is-rag/rag-adoption-chart.webp" alt="Bar chart: the share of enterprises using RAG grew from 31% in 2023 to 51% in 2024, according to Menlo Ventures." width="1560" height="560" loading="lazy" decoding="async"><figcaption>Share of enterprises using RAG in 2023 and 2024.</figcaption></figure>
 
 ## What RAG cannot fix
 
