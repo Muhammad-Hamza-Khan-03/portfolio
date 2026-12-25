@@ -259,7 +259,7 @@
 }
 
 @media (max-width:900px){
-  .post-row.has-media{grid-template-columns:minmax(0,1fr)}
+  .post-row.has-media,.post-row:first-child.has-media{grid-template-columns:minmax(0,1fr)}
   .post-row.has-media .post-row-media{margin-bottom:24px}
 }
 @media (max-width:650px){
