@@ -9,7 +9,7 @@ export const steps = [
 
 export const services = [
  {
-  slug: 'full-stack-web-development', card: 'service-1',
+  slug: 'full-stack-web-development', group: 'Apps and backends', card: 'service-1',
   name: 'Full-stack web apps and SaaS',
   h1: 'Full-stack web app and SaaS development',
   title: 'Full-Stack Web App and SaaS Development | Hamza Khan',
@@ -34,7 +34,7 @@ export const services = [
   ]
  },
  {
-  slug: 'backend-api-integration', card: 'service-2',
+  slug: 'backend-api-integration', group: 'Apps and backends', card: 'service-2',
   name: 'Backend and API integrations',
   h1: 'Backend development and API integration',
   title: 'Backend Development and API Integration | Hamza Khan',
@@ -59,7 +59,7 @@ export const services = [
   ]
  },
  {
-  slug: 'ai-agents-and-rag', card: 'service-3',
+  slug: 'ai-agents-and-rag', group: 'AI', card: 'service-3',
   name: 'AI agents and RAG',
   h1: 'AI agent and RAG development',
   title: 'AI Agent and RAG Development | Hamza Khan',
@@ -85,7 +85,7 @@ export const services = [
   ]
  },
  {
-  slug: 'workflow-automation', card: 'service-4',
+  slug: 'workflow-automation', group: 'Automation and data', card: 'service-4',
   name: 'Workflow automation',
   h1: 'Workflow automation with n8n',
   title: 'Workflow Automation with n8n and AI | Hamza Khan',
@@ -109,7 +109,7 @@ export const services = [
   ]
  },
  {
-  slug: 'ai-chatbot-development', card: 'service-5',
+  slug: 'ai-chatbot-development', group: 'AI', card: 'service-5',
   name: 'AI chatbots',
   h1: 'AI chatbot development for websites',
   title: 'AI Chatbot Development for Websites | Hamza Khan',
@@ -134,7 +134,7 @@ export const services = [
   ]
  },
  {
-  slug: 'machine-learning-and-data', card: 'service-6',
+  slug: 'machine-learning-and-data', group: 'Automation and data', card: 'service-6',
   name: 'Machine learning and data',
   h1: 'Machine learning and data science',
   title: 'Machine Learning and Data Science Services | Hamza Khan',

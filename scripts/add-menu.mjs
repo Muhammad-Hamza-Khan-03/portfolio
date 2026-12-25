@@ -5,7 +5,7 @@ import { services } from './services-data.mjs';
 
 const file = 'dist/menu.js';
 const js = fs.readFileSync(file, 'utf8');
-fs.writeFileSync(file, js.replace('/*SERVICES*/[]', JSON.stringify(services.map(s => [s.slug, s.name]))));
+fs.writeFileSync(file, js.replace('/*SERVICES*/[]', JSON.stringify(services.map(s => [s.slug, s.name, s.group]))));
 
 const tag = '<script src="/menu.js" defer></script>';
 let count = 0;
