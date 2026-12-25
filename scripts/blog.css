@@ -272,6 +272,7 @@
 
 /* reading progress: the one moving thing while you read */
 .read-progress{position:fixed;top:0;left:0;right:0;z-index:80;height:2px;transform-origin:0 50%;transform:scaleX(0);background:var(--accent);pointer-events:none}
+.blog-page:not(.blog-list-page) .nav::after{display:none} /* the site's page bar would be a second line */
 
 /* motion with a job: the page settles in once, covers and pictures ease in, text never waits */
 @media (prefers-reduced-motion:no-preference){
