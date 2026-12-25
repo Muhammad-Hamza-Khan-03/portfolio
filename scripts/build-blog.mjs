@@ -235,7 +235,7 @@ const row = p => '<article class="post-row' + (p.coverImage ? ' has-media' : '')
   + '<div class="post-row-text"><p class="post-row-topic">' + topic(p) + '</p>'
   + '<h2><a class="post-row-link" href="/blog/' + p.slug + '/">' + esc(p.title) + '<span class="post-row-arrow" aria-hidden="true">→</span></a></h2>'
   + '<p class="post-row-desc">' + esc(p.description) + '</p>'
-  + '<p class="post-row-meta"><span class="post-row-date-small">' + dateLine(p) + '</span><span>' + p.minutes + ' min read</span>' + draftBadge(p) + '</p></div>'
+  + '<p class="post-row-meta"><span class="post-row-date-small">' + dateLine(p) + '</span><span>' + p.minutes + ' min read</span>' + draftBadge(p) + '</p><span class="post-row-more" aria-hidden="true">Read the post <span>→</span></span></div>'
   + (p.coverImage ? '<div class="post-row-media"><img src="' + esc(p.coverImage) + '" alt="" loading="lazy" decoding="async"></div>' : '')
   + '</article>';
 
@@ -278,11 +278,11 @@ const listing = head({ title: 'Blog | ' + who, description: listDesc, url: blogU
     { '@type': 'Blog', '@id': blogUrl + '#blog', url: blogUrl, name: who + ' blog', description: listDesc, author: { '@id': personId }, publisher: { '@id': personId }, blogPost: posts.filter(p => !p.draft).map(p => ({ '@type': 'BlogPosting', '@id': p.url + '#article', headline: p.title, url: p.url, datePublished: p.date, dateModified: p.updated })) },
     breadcrumb([['Portfolio', home], ['Blog', blogUrl]])
   ] }) })
-  + '<body class="blog-page">' + header + '<main id="main" class="wrap blog-index">'
+  + '<body class="blog-page blog-list-page">' + header + '<main id="main" class="wrap blog-index">'
   + '<header class="blog-head">' + eyebrow(posts.length + (posts.length === 1 ? ' post' : ' posts')) + '<h1>Blog<span class="accent">.</span></h1><p class="blog-lede">' + esc(lede) + '</p>' + '<p class="blog-now">Now learning: wallet flows and DeFi app basics on test networks. This is learning, not production work.</p>'
   + '<p class="blog-follow"><a href="' + linkedIn + '" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a><a href="' + github + '" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a href="/blog/feed.xml">RSS feed</a></p></header>'
   + '<h2 class="post-list-label">' + (posts.length === 1 ? 'Latest post' : 'Latest posts') + '</h2><div class="post-list">' + posts.map(row).join('') + '</div>'
-  + '</main>' + footer + '</body></html>';
+  + '</main>' + footer + '<script src="/blog/blog.js" defer></script></body></html>';
 fs.writeFileSync(path.join(outDir, 'index.html'), listing);
 
 // public posts only from here on

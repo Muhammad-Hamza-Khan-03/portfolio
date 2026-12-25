@@ -36,4 +36,35 @@
       });
     });
   }
+
+  // reading progress bar and gentle reveal while scrolling (post pages)
+  var body = document.querySelector('.post-body');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (body) {
+    var bar = document.createElement('div');
+    bar.className = 'read-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    var drawing = false;
+    var draw = function () {
+      drawing = false;
+      var r = body.getBoundingClientRect();
+      var total = r.height - window.innerHeight * 0.6;
+      var done = Math.min(1, Math.max(0, -r.top / (total > 0 ? total : 1)));
+      bar.style.transform = 'scaleX(' + done.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', function () { if (!drawing) { drawing = true; requestAnimationFrame(draw); } }, { passive: true });
+    window.addEventListener('resize', draw);
+    draw();
+  }
+  if (!calm && 'IntersectionObserver' in window) {
+    var items = document.querySelectorAll('.post-body > h2, .post-body > figure, .post-body > blockquote, .post-body > .table-wrap, .post-foot, .post-row:not(:first-child)');
+    if (items.length) {
+      document.documentElement.classList.add('blog-motion');
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      items.forEach(function (el) { el.classList.add('reveal'); seen.observe(el); });
+    }
+  }
 })();
