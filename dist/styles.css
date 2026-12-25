@@ -327,11 +327,11 @@ main>section.section .section-heading{margin-bottom:56px}
 
 /* ===== Spacing rhythm (Dec 24): even gaps between sections, more air in
    dense grids, no half empty rows. ===== */
-main>section.section{padding-top:72px;padding-bottom:64px}
+main>section.section{padding-top:64px;padding-bottom:52px}
 main>section.section.section-short,main>section#faq{padding-top:56px;padding-bottom:52px}
 main>section.section .section-heading{margin-bottom:32px}
 main>section.section-short .section-heading,main>section#faq .section-heading{margin-bottom:24px}
-main>#solutions{padding-bottom:64px}
+main>#solutions{padding-bottom:52px}
 .contact{margin-top:72px;margin-bottom:72px}
 
 /* Testing and learning: two cards side by side instead of one lonely card. */
@@ -392,3 +392,5 @@ main>#solutions{padding-bottom:64px}
   .professional-grid{gap:0;margin-bottom:40px}
   .project-grid{gap:28px}
 }
+/* Keep tags under the text instead of pushed to the bottom of a tall row. */
+.project-grid .tags{margin-top:0}
