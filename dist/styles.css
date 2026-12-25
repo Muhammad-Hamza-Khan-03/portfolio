@@ -470,3 +470,5 @@ main>#solutions{padding-bottom:52px}
   .menu-toggle:focus-visible,.menu-close:focus-visible,.menu-panel a:focus-visible,.menu-group-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 }
 @media(prefers-reduced-motion:reduce){.menu-panel,.menu-chevron{transition:none}}
+
+@media (max-width:760px){.menu-row[aria-current="page"]{color:var(--text);box-shadow:inset 3px 0 0 var(--accent);padding-left:16px}} /* the page you are on reads differently in the phone menu */
