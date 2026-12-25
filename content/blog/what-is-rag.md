@@ -35,6 +35,10 @@ Patrick Lewis and 11 other researchers introduced the idea in a [2020 research p
 
 IBM Research describes it with a simple picture. Luis Lastras, director of language technologies at IBM Research, called it [the difference between an open book exam and a closed book exam](https://research.ibm.com/blog/retrieval-augmented-generation-RAG). A normal chatbot answers from memory. A RAG chatbot is allowed to open the book first.
 
+If you would rather watch than read, Marina Danilevsky, a senior research scientist at IBM, explains RAG in this video from the IBM Technology YouTube channel.
+
+<figure class="video-embed"><iframe srcdoc="<style>*{padding:0;margin:0;overflow:hidden}html,body{height:100%;background:#101312}img,span{position:absolute;width:100%;top:0;bottom:0;margin:auto}span{height:1.5em;text-align:center;font:48px/1.5 sans-serif;color:white;text-shadow:0 0 0.5em black}</style><a href='https://www.youtube-nocookie.com/embed/T-D1OfcDW1M?autoplay=1'><img src='https://i.ytimg.com/vi/T-D1OfcDW1M/hqdefault.jpg' alt='What is Retrieval-Augmented Generation (RAG)?'><span>&#x25BA;</span></a>" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="What is Retrieval-Augmented Generation (RAG)? by IBM Technology" aria-label="YouTube video: What is Retrieval-Augmented Generation (RAG)? by IBM Technology"></iframe><noscript><p>Video: <a href="https://www.youtube.com/watch?v=T-D1OfcDW1M">What is Retrieval-Augmented Generation (RAG)?</a> by IBM Technology.</p></noscript><figcaption>Video: What is Retrieval-Augmented Generation (RAG)? by IBM Technology, August 2023.</figcaption></figure>
+
 ## Why AI models need RAG
 
 A large language model learns from a huge amount of text, and then its learning stops. That leaves three gaps:
@@ -48,6 +52,8 @@ RAG fills these gaps, and [AWS points to the same benefits](https://aws.amazon.c
 ## How RAG works, step by step
 
 Every RAG system has two parts. The first part prepares your documents once, ahead of time. The second part runs each time someone asks a question.
+
+<figure><img src="/assets/blog/what-is-rag/rag-two-parts.webp" alt="Diagram of the two parts of a RAG system. Once, ahead of time: your documents are split into small pieces, each piece is turned into numbers, and the numbers are saved in a vector database. Every time someone asks: the question is turned into numbers, the closest pieces are found in the database, those pieces are added to the prompt, and the AI model writes the answer." width="1560" height="780" loading="lazy" decoding="async"><figcaption>The two parts of a RAG system: one runs once, the other runs for every question.</figcaption></figure>
 
 ### Getting your documents ready
 
@@ -74,6 +80,8 @@ Without RAG, a chatbot guesses from what most stores do. It might say 30 days wh
 
 With RAG, the system turns the question into numbers, searches the help document, and finds the passage that says returns are accepted within 7 days of delivery. It adds that passage to the prompt. The model then answers "Returns are accepted within 7 days of delivery, so two weeks is too late," and points to the returns section.
 
+<figure><img src="/assets/blog/what-is-rag/rag-with-without.webp" alt="Side by side example. Without RAG, a chatbot answers that items can be returned within 30 days of purchase, a guess from what most stores do. With RAG, it answers that returns are accepted within 7 days of delivery, so two weeks is too late, and shows it found this in the returns section of the help document." width="1560" height="640" loading="lazy" decoding="async"><figcaption>The same question, answered without RAG and with RAG.</figcaption></figure>
+
 ## RAG or fine tuning: which one do you need?
 
 Fine tuning means training a model further on your own examples so its behavior changes, as in this [comparison of three BERT models fine tuned on medical questions](/projects/medical-qa/). It solves a different problem from RAG.
@@ -86,6 +94,8 @@ Fine tuning means training a model further on your own examples so its behavior 
 | Best for | Answering questions from your documents | A fixed style, format or narrow task |
 
 For most question and answer tools, RAG is the place to start. That matches what companies report: the [Menlo Ventures 2024 report](https://menlovc.com/perspective/2024-the-state-of-generative-ai-in-the-enterprise/) found RAG at 51% adoption, up from 31% the year before, while only 9% of production models were fine tuned. You can also use both, with RAG for the facts and fine tuning for the tone.
+
+<figure><img src="/assets/blog/what-is-rag/rag-adoption-chart.webp" alt="Bar chart: the share of enterprises using RAG grew from 31% in 2023 to 51% in 2024, according to Menlo Ventures." width="1560" height="560" loading="lazy" decoding="async"><figcaption>Source: Menlo Ventures, The State of Generative AI in the Enterprise, November 2024.</figcaption></figure>
 
 ## What RAG cannot fix
 

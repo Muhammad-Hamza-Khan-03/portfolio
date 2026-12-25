@@ -37,9 +37,16 @@ Every post follows the same order, modelled on a classic blog article layout. Th
 4. **Opening.** Two to four short paragraphs of one or two sentences each. Name the reader's problem and say what the post will give them. No heading before the opening.
 5. **Body.** Three to six `##` sections with plain, descriptive headings. Use `###` under a section only when it needs smaller parts. Keep paragraphs short.
 6. **Lists.** Numbered lists for steps. Bullet lists for tips, each starting with a bold lead phrase and a colon, for example `- **Pick one reader:** Write for a single person you can picture.`
-7. **Links.** Link to a related post or case study inside the sentence where it helps the reader.
-8. **Closing section.** A last `##` section that sums up the main point in a few lines and points to one next step or asks the reader one question.
-9. **Questions (optional).** Three to five real questions, each as `<details><summary>Question?</summary><p>Answer.</p></details>`.
+7. **Visuals.** Every post needs visuals in the body, not only the cover. Add at least one diagram that shows how the idea works, plus a chart where the post has comparable numbers, and a short video where a trusted source explains the topic well. Draw diagrams and charts in the site's look (dark background `#141916`, lime `#c4f16b` accents, Inter text), save them as WebP at 1560 pixels wide (twice the 780px column) in `dist/assets/blog/<slug>/`, and add each one right under the paragraph it explains:
+
+   ```html
+   <figure><img src="/assets/blog/<slug>/diagram.webp" alt="Say what the picture shows in a full sentence" width="1560" height="780" loading="lazy" decoding="async"><figcaption>One short line, with the source for any numbers.</figcaption></figure>
+   ```
+
+   Keep the whole `<figure>` on one block with no empty lines inside. Use only original diagrams, real screenshots, credited free stock photos or embedded videos; never a made up screenshot. For a YouTube video, use the click to load `<iframe srcdoc>` pattern from the claude-blog toolkit (`skills/blog/references/video-embeds.md`) with a `youtube-nocookie.com` link, so the page stays fast until the reader presses play.
+8. **Links.** Link to a related post or case study inside the sentence where it helps the reader.
+9. **Closing section.** A last `##` section that sums up the main point in a few lines and points to one next step or asks the reader one question.
+10. **Questions (optional).** Three to five real questions, each as `<details><summary>Question?</summary><p>Answer.</p></details>`.
 
 Colours follow the portfolio: lime section labels, a short lime line over each main heading, lime links, list markers and table headings. The build then adds one short "Written by" line with a small photo and a link back to all posts. The sidebar shows an "On this page" list for posts with three or more sections and a list of other posts; on phones the contents list folds above the article instead. Each fact appears once: the topic and date sit in the meta line, and the LinkedIn, GitHub and RSS links sit under the heading of the blog list.
 
