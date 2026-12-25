@@ -11,12 +11,14 @@ flowchart LR
     SRC[dist/ HTML, CSS, assets<br/>edited by hand] --> D[scripts/portfolio-discovery.mjs]
     D -->|adds| J[JSON-LD: Person, ProfilePage,<br/>Article, FAQPage]
     D -->|writes| F[sitemap.xml, llms.txt,<br/>404.html, FAQ section]
-    D --> O[scripts/configure-origin.mjs]
+    D --> B[scripts/build-blog.mjs]
+    B -->|writes| BL[blog pages, feed.xml,<br/>sitemap and llms.txt entries]
+    B --> O[scripts/configure-origin.mjs]
     O -->|rewrites URLs to SITE_URL in| C[all .html, .xml, .txt files]
     C --> V[Vercel serves dist/]
 ```
 
-Vercel runs `node scripts/portfolio-discovery.mjs && node scripts/configure-origin.mjs` (see `vercel.json`). The scripts change files inside `dist/` during the build only; the committed HTML stays readable and editable.
+Vercel runs `node scripts/portfolio-discovery.mjs && node scripts/build-blog.mjs && node scripts/configure-origin.mjs` (see `vercel.json`). The scripts change files inside `dist/` during the build only; the committed HTML stays readable and editable.
 
 What the build adds:
 
@@ -31,6 +33,7 @@ What the build adds:
 |---|---|
 | `/` | Profile, services, projects, client FAQ, contact |
 | `/projects/<name>/` | One case study per project, for example `/projects/nexusdrive/` and `/projects/elegance-shawls/` |
+| `/blog/` and `/blog/<slug>/` | Blog posts built from `content/blog/*.md` (see `content/blog/README.md`). Built only when at least one post is public |
 
 Project visuals are labelled as concept previews, not screenshots. Client case studies use generic titles to keep clients anonymous.
 
@@ -51,7 +54,8 @@ Open `http://localhost:8000`. To see the built version, run the two scripts firs
 | Home page | `dist/index.html` |
 | Styles | `dist/styles.css` |
 | Case studies | `dist/projects/<project>/index.html` |
-| Images | `dist/assets/` |
+| Blog posts | `content/blog/<slug>.md` (Markdown with frontmatter; `draft: true` shows only on preview deployments) |
+| Images | `dist/assets/` (blog images in `dist/assets/blog/<slug>/`) |
 | Structured data, FAQ, llms.txt content | `scripts/portfolio-discovery.mjs` |
 
 ## Deploy
