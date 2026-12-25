@@ -105,7 +105,7 @@ for (const [i,sv] of servicePages.entries()){
   +'<section><h2>How we work together</h2><ol class="service-steps">'+serviceSteps.map(([t,d])=>'<li><strong>'+escape(t)+'</strong><span>'+escape(d)+'</span></li>').join('')+'</ol></section>'
   +'<section><h2>Tools I use</h2><div class="tags">'+sv.tools.map(t=>'<span>'+escape(t)+'</span>').join('')+'</div></section></div>'
   +'<section class="case-faq" id="faq"><h2>Questions about '+escape(sv.name.charAt(0).toLowerCase()+sv.name.slice(1)).replace('aI','AI')+'</h2><div class="faq-list">'+sv.faqs.map(([q,a])=>'<details><summary>'+escape(q)+'</summary><p>'+escape(a)+'</p></details>').join('')+'</div></section>'
-  +'<nav class="service-others" aria-label="Other services"><h2>Other services</h2><ul>'+others.map(o=>'<li><a href="/services/'+o.slug+'/">'+escape(o.name)+'</a></li>').join('')+'</ul></nav>'
+  +'<section class="service-others" aria-label="Other services"><h2>Other services</h2><ul>'+others.map(o=>'<li><a href="/services/'+o.slug+'/">'+escape(o.name)+'</a></li>').join('')+'</ul></section>'
   +'<nav class="case-next" aria-label="Service navigation"><a href="/#solutions">All services</a><a href="/services/'+next.slug+'/">Next: '+escape(next.name)+' →</a></nav>'
   +'<p class="case-cta">Not sure this is what you need? <a href="/#book">Book a free call</a> and I will tell you what would help.</p></main>'+footHtml+'<script src="/motion.js" defer></script></body></html>';
  fs.mkdirSync('dist/services/'+sv.slug,{recursive:true});
