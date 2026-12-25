@@ -5,9 +5,9 @@
   </defs>
   <rect width="1200" height="630" fill="#0f1311"/>
   <rect width="1200" height="630" fill="url(#g)"/>
-  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <g font-family="'Segoe UI', Selawik, Helvetica, Arial, sans-serif">
     <text x="80" y="118" fill="#c4f16b" font-size="30" font-weight="600" letter-spacing="4">RAG, STEP BY STEP</text>
-    <text x="80" y="200" fill="#f3f1e7" font-family="Georgia, 'Times New Roman', serif" font-size="76" letter-spacing="-1.5">Look it up, then answer</text>
+    <text x="80" y="200" fill="#f3f1e7" font-family="'Segoe UI', Selawik, Helvetica, Arial, sans-serif" font-weight="600" font-size="76" letter-spacing="-1.5">Look it up, then answer</text>
 
     <!-- step 1: question -->
     <rect x="80" y="280" width="300" height="250" rx="22" fill="#171c18" stroke="#2f382e" stroke-width="2"/>
