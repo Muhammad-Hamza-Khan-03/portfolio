@@ -37,7 +37,7 @@
     });
   }
 
-  // reading progress bar and gentle reveal while scrolling (post pages)
+  // reading progress bar, and pictures easing in as you reach them (text is never hidden)
   var body = document.querySelector('.post-body');
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (body) {
@@ -58,7 +58,7 @@
     draw();
   }
   if (!calm && 'IntersectionObserver' in window) {
-    var items = document.querySelectorAll('.post-body > h2, .post-body > figure, .post-body > blockquote, .post-body > .table-wrap, .post-foot, .post-row:not(:first-child)');
+    var items = document.querySelectorAll('.post-body > figure, .post-row:not(:first-child)');
     if (items.length) {
       document.documentElement.classList.add('blog-motion');
       var seen = new IntersectionObserver(function (entries) {

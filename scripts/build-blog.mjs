@@ -262,6 +262,7 @@ posts.forEach((p, k) => {
     + (hasToc ? '<details class="toc-inline"><summary>On this page</summary>' + tocList + '</details>' : '')
     + '<div class="post-body">' + p.html + '</div>'
     + '<footer class="post-foot"><img src="' + avatar + '" alt="" width="48" height="48" loading="lazy"><p><strong>Written by ' + esc(p.author || who) + '.</strong> ' + esc(aboutText) + ' More on the <a href="/">portfolio</a>, <a href="' + linkedIn + '" rel="noopener">LinkedIn</a> and <a href="' + github + '" rel="noopener">GitHub</a>.</p></footer>'
+    + '<aside class="blog-cta" aria-label="Free consultation"><p class="blog-cta-label">Free consultation</p><h2>Want help with this in your business?</h2><p>Book a free 30 minute call on Google Meet. I look at how you work today and tell you plainly whether AI or automation is worth it.</p><a class="blog-cta-button" href="https://cal.com/hamza-khan-nubzsy/consultation" target="_blank" rel="noopener" data-book>Book a free call <span aria-hidden="true">→</span></a></aside>'
     + '<p class="post-back"><a class="post-back-link" href="/blog/"><span aria-hidden="true">←</span> All posts</a></p>'
     + '</article>'
     + (side ? '<aside class="blog-side" aria-label="Sidebar">' + side + '</aside>' : '')
@@ -279,8 +280,8 @@ const listing = head({ title: 'Blog | ' + who, description: listDesc, url: blogU
     breadcrumb([['Portfolio', home], ['Blog', blogUrl]])
   ] }) })
   + '<body class="blog-page blog-list-page">' + header + '<main id="main" class="wrap blog-index">'
-  + '<header class="blog-head">' + eyebrow(posts.length + (posts.length === 1 ? ' post' : ' posts')) + '<h1>Blog<span class="accent">.</span></h1><p class="blog-lede">' + esc(lede) + '</p>' + '<p class="blog-now">Now learning: wallet flows and DeFi app basics on test networks. This is learning, not production work.</p>'
-  + '<p class="blog-follow"><a href="' + linkedIn + '" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a><a href="' + github + '" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a href="/blog/feed.xml">RSS feed</a></p></header>'
+  + '<header class="blog-head"><div class="blog-head-title">' + eyebrow(posts.length + (posts.length === 1 ? ' post' : ' posts')) + '<h1>Blog<span class="accent">.</span></h1></div><div class="blog-head-side"><p class="blog-lede">' + esc(lede) + '</p>' + '<p class="blog-now">Now learning: wallet flows and DeFi app basics on test networks. This is learning, not production work.</p>'
+  + '<p class="blog-follow"><a href="' + linkedIn + '" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a><a href="' + github + '" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a href="/blog/feed.xml">RSS feed</a></p></div></header>'
   + '<h2 class="post-list-label">' + (posts.length === 1 ? 'Latest post' : 'Latest posts') + '</h2><div class="post-list">' + posts.map(row).join('') + '</div>'
   + '</main>' + footer + '<script src="/blog/blog.js" defer></script></body></html>';
 fs.writeFileSync(path.join(outDir, 'index.html'), listing);
