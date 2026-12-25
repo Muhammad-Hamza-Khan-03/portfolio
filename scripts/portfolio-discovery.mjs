@@ -20,11 +20,12 @@ const schema = o=>'<script type="application/ld+json">'+JSON.stringify({'@contex
 const css = 'dist/styles.css';
 const originalCss=fs.readFileSync(css,'utf8');
 const font=originalCss.match(/@import url\('([^']+)'\);/);
-if (!font) throw Error('Expected font import');
-fs.writeFileSync(css,originalCss.replace(font[0],'')+
+fs.writeFileSync(css,(font?originalCss.replace(font[0],''):originalCss)+
 '\n.faq-list{display:grid;gap:.7rem;max-width:760px}.faq-list details,.brief{border:1px solid rgba(128,145,137,.35);padding:.75rem 1rem;border-radius:.7rem}.faq-list summary{cursor:pointer;font-weight:650}.faq-list p{margin:.5rem 0 0}.brief{width:100%}.brief summary{cursor:pointer}.brief form{display:grid;gap:.6rem;margin-top:.6rem}.brief input,.brief textarea{display:block;width:100%;box-sizing:border-box;padding:.5rem;font:inherit;color:inherit;background:transparent;border:1px solid #809189;border-radius:.3rem}.brief button{cursor:pointer}.case-byline{font-size:.9rem;margin-top:.5rem}.case-faq{margin:3rem 0}.case-faq h2{margin-bottom:1rem}\n');
 const analytics='<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>';
-const fonts='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="'+escape(font[1])+'">';
+// The site uses Segoe UI where it is installed and the free Selawik font
+// (self-hosted, see styles.css) everywhere else, so no font service is needed.
+const fonts=font?'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="'+escape(font[1])+'">':'';
 const common = s=>s.replace(/<link rel="stylesheet" href="\/?styles\.css">/,fonts+'<link rel="stylesheet" href="/styles.css">').replace('</head>',analytics+'</head>').replace(/(<footer[\s\S]*?<p>).*?(<\/p>)/,'$1'+escape(role)+' · Lahore, Pakistan$2');
 let idx=fs.readFileSync('dist/index.html','utf8');
 const decode = s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>');
