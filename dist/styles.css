@@ -434,3 +434,29 @@ main>#solutions{padding-bottom:52px}
 .test-note a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(196,241,107,.5)}
 .blog-now{margin:10px 0 0;color:var(--muted);font-size:14px}
 @media(max-width:650px){.solution-headline{font-size:clamp(30px,8vw,44px)}.hero-role{font-size:11px;margin-bottom:10px}.test-note p,.who-fit{font-size:16px}}
+
+/* Phone menu: button in the header, drawer from the right. */
+.menu-toggle{display:none}
+.menu-shade,.menu-panel{display:none}
+@media(max-width:760px){
+  header.nav nav>a:not(.nav-contact){display:none!important}
+  header.nav nav{gap:10px}
+  .nav-contact{white-space:nowrap}
+  .menu-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:0 10px;border:1px solid #5c6a4d;border-radius:8px;background:transparent;cursor:pointer;flex:0 0 auto}
+  .menu-toggle span{display:block;height:2px;border-radius:2px;background:var(--text)}
+  .menu-toggle:focus-visible,.menu-close:focus-visible,.menu-panel a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .menu-shade{display:block;position:fixed;inset:0;z-index:60;background:rgba(5,7,6,.6);opacity:0;transition:opacity .2s ease}
+  .menu-panel{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(86vw,340px);padding:20px 22px 28px;overflow-y:auto;background:#121614;border-left:1px solid var(--line);box-shadow:-20px 0 60px rgba(0,0,0,.5);transform:translateX(100%);transition:transform .22s ease}
+  .menu-shade[hidden],.menu-panel[hidden]{display:none}
+  .menu-open .menu-shade{opacity:1}
+  .menu-open .menu-panel{transform:none}
+  .menu-open,.menu-open body{overflow:hidden}
+  .menu-close{align-self:flex-end;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);font-size:24px;line-height:1;cursor:pointer}
+  .menu-links{display:flex;flex-direction:column;margin-top:8px}
+  .menu-links a,.menu-services a{display:block;padding:13px 2px;border-bottom:1px solid var(--line);color:var(--text);font-size:17px}
+  .menu-services a{padding:10px 2px;font-size:15px;color:#c3c9c0}
+  .menu-panel a[aria-current="page"]{color:var(--accent)}
+  .menu-label{margin:24px 0 2px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .menu-book{margin-top:24px;padding:14px 18px;border-radius:6px;background:var(--accent);color:#15200a!important;font-weight:600;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.menu-panel,.menu-shade{transition:none}}
