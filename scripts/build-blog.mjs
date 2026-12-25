@@ -279,7 +279,7 @@ const listing = head({ title: 'Blog | ' + who, description: listDesc, url: blogU
     breadcrumb([['Portfolio', home], ['Blog', blogUrl]])
   ] }) })
   + '<body class="blog-page">' + header + '<main id="main" class="wrap blog-index">'
-  + '<header class="blog-head">' + eyebrow(posts.length + (posts.length === 1 ? ' post' : ' posts')) + '<h1>Blog<span class="accent">.</span></h1><p class="blog-lede">' + esc(lede) + '</p>'
+  + '<header class="blog-head">' + eyebrow(posts.length + (posts.length === 1 ? ' post' : ' posts')) + '<h1>Blog<span class="accent">.</span></h1><p class="blog-lede">' + esc(lede) + '</p>' + '<p class="blog-now">Now learning: wallet flows and DeFi app basics on test networks. This is learning, not production work.</p>'
   + '<p class="blog-follow"><a href="' + linkedIn + '" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a><a href="' + github + '" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a href="/blog/feed.xml">RSS feed</a></p></header>'
   + '<div class="post-list">' + posts.map(row).join('') + '</div>'
   + '</main>' + footer + '</body></html>';

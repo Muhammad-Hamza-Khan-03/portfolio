@@ -128,3 +128,5 @@ What would you want an AI assistant to answer from your own files?
 <details><summary>Does RAG stop AI hallucinations?</summary><p>It lowers them but does not stop them, as the study of legal research tools above shows. Showing sources and testing the search step both help.</p></details>
 
 <details><summary>Is RAG expensive to run?</summary><p>It is usually cheaper than retraining a model, because you only update documents when your information changes. The main running costs are creating embeddings, storing them, and sending a longer prompt to the AI model.</p></details>
+
+Want RAG built on your own documents? See my [AI agents and RAG service](/services/ai-agents-and-rag/) or [book a free call](/#book).

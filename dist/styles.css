@@ -426,3 +426,11 @@ main>#solutions{padding-bottom:52px}
   .service-intro{grid-template-columns:1fr;gap:28px}
   .service-art{justify-self:start;max-width:300px;order:-1}
 }
+
+/* Client facing copy (Dec 25): longer hero headline, role line above it, single notes. */
+.hero-role{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.solution-headline{font-size:clamp(34px,4.6vw,62px);line-height:1.08;max-width:min(100%,860px)}
+.test-note p,.who-fit{margin:0;max-width:720px;color:#c3c9c0;font-size:17px;line-height:1.75}
+.test-note a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(196,241,107,.5)}
+.blog-now{margin:10px 0 0;color:var(--muted);font-size:14px}
+@media(max-width:650px){.solution-headline{font-size:clamp(30px,8vw,44px)}.hero-role{font-size:11px;margin-bottom:10px}.test-note p,.who-fit{font-size:16px}}

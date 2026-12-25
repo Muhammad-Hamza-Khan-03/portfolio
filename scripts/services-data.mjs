@@ -2,9 +2,9 @@
 // `card` is the id of the matching card in the home page services section.
 // Keep the words plain, factual and free of dashes. Only claim work that is on the site.
 export const steps = [
- ['Free call', 'You tell me what is slow or manual in your work, and I tell you honestly whether this would help.'],
- ['First version', 'We agree on the scope and the price, then I build one working path first.'],
- ['Test and handoff', 'I test it and hand over the code, a short guide on how it runs, and notes on where a person should approve.']
+ ['Free call', 'You tell me what is slow or manual in your work. On the call I look at how you work today and tell you plainly whether AI or automation is worth it.'],
+ ['First version', 'We start with the one step that costs you the most time today. We agree on the scope and the price, then I build one working version.'],
+ ['Test and handoff', 'I test it with your real data and hand over the code, a short guide on how it runs, and notes on where a person should still approve it.']
 ];
 
 export const services = [
@@ -15,7 +15,7 @@ export const services = [
   title: 'Full-Stack Web App and SaaS Development | Hamza Khan',
   description: 'I build full-stack web apps and SaaS dashboards with React, Next.js, Python, FastAPI and Node.js, including sign in, subscriptions and billing. Remote, from Lahore.',
   serviceType: 'Full-stack web development',
-  summary: 'I build web apps and SaaS dashboards from the database to the screen, with sign in, subscriptions and billing that stay correct.',
+  summary: 'Need a web app or dashboard where accounts, subscriptions and billing always agree? I build the whole app, from the database to the screen.',
   builds: [
    'SaaS dashboards with user accounts and roles',
    'Subscriptions and usage based billing that match what users see',
@@ -23,7 +23,7 @@ export const services = [
    'Online stores, like the Elegance Shawls shop'
   ],
   work: [
-   ['Real Estate Platform', '/projects/real-estate-platform/', 'Made AI chat usage match billing records on a property platform.'],
+   ['Real Estate Platform', '/projects/real-estate-platform/', 'Chat and billing now show the same AI usage left for each subscriber.'],
    ['Elegance Shawls', '/projects/elegance-shawls/', 'An online shawl store where orders go to WhatsApp.']
   ],
   tools: ['React', 'Next.js', 'TypeScript', 'Python', 'FastAPI', 'Node.js', 'PostgreSQL', 'Docker'],
@@ -40,7 +40,7 @@ export const services = [
   title: 'Backend Development and API Integration | Hamza Khan',
   description: 'I build Python and Node.js backends and REST APIs, and connect your app to payment, CRM and booking tools with webhooks. FastAPI, PostgreSQL. Remote, from Lahore.',
   serviceType: 'Backend development and API integration',
-  summary: 'I build Python and Node.js backends and connect your app to the payment, CRM and booking tools you already use.',
+  summary: 'Does your app not talk to your payment, CRM or booking tools? I build Python and Node.js backends that connect them, so data moves on its own.',
   builds: [
    'REST APIs with FastAPI or Node.js',
    'Connections to payment, CRM, form and booking tools',
@@ -48,8 +48,8 @@ export const services = [
    'Fixes for search and data flows that stopped working'
   ],
   work: [
-   ['Craftsman Services Platform', '/projects/craftsman-services-platform/', 'Kept guest job requests when visitors sign up.'],
-   ['B2B Travel Marketplace', '/projects/b2b-travel-marketplace/', 'Fixed search so free vehicles, guides and stays show up again.']
+   ['Craftsman Services Platform', '/projects/craftsman-services-platform/', 'Guest job requests now carry over when visitors sign up.'],
+   ['B2B Travel Marketplace', '/projects/b2b-travel-marketplace/', 'Free vehicles, guides and stays show up in search again.']
   ],
   tools: ['Python', 'FastAPI', 'Node.js', 'SQLAlchemy', 'PostgreSQL', 'Redis', 'Docker'],
   faqs: [
@@ -65,7 +65,7 @@ export const services = [
   title: 'AI Agent and RAG Development | Hamza Khan',
   description: 'I build AI agents and RAG apps that answer from your own documents and do simple tasks in your tools, and pass anything unclear to a person. OpenAI, Claude and Gemini.',
   serviceType: 'AI agent and RAG development',
-  summary: 'I add AI that answers from your own documents or does simple tasks in your tools, and passes anything unclear to a person.',
+  summary: 'Does your team keep digging through documents to answer the same questions? I build AI that answers from your own documents or does simple tasks in your tools, and passes anything unclear to a person.',
   builds: [
    'Search and answers over your own documents (RAG)',
    'Agents that use your tools, like looking up an order or creating a ticket',
@@ -80,7 +80,7 @@ export const services = [
   tools: ['OpenAI API', 'Claude API', 'Gemini API', 'RAG', 'Tool calling', 'LangGraph', 'Python'],
   faqs: [
    ['What is RAG?', 'RAG stands for retrieval augmented generation. The AI first finds the right parts of your documents, then answers from them, so its answers stay close to your own information.'],
-   ['How do you test an AI agent?', 'I check that the agent called the right tool with the right details, not only that its answer looks right.'],
+   ['How do you test an AI agent?', 'Before your AI agent goes live, I check that it used the right tool and the right data, not only that the answer sounds right.'],
    ['What happens when the AI is not sure?', 'It passes the question to a person on your team instead of guessing.']
   ]
  },
@@ -91,7 +91,7 @@ export const services = [
   title: 'Workflow Automation with n8n and AI | Hamza Khan',
   description: 'I automate repeated work like enquiries, lead routing and keeping records in sync, using n8n, webhooks and the OpenAI API. Remote automation engineer in Lahore.',
   serviceType: 'Workflow automation',
-  summary: 'I automate repeated work like enquiries, lead routing and keeping records in sync, using n8n and webhooks.',
+  summary: 'Copying enquiries between email, sheets and your CRM by hand? I set up automations that route new leads and keep records in sync, so nothing gets missed.',
   builds: [
    'Enquiries from a form or chat sent to the right person or sheet',
    'Lead routing between your forms and your CRM',
@@ -115,7 +115,7 @@ export const services = [
   title: 'AI Chatbot Development for Websites | Hamza Khan',
   description: 'I build website chatbots that answer from your own information and hand hard questions to your team. OpenAI API, RAG, n8n. English, Roman Urdu and Urdu. Remote, from Lahore.',
   serviceType: 'AI chatbot development',
-  summary: 'I build website chatbots that answer from your own information and hand hard questions to your team.',
+  summary: 'Answering the same customer questions all day? I build website chatbots that answer from your own information and hand hard questions to your team.',
   builds: [
    'A chatbot that answers from your own pages, prices and FAQs',
    'Product or package suggestions from your catalogue',
@@ -140,7 +140,7 @@ export const services = [
   title: 'Machine Learning and Data Science Services | Hamza Khan',
   description: 'I turn business data into predictions, like which customers may leave or how long a delivery will take. Python, scikit-learn, Airflow, MLflow, FastAPI. Remote, from Lahore.',
   serviceType: 'Machine learning and data science',
-  summary: 'I turn your data into predictions, like which customers may leave or how long a delivery will take.',
+  summary: 'Want to know which customers may leave or when a delivery will be late? I turn your data into predictions your team can act on.',
   builds: [
    'Churn prediction that shows which customers may leave and why',
    'Delivery time and delay risk prediction',
