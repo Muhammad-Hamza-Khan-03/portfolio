@@ -473,34 +473,28 @@ main>#solutions{padding-bottom:52px}
 
 @media (max-width:760px){.menu-row[aria-current="page"]{color:var(--text);box-shadow:inset 3px 0 0 var(--accent);padding-left:16px}} /* the page you are on reads differently in the phone menu */
 
-/* Booking popup in two steps (Dec 25): details first, then a time. */
-.book-dialog.book-wizard{width:min(560px,calc(100% - 32px));transition:width .25s ease}
-.book-dialog.book-wizard.on-step-2{width:min(820px,calc(100% - 32px))}
-.book-wizard .book-panel h2{padding-right:44px}
+/* Booking popup, times first (Dec 25): the free times show straight away and
+   Cal.com asks for a name and email only after a time is picked. */
+.book-times .book-panel h2{padding-right:44px}
 .book-sub{margin:6px 0 0;font-size:15px;color:var(--muted)}
-.book-steps{display:flex;gap:10px;margin:20px 0 0;padding:0;list-style:none;font-size:13px;font-weight:600;color:var(--muted)}
-.book-steps li{display:flex;align-items:center;gap:8px;flex:1;padding-top:10px;border-top:2px solid var(--line);transition:color .2s ease,border-color .2s ease}
-.book-steps li span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:12px}
-.book-steps li.is-current{color:var(--text);border-top-color:var(--accent)}
-.book-steps li.is-current span{background:var(--accent);border-color:var(--accent);color:#15200a}
-.book-steps li.is-done{color:var(--text);border-top-color:#6f8a4a}
-.book-steps li.is-done span{border-color:#6f8a4a;color:var(--accent)}
-.book-wizard .book-form{margin-top:22px;gap:16px}
-.book-wizard .book-form textarea{min-height:64px}
-.book-error{margin:0;font-size:14px;color:#ffb4a2;min-height:0}
-.book-error:empty{display:none}
-.book-next{justify-content:center;gap:12px;min-height:48px;font-size:15px;border:0;cursor:pointer}
-.book-step.is-waiting{height:0;overflow:hidden;visibility:hidden;margin:0}
-.book-back{margin:18px 0 0;padding:8px 0;background:none;border:0;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
-.book-back:hover{color:var(--text)}
-.book-wizard .cal-inline{margin-top:6px}
-.cal-frame.is-pending{position:absolute;inset:0;visibility:hidden;pointer-events:none}
-.book-wizard .cal-status{bottom:40px}
+.book-times .cal-inline{margin-top:14px}
+
+/* Small corner prompt that shows after the visitor scrolls. */
+.book-nudge{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:16px;max-width:calc(100% - 40px);padding:14px 14px 14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}
+.book-nudge.is-shown{opacity:1;transform:none}
+.book-nudge[hidden]{display:none}
+.book-nudge p{display:grid;gap:2px;margin:0;font-size:13px;line-height:1.35;color:var(--muted)}
+.book-nudge strong{font-size:15px;font-weight:600;color:var(--text)}
+.book-nudge .button{min-height:42px;padding:10px 16px;font-size:14px;white-space:nowrap}
+.book-nudge-close{display:grid;place-items:center;width:32px;height:32px;margin-left:-6px;padding:0;background:none;border:0;border-radius:50%;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}
+.book-nudge-close:hover{color:var(--text);background:#ffffff0d}
+.book-open .book-nudge{display:none}
 @media(max-width:760px){
-  .book-dialog.book-wizard,.book-dialog.book-wizard.on-step-2{width:100%}
-  .book-steps{margin-top:16px}
+  .book-nudge{left:12px;right:12px;bottom:12px;max-width:none;gap:12px;padding:12px 10px 12px 14px}
+  .book-nudge p span{display:none}
+  .book-nudge .button{margin-left:auto}
 }
-@media(prefers-reduced-motion:reduce){.book-dialog.book-wizard{transition:none}}
+@media(prefers-reduced-motion:reduce){.book-nudge{transition:none;transform:none}}
 
 /* Microsoft style type (Dec 25): Segoe UI where installed, the free look-alike
    Selawik elsewhere. Semibold headings with normal letter spacing, the way
@@ -509,4 +503,3 @@ h1,h2,h3,h4,.hero-name,.hero-note strong{font-weight:600;letter-spacing:-.01em!i
 .brand{letter-spacing:.04em}
 code,pre,kbd{font-family:var(--font-code)}
 
-.book-wizard .book-step[hidden]{display:none}
