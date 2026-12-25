@@ -48,7 +48,7 @@
 .heading-anchor{margin-left:.35em;color:#56604e;font-weight:400;text-decoration:none;opacity:0;transition:opacity .15s}
 .post-body h2:hover .heading-anchor,.post-body h3:hover .heading-anchor,.heading-anchor:focus-visible{opacity:1}
 .heading-anchor:hover{color:var(--accent)}
-.post-body a:not(.heading-anchor){color:var(--accent);text-decoration:underline;text-decoration-color:rgba(184,217,138,.4);text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .15s}
+.post-body a:not(.heading-anchor){color:var(--accent);text-decoration:underline;text-decoration-color:rgba(196,241,107,.4);text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .15s}
 .post-body a:not(.heading-anchor):hover{text-decoration-color:var(--accent);text-decoration-thickness:2px}
 .post-body strong{color:var(--text);font-weight:600}
 .post-body ul,.post-body ol{padding-left:1.4em;margin:0 0 1.4em}
@@ -62,9 +62,9 @@
 .post-body figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
 .post-body figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 .post-body hr{border:0;height:1px;background:var(--line);margin:3em 0}
-.post-body blockquote{margin:2em 0;padding:18px 24px;border-left:3px solid var(--accent);border-radius:0 6px 6px 0;background:rgba(184,217,138,.06);color:var(--text)}
+.post-body blockquote{margin:2em 0;padding:18px 24px;border-left:3px solid var(--accent);border-radius:0 6px 6px 0;background:rgba(196,241,107,.06);color:var(--text)}
 .post-body blockquote p:last-child{margin-bottom:0}
-.post-body :not(pre)>code{font-family:var(--font-mono);font-size:.85em;color:var(--accent);background:rgba(184,217,138,.08);border-radius:4px;padding:.12em .38em}
+.post-body :not(pre)>code{font-family:var(--font-mono);font-size:.85em;color:var(--accent);background:rgba(196,241,107,.08);border-radius:4px;padding:.12em .38em}
 .code-block{margin:1.8em 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0c0e0d}
 .code-head{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 16px;border-bottom:1px solid var(--line);background:var(--surface);font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .code-copy{font:inherit;font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted);background:transparent;border:0;padding:3px 6px;cursor:pointer}
@@ -75,7 +75,7 @@
 .post-body table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
 .post-body th,.post-body td{border-bottom:1px solid var(--line);padding:11px 14px 11px 0;text-align:left;vertical-align:top}
 .post-body th{color:var(--accent);font-family:var(--font-mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-bottom-color:var(--accent)}
-.post-body tbody tr:hover td{background:rgba(184,217,138,.04)}
+.post-body tbody tr:hover td{background:rgba(196,241,107,.04)}
 .post-body td{color:#bdc4ba}
 .post-body details{border-bottom:1px solid var(--line);margin:0}
 .post-body details:first-of-type{border-top:1px solid var(--line)}
@@ -92,7 +92,7 @@
 .post-foot p{margin:0;font-size:15px;line-height:1.65;color:var(--muted)}
 .post-foot strong{color:var(--text);font-weight:600}
 .post-foot img{border:1px solid #4d5944}
-.post-foot a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(184,217,138,.4);text-underline-offset:3px}
+.post-foot a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(196,241,107,.4);text-underline-offset:3px}
 .post-foot a:hover{color:var(--accent)}
 .post-back{margin:36px 0 0;font-size:15px}
 .post-back-link{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid #4a5446;border-radius:5px;color:var(--text);font-weight:600;font-size:14px;text-decoration:none;transition:border-color .15s,color .15s}
@@ -125,7 +125,7 @@
 .blog-follow a:hover{color:var(--accent)}
 .post-row{position:relative;display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 48px;padding:36px 0;border-bottom:1px solid var(--line);isolation:isolate}
 .post-row::before{content:"";position:absolute;inset:0 -20px;z-index:-1;border-radius:6px;transition:background-color .2s}
-.post-row:hover::before{background:rgba(184,217,138,.045)}
+.post-row:hover::before{background:rgba(196,241,107,.045)}
 .post-row-topic{margin:0 0 10px;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .post-row-arrow{display:inline-block;margin-left:.3em;color:var(--accent);opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
 .post-row:hover .post-row-arrow,.post-row-link:focus-visible .post-row-arrow{opacity:1;transform:none}
@@ -177,13 +177,13 @@
 
 /* Blog design system (Dec 25, design pass).
    Color roles, one job each:
-     ivory  #e6e4da  headings and the strongest text
-     read   #c6ccc1  body text, quiet  #9aa397  dates, captions, labels
+     ivory  #f3f1e7  headings and the strongest text
+     read   #cdd3c8  body text, quiet  #959e92  dates, captions, labels
      lime   accent   the site's brand and anything you can click or where you are now
-     coral  #eea887  editorial highlights only: topic tags, the first letter, key takeaways
+     coral  #ff9e6d  editorial highlights only: topic tags, the first letter, key takeaways
    Mint and all gradients are gone. Type uses one scale, spacing an 8px grid,
    corners 10px with hairline borders like the home page cards. */
-.blog-page{--ivory:#e6e4da;--read:#c6ccc1;--quiet:#9aa397;--coral:#eea887;--coral-soft:rgba(238,168,135,.12);--panel:#1d221f;--r:10px;background:radial-gradient(1000px 460px at 10% -8%,rgba(184,217,138,.07),transparent 65%),var(--bg);background-repeat:no-repeat}
+.blog-page{--ivory:#f3f1e7;--read:#cdd3c8;--quiet:#959e92;--coral:#ff9e6d;--coral-soft:rgba(255,158,109,.12);--panel:#161a17;--r:10px;background:radial-gradient(1000px 460px at 10% -8%,rgba(196,241,107,.07),transparent 65%),var(--bg);background-repeat:no-repeat}
 .blog-page h1,.blog-page h2,.blog-page h3{color:var(--ivory)}
 .blog-eyebrow{font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:.13em}
 
@@ -207,7 +207,7 @@
 .post-row.has-media{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 48px;align-items:center}
 .post-row:first-child.has-media{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 56px;padding-top:0}
 .post-row-date{display:none}
-.post-row-media{order:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:#131715;box-shadow:0 18px 44px rgba(0,0,0,.32);transition:border-color .3s}
+.post-row-media{order:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:#0c0f0d;box-shadow:0 18px 44px rgba(0,0,0,.32);transition:border-color .3s}
 .post-row-media img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;border:0;border-radius:0;transition:transform .7s var(--ease-out,ease)}
 .post-row:hover .post-row-media{border-color:#4d5f3a}
 .post-row:hover .post-row-media img{transform:scale(1.03)}
@@ -237,7 +237,7 @@
 .post-line{margin-top:24px;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--quiet)}
 .post-author{color:var(--ivory);border-bottom-color:#4a5446}
 .post-cover{margin:0 0 56px;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 44px rgba(0,0,0,.32)}
-.post-cover img{border:0;border-radius:0;background:#131715}
+.post-cover img{border:0;border-radius:0;background:#0c0f0d}
 .post-body{font-size:19px;line-height:1.75;color:var(--read)}
 .post-body>p:first-of-type::first-letter{float:left;margin:.08em .1em 0 0;font-family:var(--font-display);font-size:3.4em;line-height:.8;font-weight:500;color:var(--coral)}
 .post-body h2{font-size:32px;line-height:1.2;letter-spacing:-.025em;margin:2.4em 0 .7em;padding-top:32px;border-top:1px solid var(--line)}

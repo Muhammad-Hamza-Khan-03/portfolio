@@ -78,7 +78,7 @@
       theme: 'dark',
       hideEventTypeDetails: true,
       layout: 'month_view',
-      cssVarsPerTheme: { dark: { 'cal-brand': '#b8d98a', 'cal-brand-emphasis': '#d4f78f', 'cal-brand-text': '#15200a' } }
+      cssVarsPerTheme: { dark: { 'cal-brand': '#c4f16b', 'cal-brand-emphasis': '#d4f78f', 'cal-brand-text': '#15200a' } }
     });
 
     var done = false;
