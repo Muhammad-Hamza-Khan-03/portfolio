@@ -503,3 +503,14 @@ h1,h2,h3,h4,.hero-name,.hero-note strong{font-weight:600;letter-spacing:-.01em!i
 .brand{letter-spacing:.04em}
 code,pre,kbd{font-family:var(--font-code)}
 
+
+/* Each service card opens its service page when clicked anywhere (Dec 25).
+   The "More on" link stretches over the whole card; the project link inside
+   sits above it and keeps going to its own case study. */
+.offer-list article{cursor:pointer}
+.offer-list .service-more::before{content:"";position:absolute;inset:0 -18px;z-index:1;border-radius:10px}
+.offer-list .project-link{position:relative;z-index:2}
+.offer-list article:hover .service-more{color:var(--accent)}
+.offer-list article:focus-within::after{opacity:1}
+.offer-list .service-more:focus-visible{outline:none}
+.offer-list .service-more:focus-visible::before{outline:2px solid var(--accent);outline-offset:2px}
