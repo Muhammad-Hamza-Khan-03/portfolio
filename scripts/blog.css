@@ -319,3 +319,21 @@
 }
 .post-body details+p,.post-body details+h2{margin-top:1.6em}
 @media (max-width:1100px){.blog-side:not(:has(.side-posts)){display:none}} /* an empty sidebar left a second line and a gap */
+
+/* blog page polish from the phone review (Dec 25) */
+.post-row:last-child{border-bottom:0;padding-bottom:0}
+.blog-cta-index{margin:64px 0 0}
+.blog-cta-index p:not(.blog-cta-label){max-width:560px}
+@media (min-width:901px){
+  .blog-cta-index{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 48px;align-items:end;padding:48px}
+  .blog-cta-index .blog-cta-label,.blog-cta-index h2,.blog-cta-index p{grid-column:1}
+  .blog-cta-index .blog-cta-button{grid-column:2;grid-row:1 / span 3;margin:0}
+}
+@media (max-width:650px){
+  .blog-head{gap:20px}
+  .blog-lede{font-size:18px}
+  .post-list-label{margin:40px 0 20px}
+  .post-row:first-child .post-row-media{border-radius:12px}
+  .post-row-more{min-height:44px;margin-top:12px}
+  .blog-cta-index{margin-top:48px}
+}

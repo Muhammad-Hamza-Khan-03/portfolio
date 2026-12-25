@@ -4,7 +4,7 @@
 //
 // Each post is a Markdown file with frontmatter (the same keys the claude-blog
 // toolkit writes): title, description, date, lastUpdated, author, tags, slug,
-// coverImage, coverImageAlt (or og_image_alt), draft.
+// coverImage, coverImageAlt (or og_image_alt), draft. Optional cardImage: a simpler picture for the blog list.
 // A post with draft: true is built only on preview deployments, never on production.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -236,7 +236,7 @@ const row = p => '<article class="post-row' + (p.coverImage ? ' has-media' : '')
   + '<h2><a class="post-row-link" href="/blog/' + p.slug + '/">' + esc(p.title) + '<span class="post-row-arrow" aria-hidden="true">→</span></a></h2>'
   + '<p class="post-row-desc">' + esc(p.description) + '</p>'
   + '<p class="post-row-meta"><span class="post-row-date-small">' + dateLine(p) + '</span><span>' + p.minutes + ' min read</span>' + draftBadge(p) + '</p><span class="post-row-more" aria-hidden="true">Read the post <span>→</span></span></div>'
-  + (p.coverImage ? '<div class="post-row-media"><img src="' + esc(p.coverImage) + '" alt="" loading="lazy" decoding="async"></div>' : '')
+  + (p.coverImage ? '<div class="post-row-media"><img src="' + esc(p.cardImage || p.coverImage) + '" alt="" loading="lazy" decoding="async" width="1200" height="630"></div>' : '')
   + '</article>';
 
 posts.forEach((p, k) => {
@@ -280,9 +280,10 @@ const listing = head({ title: 'Blog | ' + who, description: listDesc, url: blogU
     breadcrumb([['Portfolio', home], ['Blog', blogUrl]])
   ] }) })
   + '<body class="blog-page blog-list-page">' + header + '<main id="main" class="wrap blog-index">'
-  + '<header class="blog-head"><div class="blog-head-title">' + eyebrow(posts.length + (posts.length === 1 ? ' post' : ' posts')) + '<h1>Blog<span class="accent">.</span></h1></div><div class="blog-head-side"><p class="blog-lede">' + esc(lede) + '</p>' + '<p class="blog-now">Now learning: wallet flows and DeFi app basics on test networks. This is learning, not production work.</p>'
+  + '<header class="blog-head"><div class="blog-head-title">' + eyebrow('Guides and notes') + '<h1>Blog<span class="accent">.</span></h1></div><div class="blog-head-side"><p class="blog-lede">' + esc(lede) + '</p>' + '<p class="blog-now">Now learning: wallet flows and DeFi app basics on test networks. This is learning, not production work.</p>'
   + '<p class="blog-follow"><a href="' + linkedIn + '" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a><a href="' + github + '" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a href="/blog/feed.xml">RSS feed</a></p></div></header>'
   + '<h2 class="post-list-label">' + (posts.length === 1 ? 'Latest post' : 'Latest posts') + '</h2><div class="post-list">' + posts.map(row).join('') + '</div>'
+  + '<aside class="blog-cta blog-cta-index" aria-label="Free consultation"><p class="blog-cta-label">Free consultation</p><h2>Want AI or automation in your business?</h2><p>Book a free 30 minute call on Google Meet. I look at how you work today and tell you plainly whether AI or automation is worth it.</p><a class="blog-cta-button" href="https://cal.com/hamza-khan-nubzsy/consultation" target="_blank" rel="noopener" data-book>Book a free call <span aria-hidden="true">→</span></a></aside>'
   + '</main>' + footer + '<script src="/blog/blog.js" defer></script></body></html>';
 fs.writeFileSync(path.join(outDir, 'index.html'), listing);
 

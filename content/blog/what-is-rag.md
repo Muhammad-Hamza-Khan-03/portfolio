@@ -6,6 +6,7 @@ lastUpdated: "2026-12-25"
 author: "Muhammad Hamza Khan"
 tags: ["rag", "ai basics", "large language models"]
 coverImage: "/assets/blog/what-is-rag/hero.webp"
+cardImage: "/assets/blog/what-is-rag/card.svg"
 coverImageAlt: "Diagram of how RAG works: a question goes to a search over your documents, the best passages are added to the prompt, and the AI model writes an answer with sources"
 draft: false
 ---
