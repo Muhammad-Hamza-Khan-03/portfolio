@@ -508,3 +508,5 @@ main>#solutions{padding-bottom:52px}
 h1,h2,h3,h4,.hero-name,.hero-note strong{font-weight:600;letter-spacing:-.01em!important}
 .brand{letter-spacing:.04em}
 code,pre,kbd{font-family:var(--font-code)}
+
+.book-wizard .book-step[hidden]{display:none}
