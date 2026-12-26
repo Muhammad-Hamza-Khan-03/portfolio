@@ -644,3 +644,4 @@ main>section.section .section-heading h2::before{content:none}
 }
 .contact h2,.contact h3{color:#f6efe6}
 #experience .job-date::before,#experience .job-date::after,#experience .current::before{content:none;display:none}
+@media(min-width:901px){.stage{right:calc(-1 * max(0px,(100vw - 1200px)/2));top:96px;width:min(58vw,860px)}}
