@@ -345,3 +345,7 @@
 .blog-lede{font-weight:400}
 .post-body>p:first-of-type::first-letter{font-weight:600}
 .post-body :not(pre)>code,.code-block code{font-family:var(--font-code)}
+
+/* Paper and Cobalt: labels in quiet slate, the title dot as the small tangerine spot. */
+.blog-eyebrow,.side-label{color:var(--muted)}
+.blog-head h1 .accent{color:var(--spot)}

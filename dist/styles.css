@@ -555,3 +555,5 @@ a:hover{color:var(--link)}
 .contact-button:hover{background:#1f45e0;color:#fff}
 .contact-links a,.contact-secondary{color:#c3cfff}
 .contact-links a:hover,.contact-secondary:hover{color:#fff}
+/* Booking popup: white so it matches the calendar inside it. */
+.book-dialog{background:#fff}
