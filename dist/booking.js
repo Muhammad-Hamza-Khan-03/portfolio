@@ -57,12 +57,12 @@
     slot.appendChild(box);
     window.Cal('init', 'consultation', { origin: 'https://cal.com' });
     var cal = window.Cal.ns.consultation;
-    cal('inline', { elementOrSelector: '#cal-frame', calLink: CAL_LINK, config: { layout: 'month_view', theme: 'dark' } });
+    cal('inline', { elementOrSelector: '#cal-frame', calLink: CAL_LINK, config: { layout: 'month_view', theme: 'light' } });
     cal('ui', {
-      theme: 'dark',
+      theme: 'light',
       hideEventTypeDetails: true,
       layout: 'month_view',
-      cssVarsPerTheme: { dark: { 'cal-brand': '#c4f16b', 'cal-brand-emphasis': '#d4f78f', 'cal-brand-text': '#15200a' } }
+      cssVarsPerTheme: { light: { 'cal-brand': '#9c3f24', 'cal-brand-emphasis': '#82331c', 'cal-brand-text': '#fbf7f1' } }
     });
     var ready = function () { slot.classList.add('shown', 'ready'); slot.classList.remove('slow', 'failed'); };
     cal('on', { action: 'linkReady', callback: ready });

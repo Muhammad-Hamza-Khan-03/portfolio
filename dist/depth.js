@@ -19,7 +19,7 @@
   /* ---------- 1. Hero node network ---------- */
   function heroScene() {
     var hero = document.querySelector('.hero');
-    if (!hero) return;
+    if (!hero || hero.querySelector('.stage')) return;
     // Phones and tablets get a lighter version: fewer points, about 30 frames a second.
     var small = !mq('(min-width: 901px)');
     var canvas = document.createElement('canvas');
@@ -100,7 +100,7 @@
         var nz = 1 - ((S[2] + T[2]) / 2 + 1) / 2;
         var g = ctx.createRadialGradient(px, py, 0, px, py, 9);
         g.addColorStop(0, 'rgba(228,255,176,' + (0.35 + nz * 0.6).toFixed(3) + ')');
-        g.addColorStop(1, 'rgba(127,214,184,0)');
+        g.addColorStop(1, 'rgba(184,105,47,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 9, 0, 6.283); ctx.fill();
       }
     }
