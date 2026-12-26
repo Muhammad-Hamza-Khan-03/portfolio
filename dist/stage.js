@@ -11,11 +11,13 @@
   say('checking');
   var mq = function (q) { return window.matchMedia(q).matches; };
   if (mq('(prefers-reduced-motion: reduce)')) return say('off, reduced motion');
+  var force = /stage-force/.test(location.search);
   var conn = navigator.connection || {};
-  if (conn.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
-      (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) return say('off, low power device');
+  if (!force && (conn.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2))) return say('off, low power device');
   try { var t = document.createElement('canvas'); if (!(t.getContext('webgl2') || t.getContext('webgl'))) return say('off, no WebGL'); } catch (e) { return say('off, WebGL error'); }
   var lite = !mq('(min-width: 901px)') || mq('(pointer: coarse)');
+  if (/stage-full/.test(location.search)) lite = false;
   var canvas = stage.querySelector('canvas');
   var hero = stage.closest('section') || document.body;
   function progress() {
