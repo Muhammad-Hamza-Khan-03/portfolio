@@ -558,7 +558,7 @@ a:hover{color:var(--link)}
 /* Booking popup: white so it matches the calendar inside it. */
 .book-dialog{background:#fff}
 
-/* Preview only: Midnight and Amber */
+/* Preview only: Midnight and Amber palette */
 :root{--link:#f5b841;--spot:#ff8f70;--spot-text:#ff9f85;--ink:#f4ede1}
 html{color-scheme:dark}
 .skip,::selection{color:#1a1405}
