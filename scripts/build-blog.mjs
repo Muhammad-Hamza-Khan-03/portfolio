@@ -171,7 +171,7 @@ const linkedIn = 'https://www.linkedin.com/in/muhammadhamzakhan/';
 const github = 'https://github.com/Muhammad-Hamza-Khan-03';
 
 function head({ title, description, url, image, imageAlt, type, robots, extra = '' }) {
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3ec">'
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e1a2b">'
     + '<title>' + esc(title) + '</title><meta name="description" content="' + esc(description) + '"><link rel="icon" type="image/svg+xml" href="/favicon.svg">'
     + fonts + '<link rel="stylesheet" href="/styles.css"><link rel="canonical" href="' + url + '"><meta name="robots" content="' + robots + '">'
     + '<link rel="alternate" type="application/rss+xml" title="' + esc(who) + ' blog" href="' + home + 'blog/feed.xml">'

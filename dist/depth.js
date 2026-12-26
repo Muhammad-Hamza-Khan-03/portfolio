@@ -85,13 +85,13 @@
       for (var e = 0; e < edges.length; e++) {
         var A = proj[edges[e][0]], B = proj[edges[e][1]];
         var depth = 1 - ((A[2] + B[2]) / 2 + 1) / 2; // 1 near, 0 far
-        ctx.strokeStyle = 'rgba(47,91,255,' + (0.05 + depth * 0.22).toFixed(3) + ')';
+        ctx.strokeStyle = 'rgba(245,184,65,' + (0.05 + depth * 0.22).toFixed(3) + ')';
         ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
       }
       var order = proj.map(function (p, n) { return n; }).sort(function (a, b) { return proj[b][2] - proj[a][2]; });
       for (var o = 0; o < order.length; o++) {
         var P = proj[order[o]], near = 1 - (P[2] + 1) / 2;
-        ctx.fillStyle = 'rgba(47,91,255,' + (0.18 + near * 0.7).toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(245,184,65,' + (0.18 + near * 0.7).toFixed(3) + ')';
         ctx.beginPath(); ctx.arc(P[0], P[1], 1.1 + near * 2.2 * P[3], 0, 6.283); ctx.fill();
       }
       for (var q = 0; q < pulses.length; q++) {
@@ -100,7 +100,7 @@
         var nz = 1 - ((S[2] + T[2]) / 2 + 1) / 2;
         var g = ctx.createRadialGradient(px, py, 0, px, py, 9);
         g.addColorStop(0, 'rgba(110,139,255,' + (0.35 + nz * 0.6).toFixed(3) + ')');
-        g.addColorStop(1, 'rgba(255,138,61,0)');
+        g.addColorStop(1, 'rgba(255,143,112,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 9, 0, 6.283); ctx.fill();
       }
     }
