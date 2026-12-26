@@ -533,7 +533,8 @@ button:focus-visible,summary:focus-visible,[role="button"]:focus-visible,video:f
 
 /* Paper and Cobalt (Dec 26): light theme. Warm paper, ink navy text,
    cobalt only on buttons and links, tangerine as a small spot. Links use a
-   slightly deeper cobalt (#2550e6) so they stay readable on the sand cards. */
+   slightly deeper cobalt (#2550e6) so they stay readable on the sand cards
+   (5.06 to 1 on #ece7dc). Tangerine text uses #a9480f (4.7 to 1 or better). */
 :root{--link:#2550e6;--spot:#ff8a3d;--spot-text:#a9480f;--ink:#1b1f2a;--glow-lime:rgba(47,91,255,.07);--glow-teal:rgba(255,138,61,.08)}
 html{color-scheme:light}
 .skip,::selection{color:#fff}
