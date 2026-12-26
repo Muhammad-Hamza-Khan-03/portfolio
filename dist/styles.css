@@ -573,3 +573,7 @@ a:focus-visible,.project-archive summary:focus-visible,.book-dialog button:focus
 .book-form input:focus,.book-form textarea:focus{outline-color:#1d4ed8}
 .contact :focus-visible{outline-color:#ffc83d}
 .primary:hover,.contact-button:hover{background:#f5b800}
+/* Phone menu: navy rows with blue arrows, so every row matches. */
+.menu-row{color:var(--ink)}
+.menu-row svg{color:#1d4ed8}
+.menu-row[aria-current="page"]{color:var(--ink);box-shadow:inset 3px 0 0 #ffc83d}
