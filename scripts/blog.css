@@ -112,7 +112,7 @@
 .side-posts a{display:block;color:var(--text);text-decoration:none;line-height:1.45}
 .side-posts a:hover{color:var(--link)}
 .side-posts li{padding-left:14px;border-left:1px solid var(--line)}
-.side-posts small{display:block;margin-top:3px;font-size:13px;color:#5a6c88}
+.side-posts small{display:block;margin-top:3px;font-size:13px;color:#4f607b}
 
 /* blog list: plain rows split by hairlines */
 .blog-index{padding-top:72px;padding-bottom:112px}
@@ -138,7 +138,7 @@
 .post-row-link::after{content:"";position:absolute;inset:0}
 .post-row:hover .post-row-link{color:var(--link)}
 .post-row-desc{max-width:720px;margin:10px 0 0;font-size:17px;line-height:1.6;color:var(--muted)}
-.post-row-meta{display:flex;flex-wrap:wrap;align-items:center;margin:12px 0 0;font-size:13px;color:#5a6c88}
+.post-row-meta{display:flex;flex-wrap:wrap;align-items:center;margin:12px 0 0;font-size:13px;color:#4f607b}
 .post-row-meta>span+span::before{content:"·";margin:0 8px;color:#8ea3c0}
 .post-row-media img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);border-radius:6px;transition:border-color .2s}
 .post-row:hover .post-row-media img{border-color:#8ea3c0}
@@ -349,3 +349,13 @@
 /* Paper and Cobalt: labels in quiet slate, the title dot as the small tangerine spot. */
 .blog-eyebrow,.side-label{color:var(--muted)}
 .blog-head h1 .accent{color:var(--spot)}
+
+/* Sky and Sunshine: the free call box is a navy band with a yellow button. */
+.blog-cta{background:#10233f;color:#eef4fb}
+.blog-page .blog-cta h2,.blog-cta h2{color:#eef4fb}
+.blog-cta p:not(.blog-cta-label){color:#c9d3e2}
+.blog-cta-label{color:#aab7cc}
+.blog-cta-button{background:#ffc83d;color:#10233f}
+.blog-cta-button:hover{background:#f5b800;color:#10233f}
+.blog-cta-button:focus-visible{outline-color:#ffc83d}
+.post-row:focus-within .post-row-media{border-color:#1d4ed8;box-shadow:0 0 0 1px #1d4ed8}

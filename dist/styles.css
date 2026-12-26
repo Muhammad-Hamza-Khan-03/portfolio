@@ -461,7 +461,7 @@ main>#solutions{padding-bottom:52px}
   .menu-sub[hidden]{display:none}
   .menu-subrow{position:relative;display:block;padding:16px 0 16px 40px;border-bottom:1px solid var(--line);color:#1e3354;font-size:17px}
   .menu-subrow:last-child{border-bottom:0}
-  .menu-subrow::before{content:"";position:absolute;left:14px;top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:#5a6c88}
+  .menu-subrow::before{content:"";position:absolute;left:14px;top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:#4f607b}
   .menu-subrow[aria-current="page"]{color:var(--link)}
   .menu-subrow[aria-current="page"]::before{background:var(--accent)}
   .menu-subrow-all{color:var(--text)}
@@ -559,8 +559,17 @@ a:hover{color:var(--link)}
 /* Booking popup: white so it matches the calendar inside it. */
 .book-dialog{background:#fff}
 
-/* Preview only: sky-and-sunshine palette */
+/* Sky and Sunshine palette: core colors */
 :root{--link:#1d4ed8;--spot:#3b82f6;--spot-text:#1d4ed8;--ink:#10233f}
 .skip,::selection{color:#10233f}
 .primary,.primary:hover,.contact-button,.contact-button:hover{color:#10233f}
 .consult-points,.contact h2{color:#eef4fb}
+
+/* Sky and Sunshine (Dec 26): soft sky paper, deep navy text, sunshine
+   yellow buttons with navy text, blue for links and small highlights.
+   Yellow is too faint for text or focus rings on the light background, so
+   focus outlines use the link blue (#1d4ed8, 6 to 1). */
+a:focus-visible,.project-archive summary:focus-visible,.book-dialog button:focus-visible,.book-dialog a:focus-visible,#faq .faq-list summary:focus-visible,.card-video:focus-visible,.gallery-grid a:focus-visible,button:focus-visible,summary:focus-visible,[role="button"]:focus-visible,video:focus-visible,.offer-list .service-more:focus-visible::before,.menu-toggle:focus-visible,.menu-close:focus-visible,.menu-panel a:focus-visible,.menu-group-toggle:focus-visible{outline-color:#1d4ed8}
+.book-form input:focus,.book-form textarea:focus{outline-color:#1d4ed8}
+.contact :focus-visible{outline-color:#ffc83d}
+.primary:hover,.contact-button:hover{background:#f5b800}
