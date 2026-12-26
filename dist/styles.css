@@ -631,3 +631,16 @@ main>section.section .section-heading h2::before{content:none}
   .stage{top:70px;width:min(60vw,860px)}
   .hero-note{display:none}
 }
+/* no generic glows or dot patterns: depth comes from stone, light and shadow */
+#solutions::before,#projects::before,.about::before,.case-main::before{content:none}
+.contact::before,.contact::after{background:none;inset:auto}
+.contact::before{right:150px;bottom:-2px;top:auto;left:auto}.contact::after{right:-30px;bottom:-2px;top:auto;left:auto}
+@media(min-width:901px){
+  .professional-grid>.professional-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:64px;row-gap:10px;align-items:start}
+  .professional-grid>.professional-card>*{grid-column:2;margin-top:0}
+  .professional-grid>.professional-card>.project-top{grid-column:1;grid-row:1}
+  .professional-grid>.professional-card>h3{grid-column:1;grid-row:2/span 3}
+  .professional-grid>.professional-card>p{grid-row:1/span 2;margin:0}
+}
+.contact h2,.contact h3{color:#f6efe6}
+#experience .job-date::before,#experience .job-date::after,#experience .current::before{content:none;display:none}
