@@ -29,7 +29,7 @@
     if (started) return; started = true; say('loading');
     import('/assets/js/stone-scene.js').then(function (m) {
       var o = { lite: lite, onReady: function () { stage.classList.add('is-live'); say('live' + (lite ? ', light version' : ', full version')); } };
-      m.start(canvas, o);
+      try { m.start(canvas, o); } catch (e) { return say('error ' + e.message); }
       var tick = false;
       var send = function () { tick = false; if (o.onProgress) o.onProgress(progress()); };
       window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(send); } }, { passive: true });
