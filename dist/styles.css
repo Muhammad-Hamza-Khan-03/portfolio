@@ -624,3 +624,10 @@ main>section.section .section-heading h2::before{content:none}
 .book-panel{background-color:var(--bg);background-image:inherit}
 .book-nudge{border:1px solid var(--stone-deep);box-shadow:var(--cast)}
 @media(prefers-reduced-motion:reduce){.stage-canvas,.stage-still,.offer-plinth .offer-art,.offer-list article::before,.offer-list article>h3{transition:none}}
+/* the old grid and glow behind the hero are gone: the stone room is the background now */
+.hero::before,.hero::after{content:none}
+@media(min-width:901px){
+  .hero h1{font-size:clamp(40px,4.9vw,70px)}
+  .stage{top:70px;width:min(60vw,860px)}
+  .hero-note{display:none}
+}
