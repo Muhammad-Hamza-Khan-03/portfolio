@@ -62,7 +62,7 @@
       theme: 'light',
       hideEventTypeDetails: true,
       layout: 'month_view',
-      cssVarsPerTheme: { light: { 'cal-brand': '#2f5bff', 'cal-brand-emphasis': '#1f45e0', 'cal-brand-text': '#ffffff' } }
+      cssVarsPerTheme: { light: { 'cal-brand': '#b54a33', 'cal-brand-emphasis': '#9a3d29', 'cal-brand-text': '#ffffff' } }
     });
     var ready = function () { slot.classList.add('shown', 'ready'); slot.classList.remove('slow', 'failed'); };
     cal('on', { action: 'linkReady', callback: ready });
