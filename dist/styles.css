@@ -674,3 +674,4 @@ html,body{overflow-x:clip}
   .hero-bottom{order:3}
   .stage .hero-globe{top:-6%;right:10%;width:34%}
 }
+@media(min-width:901px) and (max-width:1199px){.stage{margin-top:48px}.stage .hero-globe{top:2%;right:16%;width:28%}}
