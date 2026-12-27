@@ -107,7 +107,7 @@
       }
     }
 
-    if (reduced || lowPower) { draw(); return; } // one still frame
+    if (reduced || lowPower) { draw(); canvas.classList.add('on'); return; } // one still frame
 
     hero.addEventListener('pointermove', function (ev) {
       var r = hero.getBoundingClientRect();
