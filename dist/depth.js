@@ -78,7 +78,7 @@
     }
     // An orbit ring around the globe, tipped on its own axis.
     var RING = 72, ring = [];
-    for (i = 0; i < RING; i++) { var ra = i / RING * 6.283; ring.push([Math.cos(ra) * 1.34, 0, Math.sin(ra) * 1.34]); }
+    for (i = 0; i < RING; i++) { var ra = i / RING * 6.283; ring.push([Math.cos(ra) * 1.28, 0, Math.sin(ra) * 1.28]); }
     var ringTilt = [Math.cos(0.42), Math.sin(0.42)];
     function ringPoint(p, R) {
       // tip the ring plane, then apply the globe tilt so it shares the view
@@ -90,7 +90,7 @@
     function project() {
       var ay = rotY + curX * 0.5, ax = tiltX + Math.sin(clock * 0.00045) * 0.07 + curY * 0.35;
       var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
-      var R = Math.min(W, H) * 0.34;
+      var R = Math.min(W, H) * 0.29;
       for (var n = 0; n < N; n++) {
         var p = pts[n], r = rot(p[0], p[1], p[2], cy, sy, cx, sx);
         var s = F / (F + r[2]);
@@ -109,7 +109,7 @@
         ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
       }
       // a small moon travelling on the ring
-      var M = ringPoint([Math.cos(sat) * 1.34, 0, Math.sin(sat) * 1.34], R);
+      var M = ringPoint([Math.cos(sat) * 1.28, 0, Math.sin(sat) * 1.28], R);
       if ((M[2] < 0) === front) {
         var mr = (front ? 5 : 3.4) * M[3];
         var g = ctx.createRadialGradient(M[0] - mr * 0.35, M[1] - mr * 0.4, 0, M[0], M[1], mr * 2.6);
@@ -162,14 +162,14 @@
       drawRing(R, false);
       drawEdges(true); drawNodes(true);
       // the glassy body: lit from the top left, darker towards the lower right rim
-      var body = ctx.createRadialGradient(cxp - R * 0.38, cyp - R * 0.42, R * 0.05, cxp, cyp, R * 1.02);
+      var body = ctx.createRadialGradient(cxp - R * 0.38, cyp - R * 0.42, R * 0.05, cxp, cyp, R * 1.09);
       body.addColorStop(0, 'rgba(255,250,243,.78)');
       body.addColorStop(0.45, 'rgba(242,226,208,.55)');
       body.addColorStop(0.85, 'rgba(206,160,120,.38)');
       body.addColorStop(1, 'rgba(176,110,64,.45)');
-      ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cxp, cyp, R * 1.01, 0, 6.283); ctx.fill();
+      ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cxp, cyp, R * 1.075, 0, 6.283); ctx.fill();
       ctx.strokeStyle = 'rgba(176,98,42,.22)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(cxp, cyp, R * 1.01, 0, 6.283); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cxp, cyp, R * 1.075, 0, 6.283); ctx.stroke();
       drawEdges(false);
       for (var q = 0; q < pulses.length; q++) {
         var pu = pulses[q], E = edges[pu.e], S = proj[E[0]], T = proj[E[1]];
@@ -183,7 +183,7 @@
       // a soft shine on the glass
       var shine = ctx.createRadialGradient(cxp - R * 0.42, cyp - R * 0.5, 0, cxp - R * 0.42, cyp - R * 0.5, R * 0.55);
       shine.addColorStop(0, 'rgba(255,255,255,.35)'); shine.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = shine; ctx.beginPath(); ctx.arc(cxp, cyp, R, 0, 6.283); ctx.fill();
+      ctx.fillStyle = shine; ctx.beginPath(); ctx.arc(cxp, cyp, R * 1.07, 0, 6.283); ctx.fill();
       drawRing(R, true);
     }
 
