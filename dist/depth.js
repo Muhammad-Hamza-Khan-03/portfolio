@@ -66,45 +66,125 @@
     size();
     window.addEventListener('resize', size);
 
-    var rotY = 0.6, tiltX = 0.38, aimX = 0, aimY = 0, curX = 0, curY = 0;
+    var rotY = 0.6, tiltX = 0.38, aimX = 0, aimY = 0, curX = 0, curY = 0, clock = 0, sat = 0;
     var proj = [];
+    // Light comes from the top left, slightly in front (the viewer looks along +z).
+    var LX = -0.45, LY = -0.55, LZ = -0.7, LL = Math.sqrt(LX * LX + LY * LY + LZ * LZ);
+    LX /= LL; LY /= LL; LZ /= LL;
+    var F = 2.7; // perspective strength
+    function rot(x, y, z, cy, sy, cx, sx) {
+      var x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+      return [x1, y * cx - z1 * sx, y * sx + z1 * cx];
+    }
+    // An orbit ring around the globe, tipped on its own axis.
+    var RING = 72, ring = [];
+    for (i = 0; i < RING; i++) { var ra = i / RING * 6.283; ring.push([Math.cos(ra) * 1.34, 0, Math.sin(ra) * 1.34]); }
+    var ringTilt = [Math.cos(0.42), Math.sin(0.42)];
+    function ringPoint(p, R) {
+      // tip the ring plane, then apply the globe tilt so it shares the view
+      var y = p[1] * ringTilt[0] - p[2] * ringTilt[1], z = p[1] * ringTilt[1] + p[2] * ringTilt[0];
+      var x = p[0] * Math.cos(-0.35) - y * Math.sin(-0.35); y = p[0] * Math.sin(-0.35) + y * Math.cos(-0.35);
+      var s = F / (F + z);
+      return [W / 2 + x * R * s, H / 2 + y * R * s, z, s];
+    }
     function project() {
-      var cy = Math.cos(rotY + curX * 0.5), sy = Math.sin(rotY + curX * 0.5);
-      var cx = Math.cos(tiltX + curY * 0.35), sx = Math.sin(tiltX + curY * 0.35);
-      var R = Math.min(W, H) * 0.36, f = 3.2;
+      var ay = rotY + curX * 0.5, ax = tiltX + Math.sin(clock * 0.00045) * 0.07 + curY * 0.35;
+      var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+      var R = Math.min(W, H) * 0.34;
       for (var n = 0; n < N; n++) {
-        var p = pts[n];
-        var x1 = p[0] * cy - p[2] * sy, z1 = p[0] * sy + p[2] * cy;
-        var y2 = p[1] * cx - z1 * sx, z2 = p[1] * sx + z1 * cx;
-        var s = f / (f + z2);
-        proj[n] = [W / 2 + x1 * R * s, H / 2 + y2 * R * s, z2, s];
+        var p = pts[n], r = rot(p[0], p[1], p[2], cy, sy, cx, sx);
+        var s = F / (F + r[2]);
+        var lit = Math.max(0, r[0] * LX + r[1] * LY + r[2] * LZ);
+        proj[n] = [W / 2 + r[0] * R * s, H / 2 + r[1] * R * s, r[2], s, lit];
+      }
+      return R;
+    }
+    function drawRing(R, front) {
+      for (var k = 0; k < RING; k++) {
+        var A = ringPoint(ring[k], R), B = ringPoint(ring[(k + 1) % RING], R);
+        var z = (A[2] + B[2]) / 2;
+        if ((z < 0) !== front) continue;
+        ctx.strokeStyle = 'rgba(184,105,47,' + (front ? 0.55 : 0.16).toFixed(2) + ')';
+        ctx.lineWidth = front ? 1.4 : 1;
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+      }
+      // a small moon travelling on the ring
+      var M = ringPoint([Math.cos(sat) * 1.34, 0, Math.sin(sat) * 1.34], R);
+      if ((M[2] < 0) === front) {
+        var mr = (front ? 5 : 3.4) * M[3];
+        var g = ctx.createRadialGradient(M[0] - mr * 0.35, M[1] - mr * 0.4, 0, M[0], M[1], mr * 2.6);
+        g.addColorStop(0, front ? 'rgba(244,182,130,1)' : 'rgba(200,140,100,.5)');
+        g.addColorStop(0.4, front ? 'rgba(184,105,47,.95)' : 'rgba(184,105,47,.35)');
+        g.addColorStop(1, 'rgba(184,105,47,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(M[0], M[1], mr * 2.6, 0, 6.283); ctx.fill();
+      }
+    }
+    function drawEdges(back) {
+      for (var e = 0; e < edges.length; e++) {
+        var A = proj[edges[e][0]], B = proj[edges[e][1]];
+        var z = (A[2] + B[2]) / 2;
+        if ((z > 0) !== back) continue;
+        var near = 1 - (z + 1) / 2, lit = (A[4] + B[4]) / 2;
+        ctx.strokeStyle = back
+          ? 'rgba(176,98,42,' + (0.05 + near * 0.12).toFixed(3) + ')'
+          : 'rgba(150,72,32,' + (0.22 + near * 0.3 + lit * 0.3).toFixed(3) + ')';
+        ctx.lineWidth = back ? 0.8 : 0.9 + near * 1.1;
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+      }
+    }
+    function drawNodes(back) {
+      for (var n = 0; n < N; n++) {
+        var P = proj[n];
+        if ((P[2] > 0) !== back) continue;
+        var near = 1 - (P[2] + 1) / 2, r = (1 + near * 2.6) * P[3];
+        if (back) {
+          ctx.fillStyle = 'rgba(176,98,42,' + (0.12 + near * 0.15).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(P[0], P[1], r * 0.8, 0, 6.283); ctx.fill();
+          continue;
+        }
+        // lit bead: darker clay base, warm highlight towards the light
+        var l = P[4];
+        ctx.fillStyle = 'rgb(' + (128 + l * 70 | 0) + ',' + (52 + l * 46 | 0) + ',' + (30 + l * 26 | 0) + ')';
+        ctx.beginPath(); ctx.arc(P[0], P[1], r, 0, 6.283); ctx.fill();
+        if (r > 2) {
+          ctx.fillStyle = 'rgba(255,224,190,' + (0.25 + l * 0.6).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(P[0] - r * 0.32, P[1] - r * 0.36, r * 0.38, 0, 6.283); ctx.fill();
+        }
       }
     }
     function draw() {
       ctx.clearRect(0, 0, W, H);
-      project();
-      ctx.lineWidth = stage ? 1.25 : 1;
-      for (var e = 0; e < edges.length; e++) {
-        var A = proj[edges[e][0]], B = proj[edges[e][1]];
-        var depth = 1 - ((A[2] + B[2]) / 2 + 1) / 2; // 1 near, 0 far
-        ctx.strokeStyle = 'rgba(176,98,42,' + (0.1 + depth * 0.42).toFixed(3) + ')';
-        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
-      }
-      var order = proj.map(function (p, n) { return n; }).sort(function (a, b) { return proj[b][2] - proj[a][2]; });
-      for (var o = 0; o < order.length; o++) {
-        var P = proj[order[o]], near = 1 - (P[2] + 1) / 2;
-        ctx.fillStyle = 'rgba(142,59,34,' + (0.3 + near * 0.65).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(P[0], P[1], 1.1 + near * 2.2 * P[3], 0, 6.283); ctx.fill();
-      }
+      var R = project(), cxp = W / 2, cyp = H / 2;
+      // soft warm halo behind the globe
+      var halo = ctx.createRadialGradient(cxp, cyp, R * 0.8, cxp, cyp, R * 1.45);
+      halo.addColorStop(0, 'rgba(214,150,100,.18)'); halo.addColorStop(1, 'rgba(214,150,100,0)');
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cxp, cyp, R * 1.45, 0, 6.283); ctx.fill();
+      drawRing(R, false);
+      drawEdges(true); drawNodes(true);
+      // the glassy body: lit from the top left, darker towards the lower right rim
+      var body = ctx.createRadialGradient(cxp - R * 0.38, cyp - R * 0.42, R * 0.05, cxp, cyp, R * 1.02);
+      body.addColorStop(0, 'rgba(255,250,243,.78)');
+      body.addColorStop(0.45, 'rgba(242,226,208,.55)');
+      body.addColorStop(0.85, 'rgba(206,160,120,.38)');
+      body.addColorStop(1, 'rgba(176,110,64,.45)');
+      ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cxp, cyp, R * 1.01, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = 'rgba(176,98,42,.22)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cxp, cyp, R * 1.01, 0, 6.283); ctx.stroke();
+      drawEdges(false);
       for (var q = 0; q < pulses.length; q++) {
         var pu = pulses[q], E = edges[pu.e], S = proj[E[0]], T = proj[E[1]];
+        if ((S[2] + T[2]) / 2 > 0.1) continue; // only on the front face
         var px = S[0] + (T[0] - S[0]) * pu.t, py = S[1] + (T[1] - S[1]) * pu.t;
-        var nz = 1 - ((S[2] + T[2]) / 2 + 1) / 2;
-        var g = ctx.createRadialGradient(px, py, 0, px, py, 9);
-        g.addColorStop(0, 'rgba(232,140,70,' + (0.45 + nz * 0.55).toFixed(3) + ')');
-        g.addColorStop(1, 'rgba(184,105,47,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 9, 0, 6.283); ctx.fill();
+        var g = ctx.createRadialGradient(px, py, 0, px, py, 10);
+        g.addColorStop(0, 'rgba(240,150,80,.95)'); g.addColorStop(1, 'rgba(184,105,47,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 10, 0, 6.283); ctx.fill();
       }
+      drawNodes(false);
+      // a soft shine on the glass
+      var shine = ctx.createRadialGradient(cxp - R * 0.42, cyp - R * 0.5, 0, cxp - R * 0.42, cyp - R * 0.5, R * 0.55);
+      shine.addColorStop(0, 'rgba(255,255,255,.35)'); shine.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = shine; ctx.beginPath(); ctx.arc(cxp, cyp, R, 0, 6.283); ctx.fill();
+      drawRing(R, true);
     }
 
     if (reduced || lowPower) { draw(); canvas.classList.add('on'); return; } // one still frame
@@ -123,11 +203,11 @@
     }
 
     var running = false, last = 0, raf = 0;
-    var minStep = small ? 32 : 0;
+    var minStep = small ? 22 : 0;
     function frame(now) {
       if (minStep && last && now - last < minStep) { raf = running ? requestAnimationFrame(frame) : 0; return; }
       var dt = Math.min(48, now - (last || now)); last = now;
-      rotY += dt * 0.00012;
+      rotY += dt * 0.00034; clock += dt; sat += dt * 0.0007; // about one turn every 18 seconds
       curX += (aimX - curX) * 0.05; curY += (aimY - curY) * 0.05;
       for (var q = 0; q < pulses.length; q++) {
         pulses[q].t += dt * 0.0006;
