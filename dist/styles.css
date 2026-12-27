@@ -682,3 +682,19 @@ html,body{overflow-x:clip}
 @media(min-width:1200px){.stage{position:absolute;top:70px;right:-10px;width:min(42vw,540px);aspect-ratio:1/1;margin:0}}
 @media(min-width:901px) and (max-width:1199px){.stage{order:4;position:relative;top:auto;right:auto;width:min(66%,480px);aspect-ratio:1/1;margin:4px auto 0}.stage .hero-globe{top:0;right:0;width:100%}}
 @media(max-width:900px){.stage{order:1;position:relative;top:auto;right:auto;width:min(92%,390px);aspect-ratio:1/1;margin:0 auto -16px}.stage .hero-globe{top:0;right:0;width:100%}.hero-bottom{order:3}.hero-facts{order:5}}
+/* How we work together as clear steps (Dec 27) */
+.about.about-process{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head head" "photo steps";gap:44px 72px;align-items:start;padding-bottom:96px}
+.process-head{grid-area:head;max-width:720px}
+.process-head h2{margin-bottom:14px}
+.process-lead{font-size:18px;line-height:1.6;color:var(--muted);margin:0}
+.about-process .about-photo{grid-area:photo;margin:0;max-width:420px;width:100%}
+.about-process .about-photo img{aspect-ratio:5/6}
+.process-steps{grid-area:steps;list-style:none;margin:0;padding:0;counter-reset:none;position:relative}
+.process-steps::before{content:"";position:absolute;left:21px;top:22px;bottom:30px;width:1px;background:linear-gradient(var(--copper,#b8692f),rgba(184,105,47,.15))}
+.process-steps li{display:grid;grid-template-columns:44px 1fr;gap:22px;padding:0 0 34px;position:relative}
+.process-steps li:last-child{padding-bottom:0}
+.step-no{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f6f0e9;border:1px solid #d9c3ad;color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.04em;box-shadow:0 6px 16px rgba(62,40,22,.08);position:relative;z-index:1}
+.process-steps h3{font-size:21px;letter-spacing:-.015em;margin:9px 0 6px;color:var(--text)}
+.about-process .process-steps p{margin:0;color:#5b4936;font-size:16px;line-height:1.65}
+@media(max-width:900px){.about.about-process{grid-template-columns:1fr;grid-template-areas:"head" "steps" "photo";gap:34px}.about-process .about-photo{max-width:none}.about-process .about-photo img{aspect-ratio:16/10}}
+@media(max-width:650px){.process-lead{font-size:16px}.process-steps h3{font-size:19px}.process-steps li{gap:16px;padding-bottom:28px}}
