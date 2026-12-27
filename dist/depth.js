@@ -187,7 +187,54 @@
       drawRing(R, true);
     }
 
-    if (reduced || lowPower) { draw(); canvas.classList.add('on'); return; } // one still frame
+    // Visitors can turn the globe: drag it with a mouse or finger, or use the arrow keys.
+    // Only sideways drags spin it on touch screens, so the page still scrolls up and down.
+    var still = reduced || lowPower;
+    var spinV = 0, tiltV = 0, dragging = false, lastX = 0, lastY = 0, lastT = 0, pid = null;
+    canvas.removeAttribute('aria-hidden');
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('tabindex', '0');
+    canvas.setAttribute('aria-label', 'Copper globe. Drag it, or use the arrow keys, to turn it.');
+    if (stage) stage.removeAttribute('aria-hidden');
+    function clampTilt() { tiltX = Math.max(-0.35, Math.min(1.1, tiltX)); }
+    function nudge() { if (still) draw(); else start(); }
+    canvas.addEventListener('pointerdown', function (ev) {
+      if (ev.button > 0) return;
+      dragging = true; pid = ev.pointerId; lastX = ev.clientX; lastY = ev.clientY; lastT = performance.now();
+      spinV = 0; tiltV = 0; canvas.classList.add('is-grabbing');
+      try { canvas.setPointerCapture(pid); } catch (e) {}
+    });
+    canvas.addEventListener('pointermove', function (ev) {
+      if (!dragging || ev.pointerId !== pid) return;
+      var now = performance.now(), dt = Math.max(8, now - lastT);
+      var dx = ev.clientX - lastX, dy = ev.clientY - lastY, k = 3.2 / Math.max(160, W);
+      rotY += dx * k;
+      if (ev.pointerType === 'mouse') { tiltX += dy * k; clampTilt(); tiltV = (dy * k) / dt; }
+      spinV = (dx * k) / dt;
+      lastX = ev.clientX; lastY = ev.clientY; lastT = now;
+      nudge();
+    });
+    function endDrag(ev) {
+      if (!dragging || (ev && ev.pointerId !== pid)) return;
+      dragging = false; canvas.classList.remove('is-grabbing');
+      if (performance.now() - lastT > 90) { spinV = 0; tiltV = 0; }
+      if (still) { spinV = 0; tiltV = 0; }
+    }
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('lostpointercapture', endDrag);
+    canvas.addEventListener('keydown', function (ev) {
+      var step = 0.18, used = true;
+      if (ev.key === 'ArrowLeft') rotY -= step;
+      else if (ev.key === 'ArrowRight') rotY += step;
+      else if (ev.key === 'ArrowUp') { tiltX -= step; clampTilt(); }
+      else if (ev.key === 'ArrowDown') { tiltX += step; clampTilt(); }
+      else used = false;
+      if (used) { ev.preventDefault(); nudge(); }
+    });
+
+    if (still) { draw(); canvas.classList.add('on'); return; } // one still frame, turns only when someone drags it
+
 
     hero.addEventListener('pointermove', function (ev) {
       var r = hero.getBoundingClientRect();
@@ -207,7 +254,13 @@
     function frame(now) {
       if (minStep && last && now - last < minStep) { raf = running ? requestAnimationFrame(frame) : 0; return; }
       var dt = Math.min(48, now - (last || now)); last = now;
-      rotY += dt * 0.00034; clock += dt; sat += dt * 0.0007; // about one turn every 18 seconds
+      clock += dt; sat += dt * 0.0007;
+      if (!dragging) {
+        // After a drag the spin carries on a little, then eases back to one turn about every 18 seconds.
+        rotY += dt * (0.00034 + spinV); spinV *= Math.pow(0.94, dt / 16);
+        tiltX += dt * tiltV; tiltV *= Math.pow(0.9, dt / 16); clampTilt();
+        if (Math.abs(spinV) < 0.00001) spinV = 0;
+      }
       curX += (aimX - curX) * 0.05; curY += (aimY - curY) * 0.05;
       for (var q = 0; q < pulses.length; q++) {
         pulses[q].t += dt * 0.0006;

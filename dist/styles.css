@@ -699,3 +699,8 @@ html,body{overflow-x:clip}
 @media(max-width:900px){.about.about-process{grid-template-columns:1fr;grid-template-areas:"head" "steps" "photo";gap:34px}.about-process .about-photo{max-width:none}.about-process .about-photo img{aspect-ratio:16/10}}
 @media(max-width:650px){.process-lead{font-size:16px}.process-steps h3{font-size:19px}.process-steps li{gap:16px;padding-bottom:28px}}
 @media(min-width:901px){.about-process .about-photo{max-width:400px}.about-process .about-photo img{aspect-ratio:1/1}.process-steps{align-self:center}.process-steps li{padding-bottom:40px}}
+/* Globe you can turn (Dec 27) */
+.stage .hero-globe{pointer-events:auto;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:50%}
+.stage .hero-globe.is-grabbing{cursor:grabbing}
+.stage .hero-globe:focus{outline:none}
+.stage .hero-globe:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
