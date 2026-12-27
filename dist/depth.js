@@ -20,7 +20,7 @@
   function heroScene() {
     var hero = document.querySelector('.hero');
     if (!hero) return;
-    // In the stone room the globe floats above the arches, like a copper moon.
+    // The copper globe is the hero's one 3D visual.
     var stage = hero.querySelector('.stage');
     // Phones and tablets get a lighter version: fewer points, about 30 frames a second.
     var small = !mq('(min-width: 901px)');
