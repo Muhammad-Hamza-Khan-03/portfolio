@@ -133,7 +133,7 @@ If your app answers from your own documents, also test the search step on its ow
 
 LLM evaluation is a fixed set of real test questions, a clear list of what a good answer looks like, and a grader for each check. Code checks handle clear rules, an AI judge handles meaning at scale, and people handle what matters most.
 
-You do not need special tools to start. A spreadsheet with 20 real questions, your checks and a pass or fail column is enough to start, and you can run it again every time you change something.
+You do not need special tools. A spreadsheet with 20 real questions, your checks and a pass or fail column is enough to start, and you can run it again every time you change something.
 
 A good first step today: open your support inbox or chat history and copy the 20 questions people ask most often. That list is your first eval.
 
