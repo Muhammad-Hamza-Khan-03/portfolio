@@ -19,13 +19,15 @@
   /* ---------- 1. Hero node network ---------- */
   function heroScene() {
     var hero = document.querySelector('.hero');
-    if (!hero || hero.querySelector('.stage')) return;
+    if (!hero) return;
+    // In the stone room the globe floats above the arches, like a copper moon.
+    var stage = hero.querySelector('.stage');
     // Phones and tablets get a lighter version: fewer points, about 30 frames a second.
     var small = !mq('(min-width: 901px)');
     var canvas = document.createElement('canvas');
-    canvas.className = 'hero-3d';
+    canvas.className = stage ? 'hero-3d hero-globe' : 'hero-3d';
     canvas.setAttribute('aria-hidden', 'true');
-    hero.appendChild(canvas);
+    (stage || hero).appendChild(canvas);
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -81,17 +83,17 @@
     function draw() {
       ctx.clearRect(0, 0, W, H);
       project();
-      ctx.lineWidth = 1;
+      ctx.lineWidth = stage ? 1.25 : 1;
       for (var e = 0; e < edges.length; e++) {
         var A = proj[edges[e][0]], B = proj[edges[e][1]];
         var depth = 1 - ((A[2] + B[2]) / 2 + 1) / 2; // 1 near, 0 far
-        ctx.strokeStyle = 'rgba(160,220,150,' + (0.05 + depth * 0.22).toFixed(3) + ')';
+        ctx.strokeStyle = 'rgba(176,98,42,' + (0.1 + depth * 0.42).toFixed(3) + ')';
         ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
       }
       var order = proj.map(function (p, n) { return n; }).sort(function (a, b) { return proj[b][2] - proj[a][2]; });
       for (var o = 0; o < order.length; o++) {
         var P = proj[order[o]], near = 1 - (P[2] + 1) / 2;
-        ctx.fillStyle = 'rgba(196,241,107,' + (0.18 + near * 0.7).toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(142,59,34,' + (0.3 + near * 0.65).toFixed(3) + ')';
         ctx.beginPath(); ctx.arc(P[0], P[1], 1.1 + near * 2.2 * P[3], 0, 6.283); ctx.fill();
       }
       for (var q = 0; q < pulses.length; q++) {
@@ -99,7 +101,7 @@
         var px = S[0] + (T[0] - S[0]) * pu.t, py = S[1] + (T[1] - S[1]) * pu.t;
         var nz = 1 - ((S[2] + T[2]) / 2 + 1) / 2;
         var g = ctx.createRadialGradient(px, py, 0, px, py, 9);
-        g.addColorStop(0, 'rgba(228,255,176,' + (0.35 + nz * 0.6).toFixed(3) + ')');
+        g.addColorStop(0, 'rgba(232,140,70,' + (0.45 + nz * 0.55).toFixed(3) + ')');
         g.addColorStop(1, 'rgba(184,105,47,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 9, 0, 6.283); ctx.fill();
       }
