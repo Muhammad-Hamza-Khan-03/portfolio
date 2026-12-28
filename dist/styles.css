@@ -704,3 +704,6 @@ html,body{overflow-x:clip}
 .stage .hero-globe.is-grabbing{cursor:grabbing}
 .stage .hero-globe:focus{outline:none}
 .stage .hero-globe:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
+
+/* Service pages: the client question that the first paragraph answers */
+.service-intro .service-q{font-size:clamp(1.1rem,2vw,1.3rem);font-weight:650;line-height:1.35;margin:1.1rem 0 .45rem;letter-spacing:0}

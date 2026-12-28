@@ -165,8 +165,8 @@ const analytics = built.match(/<script>window\.va=[\s\S]*?<\/script><script defe
 const header = '<a class="skip" href="#main">Skip to content</a><header class="nav wrap"><a class="brand" href="/#top" aria-label="Muhammad Hamza Khan, home"><span class="brandmark">h<span>.</span></span><span>MUHAMMAD HAMZA KHAN</span></a><nav aria-label="Main navigation"><a href="/#solutions">Services</a><a href="/#projects">Work</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/blog/" aria-current="page">Blog</a><a class="nav-contact" href="https://cal.com/hamza-khan-nubzsy/consultation" target="_blank" rel="noopener" data-book>Book a free call</a></nav></header>';
 const footer = '<footer class="wrap"><a class="brand" href="/#top">MUHAMMAD HAMZA KHAN<span class="accent">.</span></a><p>Full-Stack AI &amp; Automation Engineer · Lahore, Pakistan</p><a href="#top">Back to top ↑</a></footer><script src="/booking.js" defer></script>';
 const avatar = '/assets/hamza-khan-headshot.webp';
-const authorRole = 'Full-Stack AI Engineer, Lahore';
-const aboutText = who + ' is a Full-Stack AI Engineer in Lahore, Pakistan, building Python backends, AI integrations and workflow automation.';
+const authorRole = 'Full-Stack AI & Automation Engineer, Lahore';
+const aboutText = who + ' is a Full-Stack AI & Automation Engineer in Lahore, Pakistan, building Python backends, AI integrations and workflow automation.';
 const linkedIn = 'https://www.linkedin.com/in/muhammadhamzakhan/';
 const github = 'https://github.com/Muhammad-Hamza-Khan-03';
 
@@ -252,7 +252,7 @@ posts.forEach((p, k) => {
   const tocList = '<ol>' + p.toc.map(t => '<li><a href="#' + t.id + '">' + t.html.replace(/<a [^>]*>|<\/a>/g, '') + '</a></li>').join('') + '</ol>';
   const side = (hasToc ? '<nav class="side-section side-toc" aria-label="On this page"><h2 class="side-label">On this page</h2>' + tocList + '</nav>' : '')
     + (related.length ? '<section class="side-section"><h2 class="side-label">More posts</h2><ul class="side-posts">' + related.map(o => '<li><a href="/blog/' + o.slug + '/">' + esc(o.title) + '</a><small>' + niceDate(o.date) + '</small></li>').join('') + '</ul></section>' : '');
-  const page = head({ title: p.title + ' | Hamza Khan', description: p.description, url: p.url, image, imageAlt, type: 'article', robots: p.draft ? 'noindex,nofollow' : 'index,follow',
+  const page = head({ title: p.title + ' | ' + who, description: p.description, url: p.url, image, imageAlt, type: 'article', robots: p.draft ? 'noindex,nofollow' : 'index,follow',
     extra: '<meta property="article:published_time" content="' + p.date + '"><meta property="article:modified_time" content="' + p.updated + '">' + p.tags.map(t => '<meta property="article:tag" content="' + esc(t) + '">').join('') + schema(graph) })
     + '<body class="blog-page">' + header
     + '<main id="main" class="wrap blog-shell' + (side ? '' : ' no-side') + '">'
@@ -272,7 +272,7 @@ posts.forEach((p, k) => {
 });
 
 // listing page
-const listDesc = 'Practical notes by ' + who + ', a Full-Stack AI Engineer in Lahore, on Python backends, LLM apps, RAG, AI agents, evaluation and automation.';
+const listDesc = 'Practical notes by ' + who + ', a Full-Stack AI & Automation Engineer in Lahore, on Python backends, LLM apps, RAG, AI agents, evaluation and automation.';
 const lede = 'Plain guides on Python backends, LLM apps, RAG, AI agents and automation, written from real project work.';
 const listing = head({ title: 'Blog | ' + who, description: listDesc, url: blogUrl, image: home + 'assets/portfolio-share.png', imageAlt: who + ' blog', type: 'website', robots: posts.every(p => p.draft) ? 'noindex,nofollow' : 'index,follow',
   extra: schema({ '@graph': [
