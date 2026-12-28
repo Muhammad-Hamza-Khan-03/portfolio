@@ -66,15 +66,34 @@
     size();
     window.addEventListener('resize', size);
 
-    var rotY = 0.6, tiltX = 0.38, aimX = 0, aimY = 0, curX = 0, curY = 0, clock = 0, sat = 0;
+    var aimX = 0, aimY = 0, curX = 0, curY = 0, clock = 0, sat = 0;
     var proj = [];
     // Light comes from the top left, slightly in front (the viewer looks along +z).
     var LX = -0.45, LY = -0.55, LZ = -0.7, LL = Math.sqrt(LX * LX + LY * LY + LZ * LZ);
     LX /= LL; LY /= LL; LZ /= LL;
     var F = 2.7; // perspective strength
-    function rot(x, y, z, cy, sy, cx, sx) {
-      var x1 = x * cy - z * sy, z1 = x * sy + z * cy;
-      return [x1, y * cx - z1 * sx, y * sx + z1 * cx];
+    // The globe's turn is kept as a 3x3 matrix, so it can be turned freely in any direction.
+    function matMul(A, B) {
+      var C = [], r, c;
+      for (r = 0; r < 3; r++) for (c = 0; c < 3; c++) C[r * 3 + c] = A[r * 3] * B[c] + A[r * 3 + 1] * B[3 + c] + A[r * 3 + 2] * B[6 + c];
+      return C;
+    }
+    function rotYm(a) { var c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 1, 0, s, 0, c]; }
+    function rotXm(a) { var c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, c, -s, 0, s, c]; }
+    var orient = matMul(rotXm(0.38), rotYm(0.6));
+    // Turn by a screen drag: right turns about the up axis, down tips it towards the viewer.
+    function turn(ax, ay) {
+      if (ax) orient = matMul(rotYm(ax), orient);
+      if (ay) orient = matMul(rotXm(ay), orient);
+    }
+    function tidy() {
+      // keep the matrix a clean rotation after many small turns
+      var a = [orient[0], orient[1], orient[2]], b = [orient[3], orient[4], orient[5]], la, d, c;
+      la = Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]); a = [a[0] / la, a[1] / la, a[2] / la];
+      d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; b = [b[0] - d * a[0], b[1] - d * a[1], b[2] - d * a[2]];
+      la = Math.sqrt(b[0] * b[0] + b[1] * b[1] + b[2] * b[2]); b = [b[0] / la, b[1] / la, b[2] / la];
+      c = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      orient = [a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]];
     }
     // An orbit ring around the globe, tipped on its own axis.
     var RING = 72, ring = [];
@@ -88,11 +107,10 @@
       return [W / 2 + x * R * s, H / 2 + y * R * s, z, s];
     }
     function project() {
-      var ay = rotY + curX * 0.5, ax = tiltX + Math.sin(clock * 0.00045) * 0.07 + curY * 0.35;
-      var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+      var M = matMul(rotXm(Math.sin(clock * 0.00045) * 0.07 + curY * 0.35), matMul(rotYm(curX * 0.5), orient));
       var R = Math.min(W, H) * 0.29;
       for (var n = 0; n < N; n++) {
-        var p = pts[n], r = rot(p[0], p[1], p[2], cy, sy, cx, sx);
+        var p = pts[n], r = [M[0] * p[0] + M[1] * p[1] + M[2] * p[2], M[3] * p[0] + M[4] * p[1] + M[5] * p[2], M[6] * p[0] + M[7] * p[1] + M[8] * p[2]];
         var s = F / (F + r[2]);
         var lit = Math.max(0, r[0] * LX + r[1] * LY + r[2] * LZ);
         proj[n] = [W / 2 + r[0] * R * s, H / 2 + r[1] * R * s, r[2], s, lit];
@@ -188,7 +206,8 @@
     }
 
     // Visitors can turn the globe: drag it with a mouse or finger, or use the arrow keys.
-    // Only sideways drags spin it on touch screens, so the page still scrolls up and down.
+    // It turns whichever way it is dragged. On touch screens a swipe that starts sideways turns it
+    // (and can then go any direction); a swipe that starts up or down still scrolls the page.
     var still = reduced || lowPower;
     var spinV = 0, tiltV = 0, dragging = false, lastX = 0, lastY = 0, lastT = 0, pid = null;
     canvas.removeAttribute('aria-hidden');
@@ -196,7 +215,6 @@
     canvas.setAttribute('tabindex', '0');
     canvas.setAttribute('aria-label', 'Copper globe. Drag it, or use the arrow keys, to turn it.');
     if (stage) stage.removeAttribute('aria-hidden');
-    function clampTilt() { tiltX = Math.max(-0.35, Math.min(1.1, tiltX)); }
     function nudge() { if (still) draw(); else start(); }
     canvas.addEventListener('pointerdown', function (ev) {
       if (ev.button > 0) return;
@@ -208,9 +226,8 @@
       if (!dragging || ev.pointerId !== pid) return;
       var now = performance.now(), dt = Math.max(8, now - lastT);
       var dx = ev.clientX - lastX, dy = ev.clientY - lastY, k = 3.2 / Math.max(160, W);
-      rotY += dx * k;
-      if (ev.pointerType === 'mouse') { tiltX += dy * k; clampTilt(); tiltV = (dy * k) / dt; }
-      spinV = (dx * k) / dt;
+      turn(dx * k, dy * k);
+      spinV = (dx * k) / dt; tiltV = (dy * k) / dt;
       lastX = ev.clientX; lastY = ev.clientY; lastT = now;
       nudge();
     });
@@ -225,10 +242,10 @@
     canvas.addEventListener('lostpointercapture', endDrag);
     canvas.addEventListener('keydown', function (ev) {
       var step = 0.18, used = true;
-      if (ev.key === 'ArrowLeft') rotY -= step;
-      else if (ev.key === 'ArrowRight') rotY += step;
-      else if (ev.key === 'ArrowUp') { tiltX -= step; clampTilt(); }
-      else if (ev.key === 'ArrowDown') { tiltX += step; clampTilt(); }
+      if (ev.key === 'ArrowLeft') turn(-step, 0);
+      else if (ev.key === 'ArrowRight') turn(step, 0);
+      else if (ev.key === 'ArrowUp') turn(0, -step);
+      else if (ev.key === 'ArrowDown') turn(0, step);
       else used = false;
       if (used) { ev.preventDefault(); nudge(); }
     });
@@ -257,16 +274,17 @@
       clock += dt; sat += dt * 0.0007;
       if (!dragging) {
         // After a drag the spin carries on a little, then eases back to one turn about every 18 seconds.
-        rotY += dt * (0.00034 + spinV); spinV *= Math.pow(0.94, dt / 16);
-        tiltX += dt * tiltV; tiltV *= Math.pow(0.9, dt / 16); clampTilt();
+        turn(dt * (0.00034 + spinV), dt * tiltV);
+        spinV *= Math.pow(0.94, dt / 16); tiltV *= Math.pow(0.94, dt / 16);
         if (Math.abs(spinV) < 0.00001) spinV = 0;
+        if (Math.abs(tiltV) < 0.00001) tiltV = 0;
       }
       curX += (aimX - curX) * 0.05; curY += (aimY - curY) * 0.05;
       for (var q = 0; q < pulses.length; q++) {
         pulses[q].t += dt * 0.0006;
         if (pulses[q].t > 1) { pulses[q].t = 0; pulses[q].e = (Math.random() * edges.length) | 0; }
       }
-      draw();
+      tidy(); draw();
       raf = running ? requestAnimationFrame(frame) : 0;
     }
     function start() { if (!running) { running = true; last = 0; raf = requestAnimationFrame(frame); } }
