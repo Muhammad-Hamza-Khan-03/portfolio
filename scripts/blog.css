@@ -374,7 +374,7 @@
   .more-posts-list{grid-template-columns:minmax(0,1fr);gap:12px}
   .more-post{flex-direction:row;align-items:center;gap:14px;padding:10px 14px 10px 10px}
   .more-post-media{flex:none;width:112px}
-  .more-post-media img{aspect-ratio:4/3}
+  .more-post-media img{aspect-ratio:4/3;object-position:left center} /* keep the start of each picture's headline in view */
   .more-post-text{gap:4px;padding:0}
   .more-post-title{font-size:15.5px}
   .more-post-meta{padding-top:2px;font-size:12.5px}
