@@ -345,3 +345,37 @@
 .blog-lede{font-weight:400}
 .post-body>p:first-of-type::first-letter{font-weight:600}
 .post-body :not(pre)>code,.code-block code{font-family:var(--font-code)}
+
+/* More posts at the end of a post (Dec 30): each earlier post is its own clear item with a picture,
+   topic, title, date and reading time. Three across on wide screens, one per row with the picture beside it on phones. */
+.more-posts{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.blog-page .more-posts-title{margin:0 0 24px;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.more-posts-title::before{content:"";display:block;width:30px;height:2px;margin-bottom:16px;background:var(--accent)}
+.more-posts-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.more-posts-list li{display:flex;margin:0}
+.more-post{display:flex;flex-direction:column;width:100%;padding:10px 10px 16px;border:1px solid var(--line);border-radius:12px;background:#f8f4ef;color:var(--ivory);text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.more-post-media{display:block;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#f4eee9}
+.more-post-media img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;transition:transform .5s var(--ease-out,ease)}
+.more-post-text{display:flex;flex:1;flex-direction:column;gap:6px;padding:14px 6px 0}
+.more-post-topic{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+.more-post-title{font-size:16px;line-height:1.35;font-weight:600;color:var(--ivory);text-wrap:pretty;transition:color .2s}
+.more-post-meta{margin-top:auto;padding-top:6px;font-size:13px;color:var(--quiet)}
+.more-post:hover{border-color:#cbb29a;box-shadow:0 14px 32px -18px rgba(84,52,26,.35);transform:translateY(-2px)}
+.more-post:hover .more-post-title{color:var(--accent)}
+.more-post:hover .more-post-media img{transform:scale(1.03)}
+.more-post:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  .more-post,.more-post-media img{transition:none}
+  .more-post:hover,.more-post:hover .more-post-media img{transform:none}
+}
+@media (max-width:700px){
+  .more-posts{margin-top:56px;padding-top:32px}
+  .blog-page .more-posts-title{font-size:22px;margin-bottom:20px}
+  .more-posts-list{grid-template-columns:minmax(0,1fr);gap:12px}
+  .more-post{flex-direction:row;align-items:center;gap:14px;padding:10px 14px 10px 10px}
+  .more-post-media{flex:none;width:112px}
+  .more-post-media img{aspect-ratio:4/3}
+  .more-post-text{gap:4px;padding:0}
+  .more-post-title{font-size:15.5px}
+  .more-post-meta{padding-top:2px;font-size:12.5px}
+}

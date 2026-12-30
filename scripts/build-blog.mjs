@@ -250,8 +250,13 @@ posts.forEach((p, k) => {
   const related = others.filter(o => o.tags.some(t => p.tags.includes(t))).concat(others.filter(o => !o.tags.some(t => p.tags.includes(t)))).slice(0, 3);
   const hasToc = p.toc.length >= 3;
   const tocList = '<ol>' + p.toc.map(t => '<li><a href="#' + t.id + '">' + t.html.replace(/<a [^>]*>|<\/a>/g, '') + '</a></li>').join('') + '</ol>';
-  const side = (hasToc ? '<nav class="side-section side-toc" aria-label="On this page"><h2 class="side-label">On this page</h2>' + tocList + '</nav>' : '')
-    + (related.length ? '<section class="side-section"><h2 class="side-label">More posts</h2><ul class="side-posts">' + related.map(o => '<li><a href="/blog/' + o.slug + '/">' + esc(o.title) + '</a><small>' + niceDate(o.date) + '</small></li>').join('') + '</ul></section>' : '');
+  const side = (hasToc ? '<nav class="side-section side-toc" aria-label="On this page"><h2 class="side-label">On this page</h2>' + tocList + '</nav>' : '');
+  // more posts at the end of the article: each one its own item with a picture, topic, title, date and reading time
+  const morePosts = related.length ? '<section class="more-posts" aria-labelledby="more-posts-title"><h2 id="more-posts-title" class="more-posts-title">More posts</h2><ul class="more-posts-list">'
+    + related.map(o => '<li><a class="more-post" href="/blog/' + o.slug + '/">'
+      + (o.cardImage || o.coverImage ? '<span class="more-post-media"><img src="' + esc(o.cardImage || o.coverImage) + '" alt="" loading="lazy" decoding="async" width="1200" height="630"></span>' : '')
+      + '<span class="more-post-text"><span class="more-post-topic">' + topic(o) + '</span><span class="more-post-title">' + esc(o.title) + '</span><span class="more-post-meta">' + dateLine(o) + '<span aria-hidden="true"> · </span>' + o.minutes + ' min read</span></span></a></li>').join('')
+    + '</ul></section>' : '';
   const page = head({ title: p.title + ' | ' + who, description: p.description, url: p.url, image, imageAlt, type: 'article', robots: p.draft ? 'noindex,nofollow' : 'index,follow',
     extra: '<meta property="article:published_time" content="' + p.date + '"><meta property="article:modified_time" content="' + p.updated + '">' + p.tags.map(t => '<meta property="article:tag" content="' + esc(t) + '">').join('') + schema(graph) })
     + '<body class="blog-page">' + header
@@ -263,6 +268,7 @@ posts.forEach((p, k) => {
     + '<div class="post-body">' + p.html + '</div>'
     + '<footer class="post-foot"><img src="' + avatar + '" alt="" width="48" height="48" loading="lazy"><p><strong>Written by ' + esc(p.author || who) + '.</strong> ' + esc(aboutText) + ' More on the <a href="/">portfolio</a>, <a href="' + linkedIn + '" rel="noopener">LinkedIn</a> and <a href="' + github + '" rel="noopener">GitHub</a>.</p></footer>'
     + '<aside class="blog-cta" aria-label="Free consultation"><p class="blog-cta-label">Free consultation</p><h2>Want help with this in your business?</h2><p>Book a free 30 minute call on Google Meet. I look at how you work today and tell you plainly whether AI or automation is worth it.</p><a class="blog-cta-button" href="https://cal.com/hamza-khan-nubzsy/consultation" target="_blank" rel="noopener" data-book>Book a free call <span aria-hidden="true">→</span></a></aside>'
+    + morePosts
     + '<p class="post-back"><a class="post-back-link" href="/blog/"><span aria-hidden="true">←</span> All posts</a></p>'
     + '</article>'
     + (side ? '<aside class="blog-side" aria-label="Sidebar">' + side + '</aside>' : '')
