@@ -7,7 +7,7 @@ author: "Muhammad Hamza Khan"
 tags: ["structured outputs", "json", "python"]
 coverImage: "/assets/blog/structured-outputs-json-from-llm/hero.webp"
 coverImageAlt: "A messy customer email goes into an AI model and comes out as a neat JSON object with fields for name, order number, issue and urgency, ready for code to use"
-draft: true
+draft: false
 ---
 
 You ask an AI model to "reply in JSON," and most of the time it does. Then one day it adds a friendly sentence before the JSON, or leaves out a field, and your app crashes.
