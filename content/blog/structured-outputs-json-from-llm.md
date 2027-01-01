@@ -1,5 +1,5 @@
 ---
-title: "How to Get JSON From an LLM: Structured Outputs for Beginners"
+title: "How to Get JSON From an LLM: A Structured Outputs Guide"
 description: "Learn how to get clean, reliable JSON from an AI model. See why asking for JSON breaks, how JSON mode and structured outputs differ, and how to do it in Python."
 date: "2027-01-01"
 lastUpdated: "2027-01-01"
@@ -14,7 +14,7 @@ You ask an AI model to "reply in JSON," and most of the time it does. Then one d
 
 If your code needs to read what the model says, you need its answer as data your program can trust, not as a chat reply.
 
-This guide shows you how to get that. You will learn what structured outputs are, why asking nicely for JSON is not enough, how JSON mode and structured outputs differ, how to get clean JSON in Python with a local model or the OpenAI API, and a few tips that keep it working in a real app.
+This guide shows you how to get that. You will see why asking for JSON is not enough, how JSON mode and structured outputs differ, and how to get clean JSON in Python with a few lines of code.
 
 > **Key takeaways**
 >
@@ -51,7 +51,7 @@ This is useful anywhere an AI model hands its answer to code instead of a person
 
 ## Why asking for JSON is not enough
 
-The first thing most people try is to ask for JSON in the prompt: "Reply only with JSON that has the fields name, order number and issue." Good [prompt engineering](/blog/prompt-engineering-for-beginners/) helps, and this works most of the time. But most of the time is not good enough when your app runs thousands of requests a day.
+The first thing most people try is to ask for JSON in the prompt: "Reply only with JSON that has the fields name, order number and issue." Good [prompt engineering](/blog/prompt-engineering-for-beginners/) helps, and this works most of the time. But that is not good enough when your app runs thousands of requests a day.
 
 These are the problems you will see sooner or later:
 
@@ -68,7 +68,7 @@ Anthropic's documentation puts it plainly: "If your code parses Claude's answer,
 
 There are three common ways to get JSON from a model. Each one gives a stronger promise than the one before.
 
-| | Prompt only | JSON mode | Structured outputs |
+| Feature | Prompt only | JSON mode | Structured outputs |
 |---|---|---|---|
 | How it works | You ask for JSON in your instructions | The API makes sure the answer is valid JSON | The API makes the answer follow your schema |
 | Valid JSON | Usually | Yes | Yes |
@@ -81,15 +81,15 @@ The difference shows in OpenAI's own tests on following complex JSON schemas:
 
 <figure><img src="/assets/blog/structured-outputs-json-from-llm/schema-eval-chart.webp" alt="Bar chart from OpenAI's August 2024 test on following complex JSON schemas. The older GPT 4 model from June 2023, using prompting alone, scored under 40 percent. GPT 4o from August 2024 with structured outputs turned on scored 100 percent." width="1560" height="560" loading="lazy" decoding="async"><figcaption>Share of answers that matched a complex JSON schema. Source: OpenAI, Introducing Structured Outputs in the API, August 2024.</figcaption></figure>
 
-Newer models follow prompts much better than that older one, so prompting alone does better today. But a schema turns "almost always" into "always," and that is what you want when code depends on the answer.
+That test used a model from 2023, and newer models follow prompts better. Still, a schema turns "almost always" into "always," and that is what you want when code depends on the answer.
 
 ## How structured outputs work behind the scenes
 
-A model writes its answer one [token](/blog/what-are-tokens-in-ai/) at a time, choosing each next piece from many options. With structured outputs, the system looks at your schema before each choice and blocks every token that would break it.
+A model writes its answer one token at a time, choosing each next piece from many options. With structured outputs, the system looks at your schema before each choice and blocks every token that would break it.
 
 Say the schema needs `"urgent"` to be `true` or `false`. When the model reaches that field, the only tokens it is allowed to pick are the ones that spell `true` or `false`. It cannot write "yes," it cannot skip the field, and it cannot add a sentence after the closing bracket.
 
-<figure><img src="/assets/blog/structured-outputs-json-from-llm/constrained-decoding.webp" alt="Diagram of the model writing the JSON answer step by step. At the urgent field, the model's possible next words are shown: true and false are allowed by the schema and stay open, while yes, maybe, a line of chat text and skipping the field are blocked and crossed out." width="1560" height="630" loading="lazy" decoding="async"><figcaption>At each step, the schema decides which next tokens the model may pick. This is often called constrained decoding.</figcaption></figure>
+<figure><img src="/assets/blog/structured-outputs-json-from-llm/constrained-decoding.webp" alt="Diagram of the model writing the JSON answer step by step. At the urgent field, the model's possible next tokens are shown: true and false are allowed by the schema and stay open, while yes, maybe, a line of chat text and skipping the field are blocked and crossed out." width="1560" height="630" loading="lazy" decoding="async"><figcaption>At each step, the schema decides which next tokens the model may pick. This is often called constrained decoding.</figcaption></figure>
 
 OpenAI describes the same idea: it turns the schema into a set of rules and, after each token, allows only the tokens that keep the answer valid. This is why the result follows your schema every time, instead of only when the model happens to get it right.
 
@@ -103,7 +103,7 @@ First install the libraries:
 pip install ollama openai pydantic
 ```
 
-This is the schema for the customer email example. `Literal` limits the issue to three allowed labels, and `None` lets the order number be empty when the email does not have one:
+This is the schema for the customer email example. `Literal` limits the issue to three allowed labels, and `None` lets the order number be empty when the email does not have one. The `str | None` style needs Python 3.10 or newer:
 
 ```python
 from typing import Literal
@@ -146,6 +146,7 @@ With the OpenAI Python library, you pass the same class as `text_format`, and th
 from openai import OpenAI
 
 client = OpenAI()
+email = "Hi, this is Sara Ahmed. My order 48213 came broken and I need my money back before Friday."
 
 response = client.responses.parse(
     model="gpt-4o-mini",  # any model that supports structured outputs
@@ -160,7 +161,7 @@ ticket = response.output_parsed
 print(ticket.customer_name, ticket.order_number)
 ```
 
-Anthropic's Claude API has the same feature. Its [structured outputs docs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) show a `parse` method that takes a Pydantic class and returns the filled object, much like the OpenAI example.
+Anthropic's Claude API has the same feature. Its [structured outputs docs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) show `client.messages.parse`, which takes a Pydantic class as `output_format` and returns the filled object in `parsed_output`, much like the OpenAI example.
 
 ## Tips that keep structured outputs reliable
 
@@ -174,7 +175,7 @@ A schema stops broken JSON, but the model still has to put the right values in t
 - **Still validate:** Let Pydantic check the answer, and test with real examples. A valid JSON answer can still hold the wrong order number. My guide to [LLM evaluation](/blog/llm-evaluation-for-beginners/) shows how to test this on a set of examples.
 - **Expect a short wait the first time:** OpenAI notes that the first request with a new schema takes longer while the schema is prepared. Later requests are fast.
 
-If you want to go deeper, DeepLearning.AI has a short course, [Getting Structured LLM Output](https://www.deeplearning.ai/short-courses/getting-structured-llm-output), taught by two engineers from DotTxt. It runs about 80 minutes and is free to join while the platform is in beta.
+If you want to go deeper, DeepLearning.AI has a short course, [Getting Structured LLM Output](https://www.deeplearning.ai/short-courses/getting-structured-llm-output), taught by two engineers from DotTxt. It runs about 80 minutes and is free to join as of January 2027.
 
 ## The short version
 
@@ -182,9 +183,7 @@ Structured outputs make an AI model answer in a shape you choose, so your code g
 
 In Python, write a Pydantic class, pass it to the model, and read back a normal object. Keep the schema small, allow empty values, and test it on real examples.
 
-A good first step: take one task where you copy details out of emails or documents by hand, write a four field schema for it, and try it on a local model tonight.
-
-What would you pull out of text first if you had a tool that always gave you clean data?
+A good first step: take one task where you copy details out of emails or documents by hand, write a four field schema for it, and try it on a local model today.
 
 ## Questions people ask about structured outputs
 
