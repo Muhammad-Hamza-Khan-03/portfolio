@@ -81,7 +81,7 @@ The difference shows in OpenAI's own tests on following complex JSON schemas:
 
 <figure><img src="/assets/blog/structured-outputs-json-from-llm/schema-eval-chart.webp" alt="Bar chart from OpenAI's August 2024 test on following complex JSON schemas. The older GPT 4 model from June 2023, using prompting alone, scored under 40 percent. GPT 4o from August 2024 with structured outputs turned on scored 100 percent." width="1560" height="560" loading="lazy" decoding="async"><figcaption>Share of answers that matched a complex JSON schema. Source: OpenAI, Introducing Structured Outputs in the API, August 2024.</figcaption></figure>
 
-That test used a model from 2023, and newer models follow prompts better. Still, a schema turns "almost always" into "always," and that is what you want when code depends on the answer.
+That test used a model from 2023, and newer models may follow prompts better. Still, a schema turns "almost always" into "always," and that is what you want when code depends on the answer.
 
 ## How structured outputs work behind the scenes
 
